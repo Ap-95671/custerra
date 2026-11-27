@@ -6,6 +6,7 @@ This Expo SDK 58 project shares native React Native code across iOS and Android 
 cd mobile
 npm ci
 npm run typecheck
+npm test
 CI=1 npx expo export --platform all
 CI=1 npx expo prebuild --no-install --platform all
 ```

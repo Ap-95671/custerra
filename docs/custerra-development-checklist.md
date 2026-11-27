@@ -119,3 +119,7 @@ Continuation started 25 November 2026 and resumed 27 November 2026. This ledger 
 | Frozen-model 2025 evaluation | Completed and verified | The registry checks the model, training archive and evaluation digests. Six USGS gauges supplied an out-of-time 2025 sample. The 2,113 scored days and 77 omitted days are documented. Verified flood labels and prospective validation remain research work. |
 | V22 encrypted recovery drill | Completed and verified locally | Ciphertext was authenticated and restored to an empty disposable database. 50,000 rows matched their source digest. V22 readiness, live tenant-key checks and V21 application rollback readiness passed. Independently stored backups and hosted recovery remain open. |
 | Controlled staging acceptance | Pending authorization and hosted verification | The [fourth-cycle report](custerra-cycle-4-2026-11-27.md) records tested image identities, scope, capacity and prerequisites. |
+
+# Fifth development cycle
+
+The individual gates and evidence are in the [Cycle 5 acceptance checklist](cycle-5-acceptance.md). The preserved earlier sections describe the prior cycle state.

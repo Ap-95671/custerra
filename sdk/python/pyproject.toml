@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,3 +7,4 @@ name = "custerra-client"
 version = "0.1.0"
 requires-python = ">=3.11"
 description = "Custerra live and synthetic sandbox client"
+license = "Apache-2.0"

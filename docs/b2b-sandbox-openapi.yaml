@@ -1,0 +1,151 @@
+openapi: 3.1.0
+info:
+  title: Custerra Synthetic Sandbox API
+  version: 1.0.0
+  description: Deterministic integration fixtures with independent credentials, 500 requests/day and 60 requests/minute per organization.
+servers:
+  - url: /api/v1/sandbox
+security:
+  - SandboxKey: []
+paths:
+  /hazards/nearby:
+    get:
+      operationId: nearbyFixture
+      parameters:
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Latitude'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Longitude'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Radius'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Days'}
+      responses:
+        '200':
+          description: Nearby event fixture
+          headers:
+            X-Custerra-Environment: {$ref: '#/components/headers/Environment'}
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: '#/components/schemas/Envelope'}
+                  - properties:
+                      data:
+                        required: [query, items]
+                        properties:
+                          query: {$ref: '#/components/schemas/Query'}
+                          items: {type: array, items: {$ref: '#/components/schemas/Event'}}
+        '400': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '401': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '403': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '429': {$ref: 'b2b-openapi.yaml#/components/responses/Quota'}
+        '503': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+  /risk/location:
+    get:
+      operationId: locationFixture
+      parameters:
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Latitude'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Longitude'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Radius'}
+        - {$ref: 'b2b-openapi.yaml#/components/parameters/Days'}
+      responses:
+        '200':
+          description: Location assessment fixture
+          headers:
+            X-Custerra-Environment: {$ref: '#/components/headers/Environment'}
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: '#/components/schemas/Envelope'}
+                  - properties:
+                      data:
+                        required: [query, overallRisk, evidence]
+                        properties:
+                          query: {$ref: '#/components/schemas/Query'}
+                          overallRisk: {const: UNKNOWN}
+                          evidence: {type: array, items: {$ref: '#/components/schemas/Event'}}
+        '400': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '401': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '403': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '429': {$ref: 'b2b-openapi.yaml#/components/responses/Quota'}
+        '503': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+  /risk/route:
+    post:
+      operationId: routeFixture
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: 'b2b-openapi.yaml#/components/schemas/Route'}
+      responses:
+        '200':
+          description: Route assessment fixture
+          headers:
+            X-Custerra-Environment: {$ref: '#/components/headers/Environment'}
+            X-Request-ID: {$ref: '#/components/headers/RequestId'}
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - {$ref: '#/components/schemas/Envelope'}
+                  - properties:
+                      data:
+                        required: [segments, overallRisk, matches]
+                        properties:
+                          segments: {type: integer, minimum: 1, maximum: 19}
+                          overallRisk: {const: UNKNOWN}
+                          matches:
+                            type: array
+                            items:
+                              type: object
+                              required: [segmentIndex, distanceKm, event]
+                              properties:
+                                segmentIndex: {const: 0}
+                                distanceKm: {const: 0}
+                                event: {$ref: '#/components/schemas/Event'}
+        '400': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '401': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '403': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+        '429': {$ref: 'b2b-openapi.yaml#/components/responses/Quota'}
+        '503': {$ref: 'b2b-openapi.yaml#/components/responses/Error'}
+components:
+  securitySchemes:
+    SandboxKey:
+      type: http
+      scheme: bearer
+      bearerFormat: Custerra cst_sbx_ credential
+      description: Organization-issued sandbox credential with nearby, location or route scope as applicable.
+  headers:
+    Environment:
+      schema: {const: SANDBOX}
+    RequestId:
+      schema: {type: string, format: uuid}
+  schemas:
+    Envelope:
+      type: object
+      required: [apiVersion, calculationVersion, scope, coverageStatus, confidence, limitations, data]
+      properties:
+        apiVersion: {const: v1}
+        calculationVersion: {const: sandbox-fixtures-v1}
+        scope: {const: SYNTHETIC_FIXTURE}
+        coverageStatus: {const: SYNTHETIC}
+        confidence: {const: UNKNOWN}
+        limitations: {type: array, items: {type: string}}
+        data: {type: object}
+    Query:
+      allOf:
+        - {$ref: 'b2b-openapi.yaml#/components/schemas/Point'}
+        - required: [radiusKm, days]
+          properties:
+            radiusKm: {type: number, minimum: 1, maximum: 1000}
+            days: {type: integer, minimum: 1, maximum: 30}
+    Event:
+      type: object
+      required: [id, latitude, longitude, hazardType, observedAt, synthetic]
+      properties:
+        id: {const: fixture-earthquake-001}
+        latitude: {type: number, minimum: -90, maximum: 90}
+        longitude: {type: number, minimum: -180, maximum: 180}
+        hazardType: {const: EARTHQUAKE}
+        observedAt: {type: string, format: date-time}
+        synthetic: {const: true}

@@ -81,6 +81,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Check Hindi strings on the Cycle 5 workspaces
+        run: npm run audit:i18n -- --file=src/components/developer/OrganizationWebhooks.tsx --file=src/components/organization/OrganizationReports.tsx --file=src/components/safety/AutomaticFamilyNotices.tsx
       - run: npm run build
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium
@@ -105,6 +107,42 @@ jobs:
           cache-dependency-path: ml-service/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
+  sdk-and-mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: SDK authentication and signature contracts
+        run: |
+          node --test sdk/javascript/index.test.js
+          PYTHONPATH=sdk/python python -m unittest discover -s sdk/python
+          classes=$(mktemp -d)
+          javac --release 21 -d "$classes" sdk/java/src/main/java/com/custerra/sdk/*.java sdk/java/src/test/java/com/custerra/sdk/*.java
+          java -cp "$classes" com.custerra.sdk.ContractSmoke
+      - name: Geographic reference tests
+        run: |
+          python -m pip install rasterio==1.5.0 shapely==2.1.2 pyproj==3.7.2
+          python -m unittest discover -s scripts/tests
+      - name: Mobile type checking and iOS/Android bundles
+        working-directory: mobile
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+          npm audit --audit-level high
+          npx expo export --platform all
   containers:
     runs-on: ubuntu-latest
     timeout-minutes: 30

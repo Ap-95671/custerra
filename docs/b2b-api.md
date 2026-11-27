@@ -72,6 +72,24 @@ A machine-readable [OpenAPI 3.1 contract](b2b-openapi.yaml) describes the extern
 
 ## API explorer and client examples
 
+### Isolated sandbox and SDKs
+
+Organization owners and administrators can issue scoped keys from **Organizations → Organization API keys → Synthetic sandbox**. The management API accepts `?environment=SANDBOX` on clients, usage and request history. Sandbox requests use `Authorization: Bearer <sandbox key>` under `/api/v1/sandbox` with the same three operation paths as the live API.
+
+Each successful fixture response has `scope: SYNTHETIC_FIXTURE` and `X-Custerra-Environment: SANDBOX`. Fixture coordinates may reflect test input. The sandbox does not invoke live providers, create personal alerts or debit live quota. Organizations have 500 daily and 60 per-minute sandbox requests. History shows operation, time, status, duration and last eight key characters for up to 100 records within 30 days. Use the live and sandbox credentials only with their respective environment.
+
+The [sandbox OpenAPI 3.1 contract](b2b-sandbox-openapi.yaml) defines its distinct bearer credential, response envelope, fixture schemas and quota headers.
+
+The local SDKs support JavaScript on Node.js 22+, Python 3.11+ and Java 21+. The Java SDK returns JSON text for parsing by the application's existing library. Each SDK refuses redirects and accepts plain HTTP only on a loopback origin.
+
+| Language | Local package | Verification |
+| --- | --- | --- |
+| JavaScript | [sdk/javascript](../sdk/javascript) | `node --test sdk/javascript/index.test.js` |
+| Python | [sdk/python](../sdk/python) | `PYTHONPATH=sdk/python python3 -m unittest discover -s sdk/python` |
+| Java | [sdk/java](../sdk/java) | `mvn -f sdk/java/pom.xml package` |
+
+With a disposable local preview and JDK 21, `python3 scripts/smoke-cycle-five.py --origin http://127.0.0.1:3001` exercises all three SDKs and removes its own fixture account. For inbound webhook verification see [Signed webhooks](webhooks.md).
+
 The signed-in Developer API workspace sends requests to the same-origin API relay. Configure the relay's existing `BACKEND_INTERNAL_URL` when running the web application locally. The explorer accepts a key for one request, uses the API's existing scopes and quota, and displays a bounded response preview. A direct integration can use the versioned endpoint from its own backend. Keep the secret in the calling application's environment.
 
 JavaScript on Node.js

@@ -61,25 +61,26 @@ def observe(container, label, start):
 
 
 class Traffic:
-    def __init__(self, base):
+    def __init__(self, base, csrf_per_write=False):
         self.base = base
+        self.csrf_per_write = csrf_per_write
         self.local = threading.local()
 
     def call(self, path, body=None, timeout=10):
+        start = time.monotonic()
         if not hasattr(self.local, "browser"):
             self.local.browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
             self.local.token = None
         headers = {}
         if body is not None:
-            if self.local.token is None:
+            if self.local.token is None or self.csrf_per_write:
                 status, _, raw = self.call("/api/v1/auth/csrf")
                 if status != 200:
-                    return status, 0, raw
+                    return status, round((time.monotonic() - start) * 1000, 2), raw
                 self.local.token = json.loads(raw)
             token = self.local.token
             headers.update({"Content-Type": "application/json", token["headerName"]: token["token"]})
         request = urllib.request.Request(self.base + path, data=None if body is None else json.dumps(body).encode(), headers=headers)
-        start = time.monotonic()
         try:
             with self.local.browser.open(request, timeout=timeout) as response:
                 status, raw = response.status, response.read()
@@ -97,7 +98,8 @@ class Traffic:
         if body is not None and status == 200 and not json.loads(raw).get("estimatedPeople"):
             # A 200 alone could hide a changed response contract or an empty geometry result.
             status = "INVALID_EXPOSURE"
-        return path, status, elapsed
+        method = "GET" if body is None else "POST"
+        return path, status, elapsed, method
 
 
 def exercise(label, seconds, clients, rate, traffic, inspect):
@@ -111,12 +113,15 @@ def exercise(label, seconds, clients, rate, traffic, inspect):
                 inspect(label)
             time.sleep(max(0, started + second + 1 - time.monotonic()))
     counts = {}
-    for path, status, _ in results:
+    by_method = {}
+    for path, status, _, method in results:
         name = f"{path} [{status}]"
         counts[name] = counts.get(name, 0) + 1
-    latencies = sorted(elapsed for _, _, elapsed in results)
+        method_name = f"{method} {name}"
+        by_method[method_name] = by_method.get(method_name, 0) + 1
+    latencies = sorted(elapsed for _, _, elapsed, _ in results)
     return {"requests": len(results), "statuses": counts, "elapsedSeconds": round(time.monotonic() - started, 2),
-        "p50Ms": latencies[len(latencies) // 2], "p95Ms": latencies[int(len(latencies) * .95)],
+        "statusesByMethod": by_method, "p50Ms": latencies[len(latencies) // 2], "p95Ms": latencies[int(len(latencies) * .95)],
         "maxMs": latencies[-1]}
 
 
@@ -143,7 +148,7 @@ def benchmark(args):
     if args.zones:
         requested.extend(["-v", f"{args.zones.resolve()}:/data/nws-zones.ndjson:ro", "-e", "NWS_ZONE_BOUNDARIES_FILE=/data/nws-zones.ndjson"])
     result = {"image": image_id, "architecture": architecture, "memoryMiB": args.memory, "cpus": args.cpus,
-        "zoneCatalog": bool(args.zones), "startupSeconds": None, "samples": []}
+        "zoneCatalog": bool(args.zones), "csrfPerWrite": args.csrf_per_write, "startupSeconds": None, "samples": []}
     paused = False
     docker("network", "create", network)
     try:
@@ -156,7 +161,7 @@ def benchmark(args):
         docker("run", "--detach", "--rm", "--pull=never", "--platform", "linux/" + architecture,
             "--memory", f"{args.memory}m", "--cpus", str(args.cpus), "--network", network,
             "--name", app, "-p", "127.0.0.1::10000", *requested, args.image)
-        traffic = Traffic("http://" + docker("port", app, "10000/tcp").splitlines()[0])
+        traffic = Traffic("http://" + docker("port", app, "10000/tcp").splitlines()[0], args.csrf_per_write)
 
         def inspect(label):
             result["samples"].append(observe(app, label, start))
@@ -217,6 +222,7 @@ def main():
     cli.add_argument("--output", required=True, type=Path)
     cli.add_argument("--setting", action="append", default=[])
     cli.add_argument("--live-nearby", action="store_true")
+    cli.add_argument("--csrf-per-write", action="store_true", help="Fetch a fresh token for each write, as the web client does")
     cli.add_argument("--recovery", action="store_true")
     args = cli.parse_args()
     if min(args.sustained, args.burst, args.memory, args.cpus) <= 0:

@@ -104,3 +104,99 @@ for (const size of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
   });
 }
+
+test('sandbox credentials and request history stay in the selected environment', async ({ page }) => {
+  const sandboxKey = 'cst_sbx_' + 'a'.repeat(43);
+  await page.route('**/api/v1/**', async route => {
+    const request = route.request();
+    const { pathname, searchParams } = new URL(request.url());
+    if (pathname.endsWith('/auth/me')) return route.fulfill({ json: auth });
+    if (pathname.endsWith('/auth/csrf')) return route.fulfill({ json: csrf });
+    if (pathname.endsWith('/organizations')) return route.fulfill({ json: [organization] });
+    if (pathname.endsWith('/organizations/invitations')) return route.fulfill({ json: [] });
+    if (pathname === prefix) return route.fulfill({ json: { organization, members: [], assets: [], invitations: [] } });
+    const sandbox = searchParams.get('environment') === 'SANDBOX';
+    if (pathname.endsWith('/developer/usage')) return route.fulfill({ json: {
+      organizationId: tenant, plan: sandbox ? 'SANDBOX' : 'DEVELOPMENT', dailyLimit: sandbox ? 500 : 100,
+      minuteLimit: sandbox ? 60 : 20, requestsToday: sandbox ? 2 : 0,
+    } });
+    if (pathname.endsWith('/developer/clients')) {
+      if (request.method() === 'POST') {
+        expect(sandbox).toBeTruthy();
+        return route.fulfill({ status: 201, json: { id: endpoint, apiKey: sandboxKey, expiresAt: timestamp } });
+      }
+      return route.fulfill({ json: [] });
+    }
+    if (pathname.endsWith('/developer/history')) {
+      expect(sandbox).toBeTruthy();
+      return route.fulfill({ json: [{ id: delivery, admittedAt: timestamp, operation: 'nearby',
+        status: 200, durationMs: 5, keySuffix: 'aaaaaaaa' }] });
+    }
+    return route.fulfill({ status: 404, json: {} });
+  });
+  await page.goto('/organizations');
+  await page.getByRole('combobox', { name: 'Organization', exact: true }).selectOption(tenant);
+  await page.getByText('Organization API keys', { exact: true }).click();
+  await expect(page.getByRole('progressbar', { name: 'Daily API usage' })).toHaveAttribute('max','100');
+  await page.getByLabel('Credential environment').selectOption('sandbox');
+  await expect(page.getByRole('progressbar', { name: 'Daily API usage' })).toHaveAttribute('max','500');
+  await page.getByLabel('Key name', { exact: true }).fill('Integration test');
+  await page.getByRole('button', { name: 'Create key', exact: true }).click();
+  await expect(page.getByText(sandboxKey,{ exact:true })).toBeVisible();
+  await page.getByRole('button', { name:'Done',exact:true }).click();
+  await page.getByRole('button', { name:'Load recent requests' }).click();
+  await expect(page.getByText(/Nearby hazards.*200.*5 ms/)).toBeVisible();
+  await page.getByLabel('Credential environment').selectOption('live');
+  await expect(page.getByText(/Nearby hazards.*200.*5 ms/)).toHaveCount(0);
+});
+
+test('organization reports save a schedule and export provider-backed coverage', async ({ page }) => {
+  let cadences = 0;
+  let generated = false;
+  await page.route('**/api/v1/**', async route => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('/auth/me')) return route.fulfill({ json: auth });
+    if (path.endsWith('/auth/csrf')) return route.fulfill({ json: csrf });
+    if (path.endsWith('/organizations')) return route.fulfill({ json: [organization] });
+    if (path.endsWith('/organizations/invitations')) return route.fulfill({ json: [] });
+    if (path === prefix) return route.fulfill({ json: { organization, members: [], assets: [], invitations: [] } });
+    if (path.endsWith('/asset-reports/schedule')) {
+      expect(request.postDataJSON()).toEqual({ cadenceHours:6, hazardTypes:['FLOOD'] });
+      cadences = 6;
+      return route.fulfill({ status: 204 });
+    }
+    if (path.endsWith('/asset-reports')) {
+      if (request.method() === 'POST') {
+        generated = true;
+        return route.fulfill({ status: 202, json: { id:delivery } });
+      }
+      return route.fulfill({ json: {
+        schedule: { cadenceHours:cadences, hazardTypes:cadences ? ['FLOOD'] : [], nextRunAt:cadences ? timestamp : null },
+        reports:generated ? [{ id:delivery, status:'READY', trigger:'ON_DEMAND', receivedAt:timestamp, finishedAt:timestamp }] : [],
+      } });
+    }
+    if (path.endsWith('/asset-reports/'+delivery)) return route.fulfill({ json: {
+      version:1, id:delivery, assessedAt:timestamp, hazardTypes:['FLOOD'],
+      sources:[{ source:'NWS', coverage:'PARTIAL', retrievedAt:timestamp, limitations:['Source coverage is partial.'] }],
+      assets:[{ assetId:endpoint, name:'Authorized site', radiusKm:25, coverage:'PARTIAL', matchedRecords:1,
+        examples:[{ title:'Original source title', hazard:'FLOOD', source:'NWS', sourceUrl:'https://www.weather.gov/',
+          evidenceType:'OFFICIAL_WARNING', state:'ACTIVE', updatedAt:timestamp }] }],
+    } });
+    return route.fulfill({ status:404, json:{} });
+  });
+  await page.goto('/organizations');
+  await page.getByRole('combobox', { name:'Organization',exact:true }).selectOption(tenant);
+  await page.getByText('Scheduled asset reports',{ exact:true }).click();
+  await page.getByLabel('Frequency').selectOption('6');
+  await page.getByRole('checkbox',{ name:'Flood',exact:true }).check();
+  await page.getByRole('button',{ name:'Save report settings' }).click();
+  await expect(page.getByText(/Next scheduled run/)).toBeVisible();
+  await page.getByRole('button',{ name:'Generate asset report' }).click();
+  await page.getByRole('button',{ name:'Open asset report' }).click();
+  await expect(page.getByText('Source coverage is partial.')).toBeVisible();
+  await expect(page.getByRole('link',{ name:'Original source title' })).toBeVisible();
+  const exportFile = page.waitForEvent('download');
+  await page.getByRole('button',{ name:'Download asset report JSON' }).click();
+  expect((await exportFile).suggestedFilename()).toBe(`custerra-asset-report-${delivery}.json`);
+});

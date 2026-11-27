@@ -107,7 +107,27 @@ class FamilyNoticeTests {
             worker.dispatch();
             verify(gateway,times(1)).send(any(),anyString(),anyString(),anyInt());
             assertThat(family.overview(recipient).inbox()).isEmpty();
+            var expiring = family.grant(sender,contact,journey,60);
+            addNotice(journey,"expire-before-send");
+            var expiredItem = family.overview(recipient).inbox().getFirst().id();
+            jdbc.update("""
+                update family_notice_grant set created_at=now()-interval '2 minutes',expires_at=now()-interval '1 minute'
+                where id=?
+                """,expiring.id());
+            assertThatThrownBy(() -> family.history(recipient,expiredItem)).isInstanceOf(ResponseStatusException.class);
+            worker.dispatch();
+            verify(gateway,times(1)).send(any(),anyString(),anyString(),anyInt());
+            family.expire();
+            assertThat(jdbc.queryForObject("select count(*) from family_notice_item where id=?",Integer.class,expiredItem)).isZero();
+
             family.grant(sender,contact,journey,60);
+            addNotice(journey,"recipient-withdrew-consent");
+            family.prefer(recipient,contact,false,false);
+            family.prefer(recipient,contact,true,true);
+            worker.dispatch();
+            assertThat(family.overview(recipient).inbox()).isEmpty();
+            verify(gateway,times(1)).send(any(),anyString(),anyString(),anyInt());
+
             addNotice(journey,"contact-revoked");
             contacts.decide(recipient,contact,FamilyService.Decision.REVOKE);
             worker.dispatch();

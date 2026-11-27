@@ -14,11 +14,17 @@
     "plugins": [
       ["expo-location", {
         "locationWhenInUsePermission": "Custerra uses your location only when you ask to look for nearby hazard information.",
+        "locationAlwaysAndWhenInUsePermission": false,
+        "locationAlwaysPermission": false,
+        "locationFullAccuracyPermission": false,
+        "motionUsagePermission": false,
+        "isIosReducedAccuracyByDefault": true,
         "isIosBackgroundLocationEnabled": false,
         "isAndroidBackgroundLocationEnabled": false,
-        "isAndroidForegroundServiceEnabled": false
+        "isAndroidForegroundServiceEnabled": false,
+        "isAndroidMotionActivityEnabled": false
       }],
-      "expo-secure-store"
+      ["expo-secure-store", {"faceIDPermission": false}]
     ]
   }
 }
