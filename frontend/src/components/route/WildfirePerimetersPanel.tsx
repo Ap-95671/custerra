@@ -6,6 +6,7 @@ import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { safeSourceUrl } from '../../types/hazard';
 import { wildfireCoverageMessage, wildfireRouteSchema, wildfireSource, type WildfireRouteReport } from '../../types/wildfire';
 import type { Journey } from '../../types/journey';
+import WildfireCoverageDetails from '../map/WildfireCoverageDetails';
 
 export default function WildfirePerimetersPanel({ route, onSelectSegment }: {
   route: { geometry: string } | { points: Journey['route']['points'] }; onSelectSegment: (index: number) => void;
@@ -45,6 +46,7 @@ export default function WildfirePerimetersPanel({ route, onSelectSegment }: {
       <p role="status">{wildfireCoverageMessage[report.coverage]}</p>
       {report.retrievedAt && <p>Snapshot retrieved {formatTimestamp(report.retrievedAt)}.</p>}
       {(report.truncated || report.rejected > 0) && <p>Some source geometries were unavailable for this check.</p>}
+      <WildfireCoverageDetails report={report} />
       {report.coverage !== 'UNAVAILABLE' && report.items.length === 0 && <p>No intersection was found among the checked perimeters.</p>}
       {report.items.length > 0 && <ul>{report.items.map(({ incident, spatial }) => <li key={incident.id}>
         <strong>{incident.name}</strong> · {spatial.lengthWithinKm === 0 ? 'boundary touch' : `${spatial.lengthWithinKm.toFixed(2)} km of route inside the mapped perimeter`}

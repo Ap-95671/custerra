@@ -183,6 +183,7 @@ public class OrganizationService {
             requireAssignable(organization,role);
             jdbc.update("update organization_member set role=? where organization_id=? and account_id=?",role.name(),tenant,member);
         }
+        if (old == Role.ADMIN && role != Role.ADMIN) revokeDelegatedKeys(tenant, member);
         audit(tenant,actor,role == null ? "MEMBER_REMOVED" : "ROLE_CHANGED",member);
     }
 
@@ -191,6 +192,7 @@ public class OrganizationService {
         var org = access(actor,tenant,true);
         if (org.role() == Role.OWNER) throw conflict();
         jdbc.update("delete from organization_member where organization_id=? and account_id=?",tenant,actor);
+        if (org.role() == Role.ADMIN) revokeDelegatedKeys(tenant, actor);
         audit(tenant,actor,"LEFT",actor);
     }
 
@@ -256,6 +258,21 @@ public class OrganizationService {
         var org = access(actor,tenant,false);
         require(org,Role.OWNER,Role.ADMIN);
         return new Export(1,org.name(),clock.instant(),assets(tenant));
+    }
+
+    public void requireDeveloperAccess(UUID actor, UUID tenant, boolean lock) {
+        require(access(actor, tenant, lock), Role.OWNER, Role.ADMIN);
+    }
+
+    public void recordDeveloperChange(UUID actor, UUID tenant, String action, UUID credential) {
+        audit(tenant, actor, action, credential);
+    }
+
+    private void revokeDelegatedKeys(UUID tenant, UUID member) {
+        jdbc.update("""
+            update api_client c set revoked_at=? from api_organization o
+            where c.organization_id=o.id and o.workspace_id=? and c.issued_by=? and c.revoked_at is null
+            """, stamp(clock.instant()), tenant, member);
     }
 
     @Scheduled(fixedDelay=3_600_000,initialDelay=90_000)

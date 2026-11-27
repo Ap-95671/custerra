@@ -45,5 +45,5 @@ V3 product stills use public locations and normal online OSM tiles, with visible
 
 ## Population and terrain datasets
 
-- The Nepal 2020 population grid is derived from WorldPop data by Bondarenko, Kerr, Sorichetta and Tatem, University of Southampton (2020), DOI 10.5258/SOTON/WP00685. Custerra aggregates the source 3-arc-second grid into 10×10 cell sums and stores the results in a compact raster. [WorldPop metadata](https://hub.worldpop.org/geodata/summary?id=50027) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- The Nepal and Bhutan 2020 population grids are derived from WorldPop data by Bondarenko, Kerr, Sorichetta and Tatem, University of Southampton (2020), DOI 10.5258/SOTON/WP00685. Custerra aggregates each 3-arc-second source into 10×10 cell sums. [Nepal metadata](https://hub.worldpop.org/geodata/summary?id=50027) · [Bhutan metadata](https://hub.worldpop.org/geodata/summary?id=49940) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - The globe uses MapLibre GL JS under BSD-3-Clause. Elevation for the globe and flood lab is supplied by Mapzen Terrain Tiles with source attribution as described by Tilezen. [MapLibre license](https://github.com/maplibre/maplibre-gl-js/blob/main/LICENSE.txt) · [Mapzen terrain attribution](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)

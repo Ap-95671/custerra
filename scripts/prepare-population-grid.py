@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce the bounded WorldPop Nepal grid from its publisher GeoTIFF."""
+"""Reproduce a bounded WorldPop grid from a registered publisher GeoTIFF."""
 import argparse
 import gzip
 import hashlib
@@ -11,13 +11,16 @@ import numpy as np
 import rasterio
 from rasterio.windows import Window
 
-SOURCE_SHA256 = "dd216a54aee0637675ef1965b93099a0e75b9921bcff9be698c32932fe0e80dd"
+SOURCE_DIGESTS = {
+    "npl": "dd216a54aee0637675ef1965b93099a0e75b9921bcff9be698c32932fe0e80dd",
+    "btn": "d026b05770deee2c30864157704d1775a20e839502be6c5271ba9f215fc4ddf5",
+}
 MAGIC = 0x43504731
 
 
-def encode(source, output):
-    if source.stat().st_size > 5_000_000 or hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_SHA256:
-        raise ValueError("Input does not match the registered WorldPop Nepal 2020 release.")
+def encode(source, output, region="npl"):
+    if source.stat().st_size > 5_000_000 or hashlib.sha256(source.read_bytes()).hexdigest() != SOURCE_DIGESTS[region]:
+        raise ValueError("Input does not match the registered WorldPop 2020 source for this country.")
     with rasterio.open(source) as dataset:
         transform = dataset.transform
         if (dataset.count != 1 or dataset.crs.to_epsg() != 4326 or transform.b != 0 or transform.d != 0
@@ -49,5 +52,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--region", choices=SOURCE_DIGESTS, default="npl")
     arguments = parser.parse_args()
-    encode(arguments.source, arguments.output)
+    encode(arguments.source, arguments.output, arguments.region)

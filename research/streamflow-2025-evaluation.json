@@ -1,0 +1,95 @@
+{
+  "model": "high-flow-logistic-v1",
+  "classification": "Retrospective out-of-time discharge-proxy evaluation",
+  "registrySha256": "6dd66fa7b9164f7e32587be4f558042515c5c42db2d206bf0284899ee09d2894",
+  "followUpManifestSha256": "437b55a5026c348cea3c11d206343202aecc02a9190f2711b521ed68e1db1401",
+  "gauges": {
+    "01646500": {
+      "rows": 365,
+      "events": 3,
+      "brier": 0.004760247220875965,
+      "averagePrecision": 0.7575757575757576,
+      "observedRate": 0.00821917808219178,
+      "meanProbability": 0.012713967077670321,
+      "deterministicPersistenceBrier": 0.005479452054794521,
+      "unscoredDays": 0
+    },
+    "01463500": {
+      "rows": 365,
+      "events": 13,
+      "brier": 0.006936550198637198,
+      "averagePrecision": 0.9563880788577142,
+      "observedRate": 0.03561643835616438,
+      "meanProbability": 0.03496703584627285,
+      "deterministicPersistenceBrier": 0.010958904109589041,
+      "unscoredDays": 0
+    },
+    "02037500": {
+      "rows": 288,
+      "events": 14,
+      "brier": 0.011050004802213395,
+      "averagePrecision": 0.9045277312698916,
+      "observedRate": 0.04861111111111111,
+      "meanProbability": 0.049782465676776536,
+      "deterministicPersistenceBrier": 0.027777777777777776,
+      "unscoredDays": 77
+    },
+    "05454500": {
+      "rows": 365,
+      "events": 18,
+      "brier": 0.010792643674268751,
+      "averagePrecision": 0.9939896036387266,
+      "observedRate": 0.049315068493150684,
+      "meanProbability": 0.053968404024812434,
+      "deterministicPersistenceBrier": 0.005479452054794521,
+      "unscoredDays": 0
+    },
+    "14191000": {
+      "rows": 365,
+      "events": 11,
+      "brier": 0.011086452299009637,
+      "averagePrecision": 0.9343434343434345,
+      "observedRate": 0.030136986301369864,
+      "meanProbability": 0.04539343417411101,
+      "deterministicPersistenceBrier": 0.024657534246575342,
+      "unscoredDays": 0
+    },
+    "11303500": {
+      "rows": 365,
+      "events": 0,
+      "brier": 8.62726328473404e-08,
+      "averagePrecision": null,
+      "observedRate": 0.0,
+      "meanProbability": 0.0001938181461551949,
+      "deterministicPersistenceBrier": 0.0,
+      "unscoredDays": 0
+    }
+  },
+  "groups": {
+    "development": {
+      "rows": 1383,
+      "events": 48,
+      "brier": 0.008236476776766345,
+      "averagePrecision": 0.920286612812233,
+      "observedRate": 0.03470715835140998,
+      "meanProbability": 0.03719405903919555,
+      "deterministicPersistenceBrier": 0.011569052783803326,
+      "historicalBrier": 0.014121102924745192,
+      "historicalObservedRate": 0.040716240875912406,
+      "brierChange": -0.005884626147978847
+    },
+    "spatial_holdout": {
+      "rows": 730,
+      "events": 11,
+      "brier": 0.005543269285821242,
+      "averagePrecision": 0.9343434343434345,
+      "observedRate": 0.015068493150684932,
+      "meanProbability": 0.0227936261601331,
+      "deterministicPersistenceBrier": 0.012328767123287671,
+      "historicalBrier": 0.005061526735731721,
+      "historicalObservedRate": 0.03307481751824817,
+      "brierChange": 0.0004817425500895202
+    }
+  },
+  "limitations": "One later year at registered gauges. Uses approved daily discharge; independent flood labels and live prospective evidence are pending."
+}

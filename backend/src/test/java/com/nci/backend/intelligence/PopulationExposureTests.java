@@ -35,6 +35,20 @@ class PopulationExposureTests {
         assertThat(report.coverage()).isEqualTo("PARTIAL");
     }
 
+    @Test void selectedBhutanGridMatchesIndependentMaskedRawBlocks() throws Exception {
+        var service = new PopulationExposure(new SpatialGeometry());
+        assertThat(service.datasets()).extracting(PopulationExposure.Dataset::geography).containsExactly("Nepal", "Bhutan");
+        var footprint = shape("[[[89.605,27.437],[89.673,27.437],[89.673,27.523],[89.605,27.523],[89.605,27.437]]]");
+        var country = service.evaluate("worldpop-btn-2020",footprint);
+        assertThat(country.estimatedPeople()).isCloseTo(14309.459609925747,within(.001));
+        assertThat(country.mappedCells()).isEqualTo(38);
+        assertThat(country.missingCells()).isEqualTo(61);
+        assertThat(country.coverage()).isEqualTo("PARTIAL");
+        assertThat(service.evaluate(footprint).coverage()).isEqualTo("OUTSIDE_DATASET");
+        assertThatThrownBy(() -> service.evaluate("missing",footprint))
+            .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+    }
+
     private static IntelligenceEvent.Shape shape(String points) {
         return new IntelligenceEvent.Shape("Polygon",JsonMapper.builder().build().readTree(points));
     }

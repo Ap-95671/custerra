@@ -7,6 +7,7 @@ import { archiveStart, baseProducts, isoDay, overlayProducts, type Imagery, type
 import { api } from '../../lib/api/journeyApi';
 import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { wildfireCoverageMessage, wildfireMapSchema, wildfireSource, type WildfireMapReport } from '../../types/wildfire';
+import WildfireCoverageDetails from '../map/WildfireCoverageDetails';
 import styles from './satellite.module.css';
 
 const SatelliteMap = dynamic(() => import('./SatelliteMap'), {
@@ -127,6 +128,7 @@ export default function SatelliteWorkspace({ initial, latitude, longitude, zoom,
       {perimeters && <p role="status">{wildfireCoverageMessage[perimeters.coverage]} {perimeters.items.length} mapped perimeters in the snapshot.
         {perimeters.retrievedAt && ` Retrieved ${formatTimestamp(perimeters.retrievedAt)}.`}
         {(perimeters.rejected > 0 || perimeters.truncated) && ' Some source geometries were excluded.'}</p>}
+      {perimeters && <WildfireCoverageDetails report={perimeters} />}
       {perimeters && perimeters.items.length > 0 && <details><summary>View incident mapping dates</summary>
         <ul>{perimeters.items.map(({ incident }) => <li key={incident.id}>{incident.name} · {incident.mappedAt
           ? `Mapped ${formatTimestamp(incident.mappedAt)}` : 'Mapping date unavailable'}

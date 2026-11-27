@@ -1,5 +1,7 @@
 # Install NWS warning-zone boundaries
 
+The application validates the catalog at startup and keeps byte offsets, row checksums and latitude ranges in memory. A location assessment decodes only the referenced rows that can overlap its search latitude. Install the catalog on a read-only mount and restart to pick up an atomic replacement. An in-place change fails the affected row's checksum and makes that evidence unavailable. Verify publisher digests and archive provenance during catalog preparation.
+
 The U.S. NWS active alert feed often carries an administrative warning zone instead of an alert polygon. Custerra matches a local place against an installed boundary only when the source explicitly references that zone. The zone describes where the warning applies. Its footprint can cover more area than the hazard. Zone-only products remain absent from radius matching when their boundaries are unavailable. The regional bulletin continues to show the source area text.
 
 ## Prepare a catalog

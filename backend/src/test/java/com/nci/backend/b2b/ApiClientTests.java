@@ -96,6 +96,46 @@ class ApiClientTests {
   assertThatThrownBy(()->clients.admit(rotated.apiKey(),"route")).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
   clients.admit(rotated.apiKey(),"nearby");assertThat(clients.usage(owner).requestsToday()).isEqualTo(1);
  }
+
+ @Test void organizationCredentialsKeepSeparateQuotasAndRevokeDelegationAcrossRoleChanges() throws Exception {
+  UUID tenant=createWorkspace(name,"Developer workspace"), unrelated=createWorkspace(other,"Unrelated workspace");
+  String path="/api/v1/organizations/"+tenant+"/developer";
+  mvc.perform(get(path+"/clients").with(accountUser(other))).andExpect(status().isNotFound());
+  mvc.perform(get(path+"/usage").with(accountUser(name))).andExpect(status().isOk()).andExpect(jsonPath("$.organizationId").value(tenant.toString()));
+  jdbc.update("insert into organization_member values (?,?,'ADMIN',now())",tenant,stranger);
+  mvc.perform(post(path+"/clients").with(accountUser(other)).contentType("application/json").content("{\"name\":\"Shared\"}"))
+    .andExpect(status().isForbidden());
+  var response=mvc.perform(post(path+"/clients").with(accountUser(other)).with(csrf()).contentType("application/json")
+    .content("{\"name\":\"Shared\",\"scopes\":[\"nearby\"]}"))
+    .andExpect(status().isCreated()).andExpect(header().string("Cache-Control","no-store")).andReturn();
+  var payload=new tools.jackson.databind.ObjectMapper().readTree(response.getResponse().getContentAsString());
+  var delegated=payload.path("apiKey").asText();
+  UUID credential=UUID.fromString(payload.path("id").asText());
+  assertThat(clients.admit(delegated,"nearby").clientId()).isEqualTo(credential);
+  assertThat(clients.usage(owner).requestsToday()).isZero();
+  assertThat(clients.usageForWorkspace(owner,tenant).requestsToday()).isEqualTo(1);
+  assertThat(clients.usageForWorkspace(stranger,unrelated).requestsToday()).isZero();
+  mvc.perform(get(path+"/clients").with(accountUser(name))).andExpect(status().isOk())
+    .andExpect(jsonPath("$[0].apiKey").doesNotExist()).andExpect(jsonPath("$[0].keyHash").doesNotExist());
+  mvc.perform(delete("/api/v1/organizations/"+unrelated+"/developer/clients/"+credential).with(accountUser(other)).with(csrf()))
+    .andExpect(status().isNotFound());
+  mvc.perform(get("/api/v1/organizations/"+tenant+"/audit").with(accountUser(name))).andExpect(status().isOk())
+    .andExpect(jsonPath("$[*].action",org.hamcrest.Matchers.hasItem("API_KEY_CREATED")));
+  mvc.perform(patch("/api/v1/organizations/"+tenant+"/members/"+stranger).with(accountUser(name)).with(csrf())
+    .contentType("application/json").content("{\"role\":\"VIEWER\"}")).andExpect(status().isNoContent());
+  mvc.perform(get(path+"/clients").with(accountUser(other))).andExpect(status().isForbidden());
+  mvc.perform(get("/api/v1/b2b/hazards/nearby?latitude=1000&longitude=0").header("Authorization","Bearer "+delegated))
+    .andExpect(status().isUnauthorized());
+  mvc.perform(patch("/api/v1/organizations/"+tenant+"/members/"+stranger).with(accountUser(name)).with(csrf())
+    .contentType("application/json").content("{\"role\":\"ADMIN\"}")).andExpect(status().isNoContent());
+  assertThatThrownBy(()->clients.admit(delegated,"nearby")).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+ }
+
+ private UUID createWorkspace(String username, String workspace) throws Exception {
+  var response=mvc.perform(post("/api/v1/organizations").with(accountUser(username)).with(csrf()).contentType("application/json")
+    .content("{\"name\":\""+workspace+"\"}")).andExpect(status().isCreated()).andReturn();
+  return UUID.fromString(new tools.jackson.databind.ObjectMapper().readTree(response.getResponse().getContentAsString()).path("id").asText());
+ }
  @Test void concurrentKeysShareAtomicOrganizationQuota() throws Exception {
   var second=clients.create(owner,"Second key");UUID org=jdbc.queryForObject("select id from api_organization where owner_id=?",UUID.class,owner);
   jdbc.update("insert into api_usage_bucket values (?,?,'DAY',99)",org,java.sql.Timestamp.from(Instant.now().truncatedTo(ChronoUnit.DAYS)));

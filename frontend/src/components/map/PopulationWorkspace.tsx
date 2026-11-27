@@ -1,10 +1,15 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { z } from 'zod';
 import { api } from '../../lib/api/journeyApi';
 import { shapeSchema } from '../../types/intelligence';
 import { useLocale } from '../../lib/i18n/locale';
+import { safeSourceUrl } from '../../types/hazard';
+
+const defaultDataset = 'worldpop-npl-2020';
+const endpoint = 'intelligence/exposure/population';
+const datasetOption = z.object({ id: z.string(), geography: z.string(), populationYear: z.number() });
 
 const reportSchema = z.object({
   method: z.literal('population-cell-centers-v1'),
@@ -18,10 +23,18 @@ const reportSchema = z.object({
 });
 
 export default function PopulationWorkspace() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const [result, setResult] = useState<{ data: z.infer<typeof reportSchema>; input: z.infer<typeof shapeSchema> }>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [datasets, setDatasets] = useState<z.infer<typeof datasetOption>[]>([]);
+  const [dataset, setDataset] = useState(defaultDataset);
+  useEffect(() => {
+    const controller = new AbortController();
+    void api(`${endpoint}/datasets`, z.array(datasetOption), 'GET', undefined, controller.signal)
+      .then(rows => { if (!controller.signal.aborted) setDatasets(rows); }).catch(() => {});
+    return () => controller.abort();
+  }, []);
 
   async function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,7 +46,8 @@ export default function PopulationWorkspace() {
       const parsed = JSON.parse(text);
       const input = shapeSchema.parse(parsed?.type === 'Feature' ? parsed.geometry : parsed);
       if (input.type !== 'Polygon' && input.type !== 'MultiPolygon') throw new SyntaxError('Invalid geometry');
-      setResult({ input, data: await api('intelligence/exposure/population',reportSchema,'POST',input) });
+      const url = dataset === defaultDataset ? endpoint : `${endpoint}?dataset=${encodeURIComponent(dataset)}`;
+      setResult({ input, data: await api(url,reportSchema,'POST',input) });
     } catch (failure) {
       setError(failure instanceof SyntaxError || failure instanceof z.ZodError
         ? 'Provide a valid WGS84 GeoJSON Polygon or MultiPolygon in longitude, latitude order.'
@@ -54,11 +68,14 @@ export default function PopulationWorkspace() {
 
   const formatter = new Intl.NumberFormat(locale,{ maximumFractionDigits: 1 });
   return <main className="feature-page simulation-workspace">
-    <div className="page-heading"><h1>Potential population exposure</h1></div>
-    <p>Estimate how many modeled residents fall within a supplied hazard footprint in Nepal using the WorldPop 2020 grid. Results represent potential overlap. Observed damage and confirmed losses require separate evidence.</p>
+    <div className="page-heading"><h1>{t('Potential population exposure')}</h1></div>
+    <p>{t('Estimate how many modeled residents fall within a supplied hazard footprint using WorldPop. Confirmed losses require separate evidence.')}</p>
     <section className="feature-card">
       <h2>Hazard footprint</h2>
       <form onSubmit={run}><fieldset disabled={busy}>
+        {datasets.length > 1 && <label>{t('Population dataset')}<select value={dataset} onChange={event => {
+          setDataset(event.target.value); setResult(undefined); setError('');
+        }}>{datasets.map(row => <option key={row.id} value={row.id}>{t(row.geography)} · {row.populationYear}</option>)}</select></label>}
         <label>GeoJSON geometry<textarea name="geometry" required rows={8} maxLength={250_000} spellCheck={false} /></label>
         <p>Paste a Polygon, MultiPolygon, or a Feature containing one. Use WGS84 coordinates in longitude, latitude order.</p>
         <button className="primary">Calculate potential exposure</button>
@@ -70,12 +87,12 @@ export default function PopulationWorkspace() {
       <h2>WorldPop estimate · {result.data.dataset.geography}, {result.data.dataset.populationYear}</h2>
       <p><strong>{result.data.estimatedPeople === null ? 'No population estimate for this footprint' : `${formatter.format(result.data.estimatedPeople)} modeled residents in mapped cells`}</strong></p>
       <p>{formatter.format(result.data.mappedCells)} mapped cells · {formatter.format(result.data.missingCells)} masked cells · {formatter.format(result.data.mappedAreaKm2)} km² of mapped cells</p>
-      {result.data.extendsBeyondGrid && <p>The footprint extends beyond the available raster. Results apply only to Nepal’s mapped grid.</p>}
+      {result.data.extendsBeyondGrid && <p>The footprint extends beyond the available raster. Results cover the available mapped cells for {result.data.dataset.geography}.</p>}
       {result.data.missingCells > 0 && <p>The source masks areas classified as unsettled. Masked areas are excluded from this result.</p>}
       <p>Cell centers determine inclusion. Large cells and the distribution of people near a boundary can affect the estimate. The 2020 modeled population describes a historical reference.</p>
       <p>{result.data.dataset.normalization}</p>
       <button onClick={download}>Download exposure report</button>
-      <p><a href={result.data.dataset.productUrl}>{result.data.dataset.source}</a> · <a href={result.data.dataset.licenseUrl}>CC BY 4.0</a></p>
+      <p><a href={safeSourceUrl(result.data.dataset.productUrl)}>{result.data.dataset.source}</a> · <a href={safeSourceUrl(result.data.dataset.licenseUrl)}>CC BY 4.0</a></p>
     </section>}
   </main>;
 }

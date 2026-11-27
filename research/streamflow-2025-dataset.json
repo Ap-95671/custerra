@@ -1,0 +1,43 @@
+{
+  "version": "usgs-daily-mean-flow-2025-followup-v1",
+  "firstInputDate": "2024-12-25",
+  "lastTargetDate": "2025-12-31",
+  "gauges": {
+    "01646500": {
+      "group": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "0f83c1bc64c61874dd17a6fd1e34009e9817d1ebc688aa2a45a835b054561585",
+      "approvedDays": 372
+    },
+    "01463500": {
+      "group": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01463500&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "05dba1283b383b2db31ebeb69157d1ea7771eeb8161864b8f3fa3c855827a59e",
+      "approvedDays": 372
+    },
+    "02037500": {
+      "group": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-02037500&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "09a3087b2f165f7759732a2fa39c08402cc6ba38fc141c96987a5d021ff5a403",
+      "approvedDays": 295
+    },
+    "05454500": {
+      "group": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-05454500&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "1930e6941dbf1903bb92ee30f4c0457b1f15d857c2720f86090fc2a7e74e0648",
+      "approvedDays": 372
+    },
+    "14191000": {
+      "group": "spatial_holdout",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-14191000&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "ab809ff825810bacf7f790c4d15e74aef77421380582fc42cc2fd3e5f3e5d8c3",
+      "approvedDays": 372
+    },
+    "11303500": {
+      "group": "spatial_holdout",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-11303500&parameter_code=00060&statistic_id=00003&datetime=2024-12-25%2F2025-12-31&limit=500&f=json",
+      "sha256": "ebbc4b337f4fddb7e944a26149b1da2e4ca250503294d4280112adb8802886e1",
+      "approvedDays": 372
+    }
+  }
+}

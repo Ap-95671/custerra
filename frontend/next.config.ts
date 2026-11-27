@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   output: 'standalone',
+  ...(process.env.NEXT_PUBLIC_DEMO_MODE === 'true' ? { cacheMaxMemorySize: 0 } : {}),
   poweredByHeader: false,
   async headers() {
     return [

@@ -17,16 +17,23 @@ public class SpatialGeometry {
     private final GeoDistance distance=new GeoDistance();
     public Geometry read(IntelligenceEvent.Shape shape) {
         if(shape==null)return null;
+        var result = parse(shape, 200);
+        if(result.isEmpty() || !new IsValidOp(result).isValid())throw new IllegalArgumentException("Invalid geometry topology");
+        return result;
+    }
+
+    // The provider can report hundreds of disjoint mapped fragments in one incident. The vertex cap is unchanged.
+    Geometry wildfireBoundary(IntelligenceEvent.Shape shape) { return parse(shape, 512); }
+
+    private Geometry parse(IntelligenceEvent.Shape shape, int maxPolygons) {
         int[] count={0};var n=shape.coordinates();
-        Geometry result=switch(shape.type()) {
+        return switch(shape.type()) {
             case "Point" -> factory.createPoint(coordinate(n,count));
             case "LineString" -> factory.createLineString(line(n,count,false));
             case "Polygon" -> polygon(n,count);
-            case "MultiPolygon" -> { if(!n.isArray() || n.size()>200)throw new IllegalArgumentException("Geometry bound");var polygons=new Polygon[n.size()];for(int i=0;i<n.size();i++)polygons[i]=polygon(n.get(i),count);yield factory.createMultiPolygon(polygons); }
+            case "MultiPolygon" -> { if(!n.isArray() || n.isEmpty() || n.size()>maxPolygons)throw new IllegalArgumentException("Geometry bound");var polygons=new Polygon[n.size()];for(int i=0;i<n.size();i++)polygons[i]=polygon(n.get(i),count);yield factory.createMultiPolygon(polygons); }
             default -> throw new IllegalArgumentException("Unsupported geometry");
         };
-        if(result.isEmpty() || !new IsValidOp(result).isValid())throw new IllegalArgumentException("Invalid geometry topology");
-        return result;
     }
 
     Geometry nwsBoundary(IntelligenceEvent.Shape shape) {
@@ -90,11 +97,13 @@ public class SpatialGeometry {
         return locationGeometry(read(shape),lat,lon);
     }
     LocationMatch locationGeometry(Geometry source,double lat,double lon) {
+        var bounds = source.getEnvelopeInternal();
+        if(Math.abs(lat)>85 || bounds.getMinY() < -85 || bounds.getMaxY() > 85)return new LocationMatch(null,null,"POLAR_GEOMETRY_NOT_ASSESSED");
         var geometry=aligned(source,lon);
-        if(Math.abs(lat)>85 || Arrays.stream(geometry.getCoordinates()).anyMatch(c->Math.abs(c.y)>85))return new LocationMatch(null,null,"POLAR_GEOMETRY_NOT_ASSESSED");
-        var point=factory.createPoint(new Coordinate(lon,lat));boolean intersects=geometry.intersects(point);
-        var near=DistanceOp.nearestPoints(point,geometry);double km=intersects?0:distance.kilometers(near[0].y,wrap(near[0].x),near[1].y,wrap(near[1].x));
-        return new LocationMatch(intersects,km,"PLANAR_TOPOLOGY_SPHERICAL_DISTANCE");
+        var point=factory.createPoint(new Coordinate(lon,lat));
+        if (geometry.intersects(point)) return new LocationMatch(true,0.,"PLANAR_TOPOLOGY_SPHERICAL_DISTANCE");
+        var near=DistanceOp.nearestPoints(point,geometry);
+        return new LocationMatch(false,distance.kilometers(near[0].y,wrap(near[0].x),near[1].y,wrap(near[1].x)),"PLANAR_TOPOLOGY_SPHERICAL_DISTANCE");
     }
     public record RouteMatch(Boolean intersects,Double lengthWithinKm,List<Integer> segmentIndices,String method) {}
     public RouteMatch route(IntelligenceEvent.Shape shape,List<RoutePoint> points) {
@@ -103,7 +112,8 @@ public class SpatialGeometry {
     }
     RouteMatch routeGeometry(Geometry geometry,List<RoutePoint> points) {
         if(points.size()<2 || points.size()>20000)throw new IllegalArgumentException("Route bound");
-        if(points.stream().anyMatch(p->Math.abs(p.latitude())>85)||Arrays.stream(geometry.getCoordinates()).anyMatch(c->Math.abs(c.y)>85))return new RouteMatch(null,null,List.of(),"POLAR_GEOMETRY_NOT_ASSESSED");
+        var bounds = geometry.getEnvelopeInternal();
+        if(points.stream().anyMatch(p->Math.abs(p.latitude())>85) || bounds.getMinY() < -85 || bounds.getMaxY() > 85)return new RouteMatch(null,null,List.of(),"POLAR_GEOMETRY_NOT_ASSESSED");
         var indices=new ArrayList<Integer>();double length=0;int work=0;
         for(int i=0;i<points.size()-1;i++){
             var a=points.get(i);var b=points.get(i+1);double end=b.longitude();while(end-a.longitude()>180)end-=360;while(end-a.longitude()< -180)end+=360;

@@ -11,6 +11,7 @@ import { journeySchema, type Journey } from '../../types/journey';
 import { archiveStart, baseProducts, dateIsPublished, overlayProducts } from '../../lib/maps/gibs';
 import { globeFamilies, type GlobeFamily } from '../../lib/maps/globe';
 import TerrainCredits from './TerrainCredits';
+import WildfireCoverageDetails from './WildfireCoverageDetails';
 import type { GlobeImagery } from './EarthRenderer';
 import { safeSourceUrl } from '../../types/hazard';
 import { formatTimestamp } from '../../lib/utils/dateUtils';
@@ -101,6 +102,7 @@ export default function EarthControls({
         <p role="status">{wildfireCoverageMessage[fireReport.coverage]} {fireReport.items.length} mapped perimeters.</p>
         {fireReport.retrievedAt && <p>Retrieved {formatTimestamp(fireReport.retrievedAt)}.</p>}
         {(fireReport.rejected > 0 || fireReport.truncated) && <p>Some source geometries were excluded.</p>}
+        <WildfireCoverageDetails report={fireReport} />
         {fireReport.items.length > 0 && <><label>Focus a wildfire<select value={fireSelection} onChange={event => {
           setFireSelection(event.target.value);
           onFireFocus(fireReport.items.find(item => String(item.incident.id) === event.target.value) ?? null);

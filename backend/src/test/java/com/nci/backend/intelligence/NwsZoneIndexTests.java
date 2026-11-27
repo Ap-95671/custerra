@@ -12,6 +12,26 @@ import static org.assertj.core.api.Assertions.*;
 class NwsZoneIndexTests {
     @TempDir Path directory;
 
+    @Test void diskRowsAreValidatedOnceAndAnInPlaceChangeCannotChangeTheEvidence() throws Exception {
+        var fixture = new IntelligenceTests();
+        var catalog = directory.resolve("zones.ndjson");
+        String reference = "forecast/MDZ013";
+        var record = fixture.json.createObjectNode().put("key", reference);
+        record.set("geometry", fixture.json.readTree("""
+            {"type":"Polygon","coordinates":[[[-77,38],[-76,38],[-76,39],[-77,39],[-77,38]]]}
+            """));
+        String row = record.toString();
+        Files.writeString(catalog, row); // Last NDJSON row without a newline.
+        var index = new NwsZoneIndex(fixture.json,fixture.spatial,catalog.toString());
+        try {
+            var notice = fixture.parser().parseNws(fixture.json.readTree(fixture.nws(
+                ",\"affectedZones\":[\"https://api.weather.gov/zones/"+reference+"\"]", "null")),IntelligenceTests.NOW).items().getFirst();
+            assertThat(index.new Location(38.5,-76.5,25).match(notice).intersects()).isTrue();
+            Files.writeString(catalog, row.replace("-76", "-75"));
+            assertThat(index.new Location(38.5,-76.5,25).match(notice).method()).isEqualTo("NWS_ZONE_COVERAGE_UNAVAILABLE");
+        } finally { index.close(); }
+    }
+
     @Test void matchesOfficialZoneIdAndTypeWithoutTreatingOtherGeographyAsEvidence() throws Exception {
         var fixture = new IntelligenceTests();
         var catalog = directory.resolve("zones.ndjson");

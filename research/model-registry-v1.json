@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "models": {
+    "high-flow-logistic-v1": {
+      "status": "RESEARCH_ONLY",
+      "target": "Next-day daily mean discharge above frozen gauge-specific 1990\u20131999 p95",
+      "artifacts": {
+        "model": {
+          "path": "streamflow-logistic-v1.json",
+          "sha256": "6d80979a636054291b19996d741c2f15a5b0e17f2ee1e47216d2ea8e99871a42"
+        },
+        "evaluation": {
+          "path": "streamflow-evaluation-v1.json",
+          "sha256": "92f91cc5a41c79a4df08aa6969ac43fd86c1ee86e21ca8424aae9fa3719fc66e"
+        },
+        "dataset": {
+          "path": "streamflow-dataset-v1.json",
+          "sha256": "60328e25b6d200ba154f946765bd4478dc359cdaef4a7eb7756d3289080622e3"
+        }
+      }
+    }
+  }
+}

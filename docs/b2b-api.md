@@ -4,7 +4,7 @@ This foundation provides authenticated external access to the existing USGS evid
 
 ## Credentials and ownership
 
-An ordinary signed-in account can manage its own developer clients at `/api/v1/developer`. Each account receives one private developer organization when its first client is created. There are no team invitations, organizational identity verification or shared memberships yet. All management writes require the existing session cookie and a fresh `X-CSRF-TOKEN`; API keys cannot manage clients or read consumer resources.
+An ordinary signed-in account can manage personal clients at `/api/v1/developer`. Workspace owners and administrators can also manage organization credentials at `/api/v1/organizations/{tenant}/developer`, where `tenant` is the workspace ID. Both management paths use the existing session cookie and `X-CSRF-TOKEN` for writes. API keys access the fixed external evidence operations.
 
 | Method/path | Behavior |
 | --- | --- |
@@ -14,7 +14,9 @@ An ordinary signed-in account can manage its own developer clients at `/api/v1/d
 | `POST /api/v1/developer/clients/{id}/rotate` | Atomically revoke old key and return a new credential |
 | `GET /api/v1/developer/usage` | Organization ID, plan, limits and admitted requests today |
 
-Keys are shown only at creation/rotation with `Cache-Control: no-store`. Each uses 32 cryptographically random bytes; only a SHA-256 hash and eight-character identification suffix are stored. Unlike passwords, these secrets have sufficient generated entropy for a fast hash. Keys expire after 90 days. At most five unexpired, unrevoked clients are active per account. Store credentials in a server-side secret manager; never embed them in a public browser bundle, URL or source repository.
+The same five paths under `/api/v1/organizations/{tenant}/developer` provide tenant-wide quota and key management. Each workspace starts with a separate development plan and is limited to five active credentials. When an administrator leaves, is removed, or loses the role, credentials that administrator issued are revoked in the membership transaction. Admission also checks the current issuer’s role. Re-admission uses a new credential. Key creation, explicit revocation and rotation are recorded in the organization audit.
+
+Keys are shown only at creation or rotation with `Cache-Control: no-store`. Each uses 32 cryptographically random bytes. Storage contains a SHA-256 hash and eight-character identification suffix. Keys expire after 90 days. A personal developer plan is limited to five active credentials. Store credentials in a server-side secret manager.
 
 V11 adds explicit operation scopes: `nearby`, `location`, and `route`. Supply a nonempty subset when creating a key. Omitted scopes and pre-existing keys retain all three operations for compatibility. Client listings include granted scopes; rotation preserves them. Empty/unknown scopes return 400. Requests lacking the operation's scope return 403 before quota reservation/provider work. Unsupported B2B paths are rejected as out-of-scope without a quota charge. Keys cannot grant operations outside this fixed set. Revoke/recreate a key to change its permissions.
 

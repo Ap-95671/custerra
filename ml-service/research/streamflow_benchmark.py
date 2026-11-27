@@ -35,10 +35,10 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def fetch(gauge):
+def fetch(gauge, first=date(1990, 1, 1), last=date(2024, 12, 31), limit=15000):
     query = urlencode({
         "monitoring_location_id": f"USGS-{gauge}", "parameter_code": "00060", "statistic_id": "00003",
-        "datetime": "1990-01-01/2024-12-31", "limit": 15000, "f": "json",
+        "datetime": f"{first}/{last}", "limit": limit, "f": "json",
     })
     uri = f"{COLLECTION}?{query}"
     if urlparse(uri).hostname != "api.waterdata.usgs.gov":
@@ -52,7 +52,7 @@ def fetch(gauge):
     return data, uri
 
 
-def approved_rows(data, gauge):
+def approved_rows(data, gauge, first=date(1990, 1, 1), last=date(2024, 12, 31), minimum=7500):
     document = json.loads(data)
     if document.get("type") != "FeatureCollection" or any(link.get("rel") == "next" for link in document.get("links", [])):
         raise ValueError(f"Incomplete archive for {gauge}.")
@@ -73,10 +73,10 @@ def approved_rows(data, gauge):
         if not math.isfinite(value) or value < 0:
             continue
         when = date.fromisoformat(fields["time"][:10])
-        if not 1990 <= when.year <= 2024 or when in rows and rows[when] != value:
+        if not first <= when <= last or when in rows and rows[when] != value:
             raise ValueError(f"Ambiguous daily means at {gauge}.")
         rows[when] = value
-    if len(rows) < 7500:
+    if len(rows) < minimum:
         raise ValueError(f"Insufficient approved data at {gauge}: {len(rows)} days.")
     return rows
 
@@ -252,13 +252,19 @@ def infer(model_file, data_file, gauge, cutoff):
     predictors = features(values, cutoff, threshold)
     if predictors is None:
         raise ValueError("Seven consecutive available daily means through the cutoff are required.")
+    probability = logistic_probability(model, predictors)
+    return {"model": model["modelVersion"], "gauge": gauge, "targetDate": str(cutoff + ONE_DAY),
+            "referenceThresholdCfs": threshold, "historicalModelProbability": probability,
+            "classification": "research high-flow indicator"}
+
+
+def logistic_probability(model, predictors):
     standard = (np.asarray(predictors) - model["scalerMean"]) / model["scalerScale"]
     score = float(standard @ model["coefficients"] + model["intercept"])
     score = float(np.clip(score, logit([1e-6])[0, 0], logit([1 - 1e-6])[0, 0]))
     calibrated = model["calibrationSlope"] * score + model["calibrationIntercept"]
-    return {"model": model["modelVersion"], "gauge": gauge, "targetDate": str(cutoff + ONE_DAY),
-            "referenceThresholdCfs": threshold, "historicalModelProbability": 1 / (1 + math.exp(-calibrated)),
-            "classification": "research high-flow indicator"}
+    # Avoid overflow without changing the calibrated probabilities in the representable range.
+    return 1 / (1 + math.exp(-calibrated)) if calibrated >= 0 else math.exp(calibrated) / (1 + math.exp(calibrated))
 
 
 if __name__ == "__main__":

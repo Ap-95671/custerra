@@ -7,6 +7,7 @@ import { useLocale } from '../../lib/i18n/locale';
 import { safeSourceUrl } from '../../types/hazard';
 import { intelligenceSchema, type Intelligence } from '../../types/intelligence';
 import { SessionGate } from '../auth/SessionProvider';
+import { OrganizationDeveloperAccess } from '../developer/DeveloperWorkspace';
 const uuid = z.string().uuid();
 const role = z.enum(['OWNER','ADMIN','ANALYST','VIEWER']);
 const roleNames = { OWNER: 'Owner', ADMIN: 'Administrator', ANALYST: 'Analyst', VIEWER: 'Viewer' };
@@ -21,6 +22,7 @@ const auditNames: Record<string, string> = {
   DECLINED: 'Declined invitation', CANCELLED: 'Cancelled invitation', MEMBER_REMOVED: 'Removed member',
   ROLE_CHANGED: 'Changed a role', LEFT: 'Left workspace', OWNERSHIP_TRANSFERRED: 'Transferred ownership',
   ASSET_CREATED: 'Added asset', ASSET_UPDATED: 'Edited asset', ASSET_REMOVED: 'Removed asset',
+  API_KEY_CREATED: 'Created API key', API_KEY_REVOKED: 'Revoked API key', API_KEY_ROTATED: 'Rotated API key',
 };
 type Asset = z.infer<typeof asset>;
 type Overview = z.infer<typeof overview>;
@@ -141,6 +143,7 @@ function Workspace() {
         {activity && <><h3>Recent workspace activity</h3><ul>{activity.map((item, index) => <li key={index}>{dateTime(item.occurredAt)} · {item.actor} · {auditNames[item.action] ?? 'Workspace change'}</li>)}</ul>
           <button onClick={() => setActivity(undefined)}>Close audit history</button></>}
       </section>
+      {admin && <OrganizationDeveloperAccess key={chosen.id} tenant={chosen.id} />}
       <section className="feature-card"><h2>Asset inventory</h2>
         <p>Evidence checks use the most recent seven days of available source records and disclose source coverage.</p>
         {editor && <button disabled={busy} onClick={() => setEditing(null)}>Add an authorized site</button>}

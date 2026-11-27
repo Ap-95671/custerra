@@ -9,11 +9,17 @@ const perimeterGeometry = z.discriminatedUnion('type', [
 const incident = z.object({
   id: z.number().int().positive(), name: z.string(), mappedAt: z.string().nullable(),
   sourceUpdatedAt: z.string().nullable(), sourceAcres: z.number().nonnegative().nullable(),
+  geometryProcessing: z.string().optional(), originalGeometrySha256: z.string().optional(), finerSource: z.boolean().optional(),
 });
 const perimeter = z.object({ incident, latitude: z.number(), longitude: z.number(), geometry: perimeterGeometry });
 const report = z.object({
   coverage: z.enum(['PARTIAL', 'STALE', 'UNAVAILABLE']), retrievedAt: z.string().nullable(),
   sourceUrl: z.string(), rejected: z.number().int().nonnegative(), truncated: z.boolean(),
+  diagnostics: z.object({ rowsExamined: z.number().int().nonnegative(), repaired: z.number().int().nonnegative(), finerSourceRows: z.number().int().nonnegative().optional(),
+    rejectionReasons: z.record(z.string(), z.number().int().nonnegative()), responseSha256: z.string(),
+    finerResponseSha256: z.string().nullish(),
+  }).nullish(),
+  sourceIssue: z.string().nullish(),
 });
 
 export const wildfireSource = 'https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824';
