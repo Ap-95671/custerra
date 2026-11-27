@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Custerra",
+    "slug": "custerra-mobile",
+    "version": "0.1.0",
+    "orientation": "default",
+    "ios": { "bundleIdentifier": "org.custerra.mobile", "userInterfaceStyle": "light" },
+    "android": {
+      "package": "org.custerra.mobile",
+      "blockedPermissions": ["android.permission.ACCESS_BACKGROUND_LOCATION", "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW", "android.permission.VIBRATE"]
+    },
+    "updates": { "enabled": false },
+    "plugins": [
+      ["expo-location", {
+        "locationWhenInUsePermission": "Custerra uses your location only when you ask to look for nearby hazard information.",
+        "isIosBackgroundLocationEnabled": false,
+        "isAndroidBackgroundLocationEnabled": false,
+        "isAndroidForegroundServiceEnabled": false
+      }],
+      "expo-secure-store"
+    ]
+  }
+}
