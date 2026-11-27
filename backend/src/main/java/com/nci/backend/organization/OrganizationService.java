@@ -317,7 +317,7 @@ public class OrganizationService {
         one("select id from workspace_organization where id=? for no key update",(rs,row) -> id(rs,1),tenant);
     }
 
-    private List<Asset> assets(UUID tenant) {
+    List<Asset> assets(UUID tenant) {
         return jdbc.query("""
                 select id,name,latitude,longitude,radius_km,created_at from organization_asset
                 where organization_id=? order by name,id

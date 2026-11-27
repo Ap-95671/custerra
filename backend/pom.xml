@@ -15,6 +15,9 @@
     <description>Natural-hazard intelligence API foundation</description>
     <properties>
         <java.version>21</java.version>
+        <!-- Override Boot 4.0.9's affected HTTP Core releases for the webhook transport. -->
+        <httpclient5.version>5.6.5</httpclient5.version>
+        <httpcore5.version>5.4.4</httpcore5.version>
     </properties>
     <dependencies>
         <dependency><groupId>org.locationtech.jts</groupId><artifactId>jts-core</artifactId><version>1.20.0</version></dependency>

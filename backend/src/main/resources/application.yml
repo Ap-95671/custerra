@@ -73,6 +73,8 @@ custerra:
       public-key: ${VAPID_PUBLIC_KEY:}
       private-key: ${VAPID_PRIVATE_KEY:}
       subject: ${VAPID_SUBJECT:}
+  organization-reports:
+    enabled: ${CUSTERRA_ORGANIZATION_REPORTS_ENABLED:true}
 
 management:
   endpoints:

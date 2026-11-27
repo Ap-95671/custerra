@@ -9,6 +9,7 @@ import { intelligenceSchema, type Intelligence } from '../../types/intelligence'
 import { SessionGate } from '../auth/SessionProvider';
 import { OrganizationDeveloperAccess } from '../developer/DeveloperWorkspace';
 import OrganizationWebhooks from '../developer/OrganizationWebhooks';
+import { OrganizationReports } from './OrganizationReports';
 const uuid = z.string().uuid();
 const role = z.enum(['OWNER','ADMIN','ANALYST','VIEWER']);
 const roleNames = { OWNER: 'Owner', ADMIN: 'Administrator', ANALYST: 'Analyst', VIEWER: 'Viewer' };
@@ -146,6 +147,7 @@ function Workspace() {
       </section>
       {admin && <OrganizationDeveloperAccess key={chosen.id} tenant={chosen.id} />}
       {admin && <OrganizationWebhooks key={`webhooks:${chosen.id}`} tenant={chosen.id} />}
+      {admin && <OrganizationReports key={`reports:${chosen.id}`} tenant={chosen.id} />}
       <section className="feature-card"><h2>Asset inventory</h2>
         <p>Evidence checks use the most recent seven days of available source records and disclose source coverage.</p>
         {editor && <button disabled={busy} onClick={() => setEditing(null)}>Add an authorized site</button>}

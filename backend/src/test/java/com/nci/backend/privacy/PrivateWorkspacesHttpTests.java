@@ -53,6 +53,7 @@ class PrivateWorkspacesHttpTests {
             secondAlice.login(alice.username);
             try {
                 unauthenticated.call("GET","family/shares",null,401);
+                unauthenticated.call("GET","family/automatic",null,401);
                 unauthenticated.call("GET","auth/account/export",null,401);
                 alice.raw("POST","family/contacts",Map.of("username",bob.username),null,403);
                 var contact = alice.call("POST","family/contacts",Map.of("username",bob.username),201).get("id").asText();
@@ -61,6 +62,9 @@ class PrivateWorkspacesHttpTests {
                 alice.call("PATCH","family/contacts/"+contact,Map.of("decision","ACCEPT"),404);
                 outsider.call("PATCH","family/contacts/"+contact,Map.of("decision","ACCEPT"),404);
                 bob.call("PATCH","family/contacts/"+contact,Map.of("decision","ACCEPT"),204);
+                bob.raw("PUT","family/automatic/preferences/"+contact,Map.of("receive",true,"push",false),null,403);
+                bob.call("PUT","family/automatic/preferences/"+contact,Map.of("receive",true,"push",false),204);
+                assertThat(bob.raw("GET","family/automatic",null,null,200).headers().firstValue("cache-control")).hasValue("no-store");
                 alice.call("POST","family/shares",Map.of("contactId",contact,"kind","LOCATION","minutes",61,
                         "latitude",28.5,"longitude",77.2),400);
                 String location = alice.call("POST","family/shares",share,201).get("id").asText();
@@ -132,6 +136,10 @@ class PrivateWorkspacesHttpTests {
                 bob.call("PATCH","organizations/invitations/"+invitation,Map.of("decision","ACCEPT"),204);
                 assertThat(bob.call("GET","organizations/"+north,null,200).get("assets").toString()).contains("North inventory");
                 bob.call("GET","organizations/"+north+"/export",null,403);
+                bob.call("GET","organizations/"+north+"/asset-reports",null,403);
+                outsider.call("GET","organizations/"+north+"/asset-reports",null,404);
+                alice.call("PUT","organizations/"+north+"/asset-reports/schedule",Map.of("cadenceHours",6,"hazardTypes",java.util.List.of("FLOOD")),204);
+                assertThat(alice.call("GET","organizations/"+north+"/asset-reports",null,200).get("schedule").get("cadenceHours").asInt()).isEqualTo(6);
                 bob.call("GET","organizations/"+north+"/audit",null,403);
                 bob.call("GET","organizations/"+south,null,404);
                 outsider.call("DELETE","organizations/"+south+"/assets/"+asset,null,404);

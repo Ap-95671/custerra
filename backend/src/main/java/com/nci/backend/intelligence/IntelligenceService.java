@@ -47,7 +47,7 @@ public class IntelligenceService {
         return sachet.fetch();
     }
     public Response nearby(double lat,double lon,double radius,int days){new HazardQuery(lat,lon,radius,clock.instant().minus(Duration.ofDays(days)),clock.instant());if(days<1||days>30)throw new IllegalArgumentException("Lookback bound");return nearby(snapshots(),lat,lon,radius,days);}
-    Response nearby(List<IntelligenceFeed.Snapshot> sources,double lat,double lon,double radius,int days){
+    public Response nearby(List<IntelligenceFeed.Snapshot> sources,double lat,double lon,double radius,int days){
         var now=clock.instant();var items=new ArrayList<Item>();
         var area = zones == null ? null : zones.new Location(lat, lon, radius);
         for(var source:sources)for(var event:source.items()){
