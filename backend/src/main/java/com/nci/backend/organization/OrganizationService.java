@@ -1,5 +1,7 @@
 package com.nci.backend.organization;
 
+import com.nci.backend.webhook.WebhookOutbox;
+
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Timestamp;
@@ -22,10 +24,12 @@ import org.springframework.web.server.ResponseStatusException;
 public class OrganizationService {
     private final JdbcTemplate jdbc;
     private final Clock clock;
+    private final WebhookOutbox webhooks;
 
-    public OrganizationService(JdbcTemplate jdbc, Clock clock) {
+    public OrganizationService(JdbcTemplate jdbc, Clock clock, WebhookOutbox webhooks) {
         this.jdbc = jdbc;
         this.clock = clock;
+        this.webhooks = webhooks;
     }
 
     enum Role { OWNER, ADMIN, ANALYST, VIEWER }
@@ -183,7 +187,10 @@ public class OrganizationService {
             requireAssignable(organization,role);
             jdbc.update("update organization_member set role=? where organization_id=? and account_id=?",role.name(),tenant,member);
         }
-        if (old == Role.ADMIN && role != Role.ADMIN) revokeDelegatedKeys(tenant, member);
+        if (old == Role.ADMIN && role != Role.ADMIN) {
+            revokeDelegatedKeys(tenant, member);
+            webhooks.revokeDelegated(tenant,member);
+        }
         audit(tenant,actor,role == null ? "MEMBER_REMOVED" : "ROLE_CHANGED",member);
     }
 
@@ -192,7 +199,10 @@ public class OrganizationService {
         var org = access(actor,tenant,true);
         if (org.role() == Role.OWNER) throw conflict();
         jdbc.update("delete from organization_member where organization_id=? and account_id=?",tenant,actor);
-        if (org.role() == Role.ADMIN) revokeDelegatedKeys(tenant, actor);
+        if (org.role() == Role.ADMIN) {
+            revokeDelegatedKeys(tenant, actor);
+            webhooks.revokeDelegated(tenant,actor);
+        }
         audit(tenant,actor,"LEFT",actor);
     }
 
@@ -220,12 +230,14 @@ public class OrganizationService {
             jdbc.update("insert into organization_asset values (?,?,?,?,?,?,?)",asset,tenant,name.strip(),
                     latitude,longitude,radius,stamp(clock.instant()));
             audit(tenant,actor,"ASSET_CREATED",asset);
+            webhooks.asset(tenant,WebhookOutbox.Event.ASSET_CREATED,asset);
         } else {
             int updated = jdbc.update("""
                     update organization_asset set name=?,latitude=?,longitude=?,radius_km=? where id=? and organization_id=?
                     """,name.strip(),latitude,longitude,radius,asset,tenant);
             if (updated == 0) throw notFound();
             audit(tenant,actor,"ASSET_UPDATED",asset);
+            webhooks.asset(tenant,WebhookOutbox.Event.ASSET_UPDATED,asset);
         }
         return asset(tenant,asset);
     }
@@ -235,6 +247,7 @@ public class OrganizationService {
         require(access(actor,tenant,true),Role.OWNER,Role.ADMIN,Role.ANALYST);
         if (jdbc.update("delete from organization_asset where id=? and organization_id=?",asset,tenant)==0) throw notFound();
         audit(tenant,actor,"ASSET_REMOVED",asset);
+        webhooks.asset(tenant,WebhookOutbox.Event.ASSET_REMOVED,asset);
     }
 
     @Transactional(readOnly=true)
@@ -271,6 +284,10 @@ public class OrganizationService {
     private void revokeDelegatedKeys(UUID tenant, UUID member) {
         jdbc.update("""
             update api_client c set revoked_at=? from api_organization o
+            where c.organization_id=o.id and o.workspace_id=? and c.issued_by=? and c.revoked_at is null
+            """, stamp(clock.instant()), tenant, member);
+        jdbc.update("""
+            update sandbox_api_client c set revoked_at=? from api_organization o
             where c.organization_id=o.id and o.workspace_id=? and c.issued_by=? and c.revoked_at is null
             """, stamp(clock.instant()), tenant, member);
     }

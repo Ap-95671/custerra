@@ -136,6 +136,37 @@ class ApiClientTests {
     .content("{\"name\":\""+workspace+"\"}")).andExpect(status().isCreated()).andReturn();
   return UUID.fromString(new tools.jackson.databind.ObjectMapper().readTree(response.getResponse().getContentAsString()).path("id").asText());
  }
+
+ @Test void sandboxUsesIndependentCredentialStorageScopeQuotaAndSanitizedHistory() throws Exception {
+  UUID tenant=createWorkspace(name,"Sandbox fixture");
+  String management="/api/v1/organizations/"+tenant+"/developer";
+  var result=mvc.perform(post(management+"/clients?environment=SANDBOX")
+      .with(accountUser(name)).with(csrf()).contentType("application/json").content("{\"name\":\"Synthetic client\",\"scopes\":[\"nearby\"]}"))
+      .andExpect(status().isCreated()).andExpect(header().string("Cache-Control","no-store")).andReturn();
+  var keyData=new tools.jackson.databind.ObjectMapper().readTree(result.getResponse().getContentAsString());
+  String sandbox=keyData.path("apiKey").asText(), client=keyData.path("id").asText();
+  assertThat(sandbox).startsWith("cst_sbx_");
+  String query="/hazards/nearby?latitude=27&longitude=85";
+  mvc.perform(get("/api/v1/sandbox"+query).header("Authorization","Bearer "+issued.apiKey())).andExpect(status().isUnauthorized());
+  mvc.perform(get("/api/v1/b2b"+query).header("Authorization","Bearer "+sandbox)).andExpect(status().isUnauthorized());
+  mvc.perform(get("/api/v1/sandbox/risk/location?latitude=0&longitude=0").header("Authorization","Bearer "+sandbox))
+    .andExpect(status().isForbidden());
+  mvc.perform(get("/api/v1/sandbox"+query).header("Authorization","Bearer "+sandbox)).andExpect(status().isOk())
+    .andExpect(header().string("X-Custerra-Environment","SANDBOX"))
+    .andExpect(jsonPath("$.scope").value("SYNTHETIC_FIXTURE")).andExpect(jsonPath("$.data.items[0].synthetic").value(true));
+  mvc.perform(get(management+"/usage?environment=SANDBOX").with(accountUser(name))).andExpect(status().isOk())
+    .andExpect(jsonPath("$.dailyLimit").value(500)).andExpect(jsonPath("$.requestsToday").value(1));
+  mvc.perform(get(management+"/usage").with(accountUser(name))).andExpect(status().isOk()).andExpect(jsonPath("$.requestsToday").value(0));
+  mvc.perform(get(management+"/history?environment=SANDBOX").with(accountUser(name))).andExpect(status().isOk())
+    .andExpect(jsonPath("$[0].operation").value("nearby")).andExpect(jsonPath("$[0].status").value(200))
+    .andExpect(jsonPath("$[0].latitude").doesNotExist()).andExpect(jsonPath("$[0].apiKey").doesNotExist());
+  mvc.perform(get(management+"/history?environment=SANDBOX").with(accountUser(other))).andExpect(status().isNotFound());
+  mvc.perform(post(management+"/clients/"+client+"/rotate").with(accountUser(name)).with(csrf())).andExpect(status().isNotFound());
+  mvc.perform(delete(management+"/clients/"+client+"?environment=SANDBOX").with(accountUser(name)).with(csrf()))
+    .andExpect(status().isNoContent());
+  mvc.perform(get("/api/v1/sandbox"+query).header("Authorization","Bearer "+sandbox)).andExpect(status().isUnauthorized());
+  verifyNoInteractions(nearby,routes,risk);
+ }
  @Test void concurrentKeysShareAtomicOrganizationQuota() throws Exception {
   var second=clients.create(owner,"Second key");UUID org=jdbc.queryForObject("select id from api_organization where owner_id=?",UUID.class,owner);
   jdbc.update("insert into api_usage_bucket values (?,?,'DAY',99)",org,java.sql.Timestamp.from(Instant.now().truncatedTo(ChronoUnit.DAYS)));
