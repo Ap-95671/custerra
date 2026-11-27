@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "datasets": [
+    {
+      "region": "NPL",
+      "geography": "Nepal",
+      "year": 2020,
+      "version": "WP00685 / Global1 2020 BSGM",
+      "resolutionArcSeconds": 3,
+      "units": "modeled people per geographic cell",
+      "bounds": [80.060416361, 26.347916763, 88.203749662, 30.447083413],
+      "file": "nepal-2020-worldpop.tif",
+      "sha256": "dd216a54aee0637675ef1965b93099a0e75b9921bcff9be698c32932fe0e80dd",
+      "productUrl": "https://hub.worldpop.org/geodata/summary?id=50027",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "downloadUrl": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/NPL/npl_ppp_2020_UNadj_constrained.tif"
+    },
+    {
+      "region": "BTN",
+      "geography": "Bhutan",
+      "year": 2020,
+      "version": "WP00685 / Global1 2020 BSGM",
+      "resolutionArcSeconds": 3,
+      "units": "modeled people per geographic cell",
+      "bounds": [88.75124966, 26.698750095, 92.120416313, 28.324583422],
+      "file": "bhutan-2020-worldpop.tif",
+      "sha256": "d026b05770deee2c30864157704d1775a20e839502be6c5271ba9f215fc4ddf5",
+      "productUrl": "https://hub.worldpop.org/geodata/summary?id=49940",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "downloadUrl": "https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/BTN/btn_ppp_2020_UNadj_constrained.tif"
+    },
+    {
+      "region": "IND",
+      "geography": "India",
+      "year": 2020,
+      "version": "WP00840 / R2025A v1 alpha",
+      "resolutionArcSeconds": 30,
+      "units": "modeled people per geographic cell",
+      "bounds": [68.19166567390003, 6.750000309, 97.39166555710004, 35.5083335273],
+      "file": "india-2020-r2025a-1km.tif",
+      "sha256": "d8d7cc885f5e7e0e71bf1f909a13a1f398129af19c6b9ea631e7b9679dc7e55c",
+      "productUrl": "https://hub.worldpop.org/geodata/summary?id=77674",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "downloadUrl": "https://data.worldpop.org/GIS/Population/Global_2015_2030/R2025A/2020/IND/v1/1km_ua/constrained/ind_pop_2020_CN_1km_R2025A_UA_v1.tif"
+    }
+  ]
+}
