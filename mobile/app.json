@@ -3,6 +3,7 @@
     "name": "Custerra",
     "slug": "custerra-mobile",
     "version": "0.1.0",
+    "icon": "../frontend/public/brand/app-icon-512.png",
     "orientation": "default",
     "ios": { "bundleIdentifier": "org.custerra.mobile", "userInterfaceStyle": "light" },
     "android": {

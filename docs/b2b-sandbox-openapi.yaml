@@ -11,6 +11,7 @@ paths:
   /hazards/nearby:
     get:
       operationId: nearbyFixture
+      summary: Retrieve a synthetic nearby earthquake observation
       parameters:
         - {$ref: 'b2b-openapi.yaml#/components/parameters/Latitude'}
         - {$ref: 'b2b-openapi.yaml#/components/parameters/Longitude'}
@@ -41,6 +42,7 @@ paths:
   /risk/location:
     get:
       operationId: locationFixture
+      summary: Return a synthetic location assessment
       parameters:
         - {$ref: 'b2b-openapi.yaml#/components/parameters/Latitude'}
         - {$ref: 'b2b-openapi.yaml#/components/parameters/Longitude'}
@@ -72,6 +74,7 @@ paths:
   /risk/route:
     post:
       operationId: routeFixture
+      summary: Return a synthetic assessment of supplied route points
       requestBody:
         required: true
         content:

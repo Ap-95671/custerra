@@ -7,7 +7,8 @@ Approval is required for staging. The available verification targets are local D
 The tested web/API source is local commit `89fa48a`. Later Cycle 5 commits add SDKs, mobile, research and documentation outside the deployed runtime. The combined ARM64 image hash begins `sha256:f908962d02e1ef626cb093fd51ca4a6c9fe48a06b8101b96c84faa67df9ee27e`. This is the local Docker manifest-list identity. Save the delivered registry digest after copying to an approved staging registry. A build for a different architecture requires architecture-specific runtime verification. Preserve the existing Cycle 4 image and the pre-migration backup during rehearsal.
 
 ```sh
-git checkout --detach 89fa48a
+git worktree add --detach ../custerra-stage-build 89fa48a
+cd ../custerra-stage-build
 git rev-parse HEAD
 docker build --platform linux/arm64 -f infrastructure/Dockerfile.demo -t custerra:cycle5-staging .
 docker image inspect --format '{{.Id}} {{.Architecture}}' custerra:cycle5-staging
@@ -33,7 +34,7 @@ SPRING_PROFILES_ACTIVE=production
 SPRING_FLYWAY_ENABLED=false
 SESSION_COOKIE_SECURE=true
 CORS_ALLOWED_ORIGINS=https://STAGING_HOST
-DB_URL=jdbc:postgresql://STAGING_DB_CERTIFICATE_HOST:5432/STAGING_DB?sslmode=verify-full
+DB_URL=jdbc:postgresql://STAGING_DB_CERTIFICATE_HOST:5432/STAGING_DB?sslmode=verify-full&sslrootcert=/tls/root.crt
 DB_USERNAME=runtime_role
 DB_PASSWORD=provided_by_secret_store
 OPS_TOKEN=provided_by_secret_store
@@ -53,11 +54,12 @@ For example, on an already-authorized Docker staging host, run the recorded imag
 ```sh
 docker run -d --name custerra-cycle5-staging --network APPROVED_STAGING_NETWORK \
   --memory 2048m --cpus 1 --stop-timeout 40 --env-file /secure/staging.env \
+  -v /secure/staging-db-ca.crt:/tls/root.crt:ro \
   -p 127.0.0.1:10000:10000 REGISTRY/CUSTERRA@sha256:VERIFIED_DIGEST
 curl --fail --silent https://STAGING_HOST/health
 ```
 
-The 2 GiB allocation is a rehearsal starting point. Final sizing depends on the capacity gates below, plus tenant and background-worker load. When running PostgreSQL independently, account for RAM, caches, storage, I/O latency, maintenance connections and backup retention. Use the split smoke figures only to start sizing calculations.
+The 2 GiB allocation met the measured local traffic and memory gates. The 1.5 GiB run had an unexpected exposure 503. Final sizing depends on the remaining cold-source, tenant worker and hosted capacity gates. When running PostgreSQL independently, account for RAM, caches, storage, I/O latency, maintenance connections and backup retention. Use the split smoke figures only to start sizing calculations.
 
 ## Verification and rollback
 

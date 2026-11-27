@@ -66,10 +66,13 @@ const findings = {
   untranslatedJsx: issues.filter(item => item.kind === 'untranslated JSX').length,
   missingHindiKeys: issues.filter(item => item.kind === 'missing Hindi key').length, issues,
 };
+const strictFiles = process.argv.filter(arg => arg.startsWith('--file=')).map(arg => arg.slice('--file='.length));
 if (process.argv.includes('--json')) process.stdout.write(JSON.stringify(findings, null, 2) + '\n');
 else {
-  for (const issue of issues) process.stdout.write(`${issue.file}:${issue.line} ${issue.kind} ${issue.text}\n`);
+  for (const issue of issues) {
+    if (!strictFiles.length || strictFiles.includes(issue.file))
+      process.stdout.write(`${issue.file}:${issue.line} ${issue.kind} ${issue.text}\n`);
+  }
   process.stdout.write(`${paths.length} TSX files, ${localized} translated call sites, ${issues.length} findings, ${dynamic} dynamic calls for review\n`);
 }
-const strictFiles = process.argv.filter(arg => arg.startsWith('--file=')).map(arg => arg.slice('--file='.length));
 if (process.argv.includes('--strict') && issues.length || issues.some(issue => strictFiles.includes(issue.file))) process.exitCode = 1;

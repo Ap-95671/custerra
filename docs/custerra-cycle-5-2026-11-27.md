@@ -37,7 +37,7 @@ The dedicated `tmp/v3/custerra-development` Git checkout is on `development/cust
 | Expo | Typecheck, two data/transport contract tests, project generation and both Hermes builds passed. Generated iOS metadata requests reduced-accuracy foreground location only. Native binary and device runs remain pending. |
 | npm and Trivy | Web npm audit had zero results. The first combined build flagged two high-severity HTTP Core advisories. Apache HttpClient 5.6.5 and Core 5.4.4 fixed them in the rebuilt image. The patched combined and split images had zero high/critical matches on the cached scan. The native build dependency tree has three moderate npm entries tracing to one advisory. [Apache releases](https://hc.apache.org/news.html) · [Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249) |
 | Source and new Git history | Gitleaks scanned tracked source and the newly added Git commits with redaction and reported zero findings. Full historical publication, live security review and a device-side assessment remain out of scope for this scan scope. |
-| Synthetic PostgreSQL recovery | Eight integrity/failure checks passed, including row-content digests across schema V26 and corruption refusal. Restore was 1.20 s on the local test data. A separate authenticated CMS decrypt-and-restore recovered all 26 migrations. No effect on the user's preview data. |
+| Synthetic PostgreSQL recovery | Eight integrity/failure checks passed, including row-content digests across schema V26 and corruption refusal. Restore took 1.20 s. An authenticated CMS decrypt-and-restore recovered all 26 migrations. The candidate API started against a restored database with outbound work disabled and passed the account and three-language sandbox smoke. |
 | Database TLS and rollback | Patched app applied V26 under hostname-verified TLS. A restricted runtime role was denied DDL and connected over TLS. Cycle 4 application readiness on V26 returned after 11.02 s with outbound work and Flyway disabled. This tested readiness and schema preservation on local fixtures. |
 
 The final combined ARM64 image identity is `sha256:f908962d02e1ef626cb093fd51ca4a6c9fe48a06b8101b96c84faa67df9ee27e`. The combined runtime was built from `89fa48a2ea1e02856bda069d861cf014bbc77f44`. See the [staging runbook](release-acceptance/cycle-5-staging.md) for exact build, privilege, backup, ingress, monitoring and rollback instructions.
@@ -48,7 +48,16 @@ The 30-minute Cycle 4 comparison at 1.5 GiB used an AMD64 container, one vCPU, f
 
 The first ARM64 Cycle 5 image at 2 GiB completed the same workload with every request at HTTP 200, 692.7 MiB peak and no OOM or limit events. It recorded 37.29 ms sustained p95 and 51.81 ms burst p95. Its official-source read took 9.80 s. This image was superseded after the HTTP Core advisories.
 
-The patched native ARM64 image is undergoing corresponding 2 GiB and 1.5 GiB measurements. A separate 180-second diagnostic fetched a fresh CSRF token per write, matching the browser's pattern. All 1,800 sustained and burst requests returned HTTP 200, with 41.43 and 102.63 ms p95 and a 580.1 MiB peak. This shorter run did not establish the cause of the Cycle 4 exposure errors.
+Both patched ARM64 runs used the same candidate digest, one vCPU and the full NOAA catalogue. Each ran 1,800 seconds at 8 requests per second, followed by a 40-second burst at 24 requests per second. Measurements were taken on Docker Desktop while other isolated verification containers were running.
+
+| Candidate allocation | Peak / headroom | Sustained p95 / burst p95 | Unexpected responses | Official-source sample |
+| --- | --- | --- | --- | --- |
+| 1.5 GiB | 595.6 MiB / 61.22% | 36.74 ms / 121.39 ms | One 503 from the exposure path | 4.06 s, partial coverage |
+| 2 GiB | 550.0 MiB / 73.15% | 36.52 ms / 83.29 ms | Zero, all 15,360 requests returned 200 | 4.69 s, partial coverage |
+
+Both runs recorded zero cgroup limit events and zero OOM kills. After an intentional database pause returned HTTP 503, readiness resumed in about 0.06 s in both runs. The 1.5 GiB profile missed the zero-unexpected-5xx gate despite ample measured memory. The logs did not identify the cause of the initial 503. The 2 GiB profile met the measured local memory, mixed latency and application-success thresholds. Individual official-source observations are insufficient to establish cold-provider p95.
+
+A separate 180-second diagnostic fetched a fresh CSRF token per write, matching the browser's pattern. All 1,800 sustained and burst requests returned HTTP 200, with 41.43 and 102.63 ms p95 and a 580.1 MiB peak. This shorter run did not establish the cause of the Cycle 4 exposure errors.
 
 Split image startup and end-to-end SDK checks succeeded. Observed cgroup peaks during this short four-service smoke were approximately 545 MiB for Spring Boot, 83 MiB for Next, 95 MiB for PostgreSQL and 77 MiB for the experimental research API, with zero memory-limit events. The split smoke is a startup and functional measurement. Worker backlogs, concurrent ingestion, repeated independent cold-source p95 and hosted representativeness remain separate gates.
 
