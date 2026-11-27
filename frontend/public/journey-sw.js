@@ -43,13 +43,13 @@ self.addEventListener('push', event => {
     if (payload.expiresAt !== undefined && !(typeof payload.expiresAt === 'string' && Date.parse(payload.expiresAt) > Date.now())) return;
     // Stable browser tag additionally replaces an already-visible copy if storage was evicted.
     if (!await claimPush(payload.id).catch(() => true)) return;
-    await self.registration.showNotification(payload.title.slice(0,160), { body: payload.body.slice(0,800), tag: `custerra-${payload.id}`, renotify: false, data: { id: payload.id } });
+    await self.registration.showNotification(payload.title.slice(0,160), { body: payload.body.slice(0,800), tag: `custerra-${payload.id}`, renotify: false, data: { id: payload.id, family: payload.channel === 'family' } });
   })());
 });
 self.addEventListener('notificationclick', event => {
   event.notification.close(); const id = event.notification.data?.id;
   if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) return;
-  const url = new URL(`/alerts?notice=${id}`, self.location.origin).href;
+  const url = new URL(event.notification.data?.family === true ? '/safety/contacts' : `/alerts?notice=${id}`, self.location.origin).href;
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async windows => {
     const existing = windows.find(window => new URL(window.url).origin === self.location.origin);
     if (existing) { await existing.navigate(url); return existing.focus(); } return self.clients.openWindow(url);

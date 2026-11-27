@@ -105,6 +105,8 @@ public class FamilyService {
             if (!contact.accepted() && !contact.status().equals("PENDING")) return;
             status = "REVOKED";
             jdbc.update("delete from family_share where contact_id=?",id);
+            jdbc.update("delete from family_notice_grant where contact_id=?",id);
+            jdbc.update("delete from family_notice_preference where contact_id=?",id);
         } else {
             if (!owner.equals(contact.invitee())) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
             if (!contact.status().equals("PENDING") || !contact.expiresAt().isAfter(now)) {

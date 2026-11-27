@@ -7,6 +7,7 @@ import { useLocale } from '../../lib/i18n/locale';
 import { safeSourceUrl } from '../../types/hazard';
 import { pointSchema, storedRouteSchema } from '../../types/journey';
 import { SessionGate } from '../auth/SessionProvider';
+import { AutomaticFamilyNotices } from './AutomaticFamilyNotices';
 
 const uuid = z.string().uuid();
 const kind = z.enum(['LOCATION', 'JOURNEY', 'CHECK_IN', 'ALERT']);
@@ -215,6 +216,7 @@ function FamilyPanel() {
       </li>)}</ul>
       {content && <section aria-label="Shared information"><h3>{labels[content.grant.kind]}</h3><SharedContent item={content} /><button onClick={() => setContent(undefined)}>Close details</button></section>}
     </section>
+    <AutomaticFamilyNotices contacts={accepted} />
     {activity && <section className="feature-card"><h2>Consent and access history</h2>
       {activity.length ? <ol>{activity.map((item, index) => <li key={index}>{dateTime(item.time)} · {item.yours ? 'You' : 'Contact'} · {actions[item.action]}{item.kind && <> · {labels[item.kind]}</>}</li>)}</ol> : <p>No recent activity.</p>}
       <button onClick={() => setActivity(undefined)}>Close history</button>
