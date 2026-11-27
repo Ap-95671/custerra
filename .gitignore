@@ -5,7 +5,15 @@
 .env.*
 !.env.example
 backend/target/
+sdk/java/target/
+sdk/python/build/
+sdk/python/*.egg-info/
 frontend/node_modules/
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/android/
+mobile/ios/
 frontend/.next/
 frontend/dist/
 coverage/
