@@ -1,8 +1,9 @@
+import { displayLabel } from '../utils/displayLabels';
 import type { HazardItem } from '../../types/hazard';
 export const hazardLayers = {
   earthquakes: { label: 'Earthquake observations', symbol: '●', color: 'var(--hazard-quake)' },
-  thermal: { label: 'Fire / Thermal Anomalies', symbol: '▲', color: 'var(--hazard-thermal)' },
-  global: { label: 'Global Disaster Events', symbol: '◆', color: 'var(--hazard-advisory)' },
+  thermal: { label: 'Satellite thermal detections', symbol: '▲', color: 'var(--hazard-thermal)' },
+  global: { label: 'GDACS advisories', symbol: '◆', color: 'var(--hazard-advisory)' },
 } as const;
 export type HazardLayer = keyof typeof hazardLayers;
 export function eventLayer(event: HazardItem['event']): HazardLayer {
@@ -14,5 +15,5 @@ export function hazardLabel(event: HazardItem['event']): string {
   return event.hazardType.replaceAll('_', ' ').toLowerCase();
 }
 export function informationLabel(value: string): string {
-  return value === 'OBSERVED_EVENT' ? 'Observation' : value.replaceAll('_', ' ').toLowerCase();
+  return value === 'OBSERVED_EVENT' ? 'Observation' : displayLabel(value);
 }

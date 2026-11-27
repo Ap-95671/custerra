@@ -1,0 +1,248 @@
+{
+  "date": "2026-11-02",
+  "repository": "Ap-95671/custerra",
+  "visibility": "private",
+  "candidate": "9d044676b7abda01b68024ba9b12aadc9e323596",
+  "tree": "8210f7bb24c9480c111e9bec9b824fa85b31381a",
+  "base": "bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+  "sourceFingerprint": "sha256:f6b53ca14ff7e297b5df690f21bd5fa6120cc2759bf198ffa90916a904c1b7d4",
+  "branch": "acceptance/security-and-operations",
+  "pullRequest": "https://github.com/Ap-95671/custerra/pull/1",
+  "changedSourceChecks": [
+    {
+      "path": ".github/workflows/verify.yml",
+      "localBlob": "4d29f004764b8db932b50a27c041578709cc82d0",
+      "remoteBlob": "4d29f004764b8db932b50a27c041578709cc82d0",
+      "match": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.backend",
+      "localBlob": "a10bf20b2deb16d95d836b5aa625212b90cb8133",
+      "remoteBlob": "a10bf20b2deb16d95d836b5aa625212b90cb8133",
+      "match": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.frontend",
+      "localBlob": "83e2e32c09f95f96e625fd6358784b0e5f5f771f",
+      "remoteBlob": "83e2e32c09f95f96e625fd6358784b0e5f5f771f",
+      "match": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.demo",
+      "localBlob": "8081b54cbc87df3a384d440ee772f250ab84200d",
+      "remoteBlob": "8081b54cbc87df3a384d440ee772f250ab84200d",
+      "match": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.ml",
+      "localBlob": "4bf90726e1d0046a0fe5834dfeaad803772fc3d5",
+      "remoteBlob": "4bf90726e1d0046a0fe5834dfeaad803772fc3d5",
+      "match": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/ProviderHttp.java",
+      "localBlob": "6365686b6e023f3db3c784d1e4755d6aedbfb482",
+      "remoteBlob": "6365686b6e023f3db3c784d1e4755d6aedbfb482",
+      "match": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/ProviderHttpSecurityTests.java",
+      "localBlob": "9016ef195f811ce454115a172526801ec39a59d1",
+      "remoteBlob": "9016ef195f811ce454115a172526801ec39a59d1",
+      "match": true
+    },
+    {
+      "path": "scripts/check-container-advisories.py",
+      "localBlob": "b8abadb3c068c9dd3df9a5c790b10a3212a2a8ae",
+      "remoteBlob": "b8abadb3c068c9dd3df9a5c790b10a3212a2a8ae",
+      "match": true
+    },
+    {
+      "path": "scripts/tests/test_container_advisories.py",
+      "localBlob": "9f674cae99d144a48084e4661c0600ef874fbf1f",
+      "remoteBlob": "9f674cae99d144a48084e4661c0600ef874fbf1f",
+      "match": true
+    },
+    {
+      "path": "infrastructure/monitoring/prometheus.yml",
+      "localBlob": "333bda66f58b24f519ab69974de736d87a8ecda2",
+      "remoteBlob": "333bda66f58b24f519ab69974de736d87a8ecda2",
+      "match": true
+    },
+    {
+      "path": "infrastructure/monitoring/alerts.yml",
+      "localBlob": "a9425f75884652ff1d6a87c03f65cb31d76683e5",
+      "remoteBlob": "a9425f75884652ff1d6a87c03f65cb31d76683e5",
+      "match": true
+    },
+    {
+      "path": "infrastructure/monitoring/alerts.test.yml",
+      "localBlob": "b2d27445ed793910df21b8d5915924257a53e62a",
+      "remoteBlob": "b2d27445ed793910df21b8d5915924257a53e62a",
+      "match": true
+    },
+    {
+      "path": ".github/workflows/monitoring.yml",
+      "localBlob": "6f3d761aec87da5afd73a0ddaff4cdd984e20135",
+      "remoteBlob": "6f3d761aec87da5afd73a0ddaff4cdd984e20135",
+      "match": true
+    },
+    {
+      "path": "frontend/e2e/auth.spec.ts",
+      "localBlob": "8be1e2748912177e3382e9986ba2458e134a2720",
+      "remoteBlob": "8be1e2748912177e3382e9986ba2458e134a2720",
+      "match": true
+    }
+  ],
+  "applicationRun": {
+    "id": 41329771068,
+    "jobs": [
+      {
+        "id": 124917301603,
+        "name": "backend",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 124917301784,
+        "name": "dependency-report / osv-scan",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 124917301799,
+        "name": "source-secrets",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 124917301830,
+        "name": "containers (frontend)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 124917301869,
+        "name": "containers (backend)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 124917301875,
+        "name": "containers (demo)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 124917301890,
+        "name": "frontend",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 124917301968,
+        "name": "containers (ml)",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "id": 124917301987,
+        "name": "research",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "conclusion": "failure",
+    "status": "completed"
+  },
+  "monitoringRun": {
+    "id": 41329770686,
+    "status": "completed",
+    "conclusion": "success",
+    "rules": 6
+  },
+  "local": {
+    "backend": {
+      "discovered": 208,
+      "passed": 143,
+      "skipped": 65,
+      "failed": 0,
+      "errors": 0,
+      "jdk": "21.0.12"
+    },
+    "frontendUnit": 27,
+    "chromeBrowser": 26,
+    "chromeVersion": "155.0.8059.85",
+    "macOS": "27.0.1",
+    "authCaseRepeats": 5,
+    "scriptTests": 12,
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "productionBuild": "PASS"
+  },
+  "render": {
+    "workspaceConfirmedFor": "READ_ONLY_THEN_EXPLICIT_SEPARATE_FREE_STAGING",
+    "existingDemoSource": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+    "existingDeploy": "dep-dbiaeqbncjis73aq7rag",
+    "controlPlaneDeployStatus": "live",
+    "stagingExists": true,
+    "databaseExpiryUtc": "2026-11-24T17:50:00.053931Z",
+    "databaseExpiryIst": "2026-11-24T23:20:00+05:30",
+    "latestMetricSeries": "EMPTY",
+    "liveBackup": "DEFERRED_UNVERIFIED",
+    "stagingProvisioningEvidence": "staging-provisioning.json"
+  },
+  "firms": {
+    "authorizedKeyConfigured": false,
+    "liveRequests": 0
+  },
+  "nativeNotificationTest": "NOT_PERFORMED",
+  "independentSignoffs": "PENDING",
+  "productionDeployment": "NOT_AUTHORIZED_NOT_PERFORMED",
+  "phase2": {
+    "authorization": "EXPLICIT_OWNER_YES_AFTER_BLOCKERS_PRESENTED",
+    "preparation": "VERIFIED_WITH_LIMITATIONS",
+    "profile": "https://github.com/Ap-95671",
+    "profileCommit": "32d6a7a17df0333b8ba3ce89b5248ba372c36f39",
+    "pins": [
+      "abhiai-backend",
+      "abhiai-frontend",
+      "atomic-model"
+    ],
+    "documentationPr": "https://github.com/Ap-95671/custerra/pull/12",
+    "documentationCommit": "c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+    "documentationFiles": 20,
+    "prDraft": true,
+    "prMerged": false,
+    "issuesCreated": 10,
+    "historyCommits": 17,
+    "historyRawFindings": 1,
+    "confirmedCredentialFindings": 0,
+    "publicVisibility": "NOT_AUTHORIZED_NOT_CHANGED",
+    "finalLicence": "PENDING_OWNER_DECISION",
+    "billableActionsUsdObserved": 0
+  },
+  "publication": "TECHNICAL_AND_PRESENTATION_FILES_IN_EXISTING_PRIVATE_REPO; SEPARATE_REVIEWED_PUBLIC_PROFILE_README; INTERNAL_REPORTS_LOCAL",
+  "sourceFiles": {
+    "base": 401,
+    "candidate": 407,
+    "changed": 14,
+    "deleted": 0
+  },
+  "staging": {
+    "url": "https://custerra-v2-staging.onrender.com",
+    "source": "9d044676b7abda01b68024ba9b12aadc9e323596",
+    "status": "LIVE_VERIFIED_WITH_LIMITATIONS",
+    "renderPlan": "free",
+    "neonOrganizationPlan": "free",
+    "httpPassed": 40,
+    "httpFailed": 1,
+    "httpFailure": "weather upstream 502",
+    "remainingRoute": "PASS",
+    "browserOfflineCopyAndSignOutCleanup": "PASS",
+    "networkDisconnectedBrowserTest": "NOT_PERFORMED",
+    "productionDataCopied": false,
+    "paidResourcesCreated": false,
+    "liveBackup": "DEFERRED_UNVERIFIED"
+  }
+}

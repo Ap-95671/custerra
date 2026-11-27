@@ -59,7 +59,7 @@ export default function RoadClosuresPanel({ route, onSelectSegment }: { route: R
     <p>Check Caltrans District 4 for reported closure endpoints within 500 m of the route. A nearby endpoint may be on a different road, lane, ramp or direction.</p>
     <div className="feature-actions">
       <button type="button" disabled={busy} onClick={() => void check()}>Check Caltrans closure reports</button>
-      <a className="button" href={safeSourceUrl(report?.sourceUrl ?? 'https://quickmap.dot.ca.gov/')} target="_blank" rel="noreferrer">Open Caltrans QuickMap ↗</a>
+      <a className="button" href={safeSourceUrl(report?.sourceUrl ?? 'https://quickmap.dot.ca.gov/')} target="_blank" rel="noreferrer">Open Caltrans QuickMap</a>
     </div>
     {busy && <p role="status">Retrieving reported road and lane closures…</p>}
     {error && <p role="alert">{error}</p>}

@@ -1,0 +1,26 @@
+{
+  "observedAt": "2026-11-01T12:29:17.605328+00:00",
+  "gitMetadataPresent": false,
+  "githubRepositoryDocumented": "Ap-95671/custerra",
+  "currentCommit": null,
+  "lastDocumentedHostedCommit": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+  "lastDocumentedDeploy": "dep-dbiaeqbncjis73aq7rag",
+  "liveDatabaseRead": false,
+  "liveExportAuthorized": false,
+  "liveDeploymentAuthorized": false,
+  "historicalVerificationIsNotCurrentAcceptance": true,
+  "githubMainCommitObserved": "8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+  "currentHostedCommitObserved": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+  "hostedDeployStatusObserved": "live",
+  "productionAutoDeployBranch": "main",
+  "databaseControlPlaneStatus": "available",
+  "databaseExpiryObserved": "2026-11-24T17:50:00.053931Z",
+  "databaseSizeMetadataProbe": "FAILED_CONNECTOR_TLS_OR_NETWORK_ALLOWLIST",
+  "liveUserRowsRead": false,
+  "liveBackupDecision": {
+    "status": "DEFERRED_BY_USER",
+    "recordedAt": "2026-11-01T12:48:05.537163+00:00",
+    "instruction": "dont do backup now we will do later",
+    "noExportAuthorized": true
+  }
+}

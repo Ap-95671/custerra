@@ -27,3 +27,4 @@ class FirmsLiveSmokeTests {
         System.out.println("FIRMS nonempty bounded live rows="+result.events().size()+", coverage="+result.coverageStatus()+", retrieved metadata and FRP verified. Detections are not confirmed wildfires.");
     }
 }
+

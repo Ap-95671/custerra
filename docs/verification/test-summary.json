@@ -1,0 +1,14 @@
+{
+  "tests": 205,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 3,
+  "passed": 202,
+  "java": "21",
+  "springBoot": "4.0.9",
+  "postgresql": "17.10",
+  "scope": "FULL_BACKEND_LOCAL_FIXTURES_INCLUDING_FRESH_V4_TO_V11_UPGRADE_AND_LOAD",
+  "frontendUnitPassed": 27,
+  "chromiumPassed": 26,
+  "researchPassed": 5
+}

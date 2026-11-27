@@ -1,13 +1,51 @@
 import {test,expect} from '@playwright/test';
-import {mkdirSync} from 'node:fs';
+import {mkdirSync,readFileSync} from 'node:fs';
 import {baseFixture,intelligence,alert,at,locationId} from './intelligenceFixture';
 test.beforeEach(async({page})=>{await baseFixture(page);mkdirSync('../tmp/v3/screenshots',{recursive:true});});
+
+test('official warning details compare mapped facilities and export partial evidence with attribution', async ({ page }) => {
+  const sourceUrl = 'https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer/51';
+  const report = {
+    status: 'PARTIAL', category: 'FIRE', warning: { title: alert.title, sourceUrl: alert.sourceUrl, issuedAt: alert.issuedAt,
+      updatedAt: alert.updatedAt, expiresAt: alert.expiresAt, retrievedAt: alert.retrievedAt },
+    inventoryAttribution: 'Map services and data available from U.S. Geological Survey, National Geospatial Program.',
+    inventorySourceUrl: sourceUrl, inventoryRetrievedAt: at, assessedAt: at, intersectingRecords: 1,
+    facilities: [{ id: 1, name: 'Synthetic fire station', address: 'Fixture address', longitude: 1, latitude: 1, sourceDate: at }],
+  };
+  let requests = 0;
+  await page.route('**/api/v1/intelligence/exposure/facilities?*', route => {
+    const query = new URL(route.request().url()).searchParams;
+    expect(query.get('alertId')).toBe(alert.id);
+    expect(query.get('category')).toBe('FIRE');
+    requests++;
+    return route.fulfill({ json: report });
+  });
+  await page.goto('/insights');
+  await page.getByRole('button', { name: 'Load available feeds' }).click();
+  await page.getByRole('button', { name: alert.title }).click();
+  expect(requests).toBe(0);
+  await page.getByText('Facilities within the warning area', { exact: true }).click();
+  await page.getByLabel('Facility type').selectOption('FIRE');
+  await page.getByRole('button', { name: 'Check mapped facilities' }).click();
+  await expect(page.getByRole('status').filter({ hasText: 'At least 1 mapped facility within the warning area' })).toBeVisible();
+  await expect(page.getByText('This count is incomplete.', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: report.inventoryAttribution })).toHaveAttribute('href', sourceUrl);
+  await expect(page.getByText('Synthetic fire station', { exact: false })).toBeVisible();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('button', { name: 'Download overlap report' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('custerra-facility-exposure.json');
+  expect(JSON.parse(readFileSync(await download.path(), 'utf8'))).toMatchObject({
+    method: 'USGS facility points on or inside an official NWS alert polygon', ...report,
+  });
+});
 test('timeline filters preserve source times, inspection treats markup as text and explanation is explicit',async({page})=>{
  let reads=0,explanations=0;
  await page.route('**/api/v1/intelligence/timeline',r=>{reads++;return r.fulfill({json:intelligence});});
  await page.route('**/api/v1/intelligence/explain',r=>{explanations++;expect(r.request().headers()['x-csrf-token']).toBe('fixture-token');return r.fulfill({json:{text:'Fixture evidence summary. Overall risk UNKNOWN.',mode:'DETERMINISTIC_SOURCE_SUMMARY'}});});
  await page.goto('/insights');await page.getByRole('button',{name:'Load available feeds'}).click();
- await page.getByRole('button',{name:alert.title}).click();await page.getByText('Unaltered source description').click();
+ await page.getByRole('button',{name:alert.title}).click();await page.getByText('Source description and instructions').click();
  await expect(page.getByText(alert.description,{exact:true})).toBeVisible();await expect(page.locator('img[src="x"]')).toHaveCount(0);
  expect(explanations).toBe(0);await page.getByRole('button',{name:'Explain this evidence'}).click();await expect(page.getByText('Fixture evidence summary.',{exact:false})).toBeVisible();expect(explanations).toBe(1);
  await page.getByLabel('From · UTC inclusive').fill('2026-11-05');await expect(page.getByRole('button',{name:alert.title})).toHaveCount(0);
@@ -22,20 +60,35 @@ test('timeline filters preserve source times, inspection treats markup as text a
  await page.screenshot({path:'../tmp/v3/screenshots/timeline-detail.png',fullPage:true});
 });
 test('saved places start with monitoring off, retain history, and require a confirmed deletion',async({page})=>{
- let place={id:locationId,name:'Synthetic destination',latitude:1,longitude:1,radiusKm:100,days:7,monitoringOptIn:false,createdAt:at,lastAttemptAt:null};let exists=false;let history:unknown[]=[];const writes:string[]=[];
+ let place={id:locationId,name:'Synthetic destination',latitude:1,longitude:1,radiusKm:100,days:7,monitoringOptIn:false,createdAt:at,lastAttemptAt:null,notificationsOptIn:false,hazardTypes:[],minimumSeverity:'UNKNOWN'};let exists=false;let history:unknown[]=[];const writes:string[]=[];
  await page.route('**/api/v1/locations**',r=>{const path=new URL(r.request().url()).pathname,method=r.request().method();
  if(method!=='GET'){writes.push(method);expect(r.request().headers()['x-csrf-token']).toBe('fixture-token');}
  if(path.endsWith('/configuration'))return r.fulfill({json:{schedulerEnabled:false}});
  if(path.endsWith('/history'))return r.fulfill({json:history});
  if(path.endsWith('/check')){history=[{id:locationId,locationId,checkedAt:at,evidence:intelligence,changes:[]}];return r.fulfill({json:history[0]});}
- if(method==='PATCH'){place={...place,monitoringOptIn:true};return r.fulfill({json:place});}
+ if(method==='PATCH'){place=path.endsWith('/monitoring')?{...place,monitoringOptIn:true}:{...place,...r.request().postDataJSON()};return r.fulfill({json:place});}
  if(method==='POST'){exists=true;return r.fulfill({status:201,json:place});}
  if(method==='DELETE'){exists=false;return r.fulfill({status:204});}
  return r.fulfill({json:exists?[place]:[]});});
  await page.setViewportSize({width:390,height:844});await page.goto('/locations');
  await page.getByLabel('Place name').fill(place.name);await page.getByLabel('Latitude',{exact:true}).fill('1');await page.getByLabel('Longitude',{exact:true}).fill('1');await page.getByRole('button',{name:'Save location',exact:true}).click();
  await expect(page.getByText('Monitoring off',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Check saved location now'}).click();await expect(page.getByRole('button',{name:alert.title})).toBeVisible();
- await page.getByRole('button',{name:'Opt in to location monitoring'}).click();await expect(page.getByRole('button',{name:'Disable location monitoring'})).toBeVisible();await expect(page.getByText('Server scheduling:',{exact:false})).toContainText('disabled');
+ await page.getByRole('button',{name:'Opt in to location monitoring'}).click();await expect(page.getByRole('button',{name:'Disable location monitoring'})).toBeVisible();await expect(page.getByText('Automatic checks are currently unavailable',{exact:false})).toBeVisible();
+ await page.getByText('Edit place and alert preferences', { exact: true }).click();
+ await page.getByLabel('Saved place name').fill('Renamed fixture place');
+ await page.getByRole('checkbox', { name: 'Send matching official alert changes to the inbox' }).check();
+ await page.getByRole('checkbox', { name: 'Flood', exact: true }).check();
+ await page.getByLabel('Minimum alert severity').selectOption('HIGH');
+ await page.getByRole('checkbox', { name: 'Send browser alerts for this place' }).check();
+ await page.getByRole('checkbox', { name: 'Mute browser alerts during quiet hours' }).check();
+ await page.getByLabel('Quiet hours start').fill('21:30');
+ await page.getByLabel('Quiet hours end').fill('06:30');
+ await page.getByLabel('Quiet hours time zone').selectOption('UTC');
+ await page.getByRole('checkbox', { name: 'Allow extreme official alerts during quiet hours' }).check();
+ await page.getByRole('button', { name: 'Save place preferences' }).click();
+ await expect(page.getByRole('heading', { name: 'Renamed fixture place' })).toBeVisible();
+ await expect(page.getByText('Place preferences saved.')).toBeVisible();
+ expect(place).toMatchObject({ pushPreferences: { enabled: true, quietHours: { start: '21:30', end: '06:30', zoneId: 'UTC' }, allowCriticalDuringQuietHours: true } });
  await page.screenshot({path:'../tmp/v3/screenshots/saved-place-mobile.png',fullPage:true});
  await page.getByRole('button',{name:'Delete saved location',exact:true}).click();expect(writes).not.toContain('DELETE');await page.getByRole('button',{name:'Confirm location deletion'}).click();await expect(page.getByRole('region',{name:'Selected saved location'})).toHaveCount(0);expect(writes).toContain('DELETE');
 });
@@ -46,7 +99,7 @@ test('comparison uses equal filters and terrain remains explicitly modeled conte
    return r.fulfill({json:{latitude:1,longitude:1,elevationMeters:123,slope:{degrees:2.4,offsetMeters:225},retrievedAt:at,source:'Synthetic DEM fixture',sourceUrl:'https://open-meteo.com/en/docs/elevation-api',limitations:['Modeled terrain is not a flood probability.']}});
  });
  await page.goto('/insights');await page.getByRole('tab',{name:'Compare places'}).click();for(const i of [1,2]){await page.getByLabel(`Destination ${i} name`).fill(`Place ${i}`);await page.getByLabel(`Destination ${i} latitude`).fill(String(i));await page.getByLabel(`Destination ${i} longitude`).fill(String(i));}
- await page.getByRole('button',{name:'Compare source evidence'}).click();await expect(page.getByText('Overall risk: UNKNOWN',{exact:true})).toHaveCount(2);
+ await page.getByRole('button',{name:'Compare source evidence'}).click();await expect(page.getByText(/doesn’t rate the safety of either destination/)).toBeVisible();
  await page.getByRole('tab',{name:'Geographic context'}).click();await page.getByLabel('Terrain latitude').fill('1');await page.getByLabel('Terrain longitude').fill('1');await page.getByRole('button',{name:'Retrieve terrain context'}).click();await expect(page.getByRole('heading',{name:'123 m · modeled elevation'})).toBeVisible();
  await expect(page.getByText(/Modeled slope 2.4°/)).toBeVisible();
 });

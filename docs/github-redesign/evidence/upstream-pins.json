@@ -1,0 +1,32 @@
+{
+  "devicon": {
+    "repo": "devicons/devicon",
+    "ref": "master",
+    "sha": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+    "committedAt": "2026-10-27T08:42:44Z"
+  },
+  "snake": {
+    "repo": "Platane/snk",
+    "ref": "v3",
+    "sha": "d8f6715049803e982ee5ff501b6b9b7d5deeb09b",
+    "committedAt": "2026-04-25T00:16:01Z"
+  },
+  "checkout": {
+    "repo": "actions/checkout",
+    "ref": "v4",
+    "sha": "11d5960a326750d5838078e36cf38b85af677262",
+    "committedAt": "2026-07-16T19:43:47Z"
+  },
+  "upload": {
+    "repo": "actions/upload-artifact",
+    "ref": "v4",
+    "sha": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "committedAt": "2025-03-19T17:34:59Z"
+  },
+  "download": {
+    "repo": "actions/download-artifact",
+    "ref": "v4",
+    "sha": "d3f86a106a0bac45b974a628896c90dbdf5c8093",
+    "committedAt": "2025-04-24T16:25:03Z"
+  }
+}

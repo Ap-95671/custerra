@@ -5,19 +5,19 @@ import Link from 'next/link';
 import Icon from '../common/Icon';
 import Brand from '../layout/Brand';
 
-const archiveDate = 'Captured 4 November 2026';
+const archiveDate = '4 November 2026';
 const chapters = [
-  { name: 'Discover', title: 'Start with a place.', text: 'Search for a town or pick a point on the map. Set the area and time window to see the observations available for that location.', image: 'v3-explorer.jpg', alt: 'The explorer centered on a public location with coordinates, search controls and source observations.', caption: `${archiveDate} · USGS observations · © OpenStreetMap contributors`, href: '/map', link: 'Explore a location' },
-  { name: 'Understand', title: 'Read the source evidence.', text: 'Open a report to see who issued it, when it was updated and how far the evidence reaches. Official warnings and curated event records appear with separate source labels.', image: 'v3-timeline.jpg', alt: 'The available-feed timeline beside the selected report and its source metadata.', caption: `${archiveDate} · NWS California and NASA EONET · © OpenStreetMap contributors`, href: '/insights', link: 'Inspect the evidence' },
-  { name: 'Plan', title: 'See what’s along your route.', text: 'Choose a start and destination to retrieve a driving route. Open the reported evidence near its segments and compare alternatives when the routing provider returns them.', image: 'v3-route.jpg', alt: 'Custerra’s driving route planner displaying the Berlin–Potsdam route.', caption: `${archiveDate} · OSRM · © OpenStreetMap contributors`, href: '/routes', link: 'Plan a route' },
-  { name: 'Monitor', title: 'Check a saved journey.', text: 'Activate a private journey and run an evidence check. Its last attempt, source coverage and informational notices remain with the journey. You can also save a read-only copy for offline use.', image: 'v3-monitor.jpg', alt: 'An active journey in Custerra, with its route, monitoring controls and evidence timestamps.', caption: 'Captured 18 November 2026 · Disposable account and public locations · © OpenStreetMap contributors', href: '/journeys', link: 'Open journeys' },
-  { name: 'Review', title: 'Read the historical record.', text: 'Retrieve a historical USGS earthquake snapshot. See catalog frequency and the magnitude distribution for the chosen period, with its coverage limits.', image: 'v3-history.jpg', alt: 'The historical earthquake explorer displaying a USGS snapshot and magnitude distribution.', caption: 'Captured 18 November 2026 · USGS earthquake catalog', href: '/history', link: 'Explore historical evidence' },
+  { name: 'Hazard map', title: 'Check hazards near a place', text: 'Search for a town or choose a point on the map. Set a radius and date range, then open a report to see its source and timestamp.', image: 'v3-explorer.jpg', alt: 'Custerra’s hazard map with nearby earthquake observations and a selected report.', caption: 'USGS earthquake observations', href: '/map', link: 'Open hazard map' },
+  { name: 'Source timeline', title: 'See when a report changed', text: 'Browse U.S. weather alerts and curated NASA event records by date. See when each report was issued, updated and retrieved.', image: 'v3-timeline.jpg', alt: 'The timeline beside a selected report and its source information.', caption: 'NWS California and NASA EONET', href: '/insights', link: 'Open source timeline' },
+  { name: 'Route planning', title: 'Check reports along a drive', text: 'Choose a start and destination. See nearby reports along the route and compare alternatives when the routing provider returns them.', image: 'v3-route.jpg', alt: 'Custerra’s driving route planner displaying the Berlin–Potsdam route.', caption: 'Berlin to Potsdam driving route, OSRM', href: '/routes', link: 'Plan a route' },
+  { name: 'Saved journeys', title: 'Check for changes on a saved journey', text: 'Run a check on an active journey and review what changed, which sources responded and when they last reported. Save a copy to read offline.', image: 'v3-monitor.jpg', alt: 'An active journey in Custerra with monitoring controls and source timestamps.', caption: 'Berlin to Potsdam walkthrough using a test account', date: '18 November 2026', href: '/journeys', link: 'Open journeys' },
+  { name: 'Earthquake history', title: 'Review the earthquake record', text: 'Search the USGS catalog by date, distance and magnitude. Review how many earthquakes the catalog returned and where they occurred.', image: 'v3-history.jpg', alt: 'The earthquake explorer displaying USGS catalog results and magnitude distribution.', caption: 'USGS earthquake catalog, San Francisco area', date: '18 November 2026', href: '/history', link: 'Open earthquake history' },
 ];
 
 const publicLinks = [
   { href: '#product', label: 'Product' },
   { href: '#how-it-works', label: 'How it works' },
-  { href: '#sources', label: 'Our evidence' },
+  { href: '#sources', label: 'Data sources' },
   { href: '/developer', label: 'Developers' },
 ];
 
@@ -47,41 +47,39 @@ export default function LandingPage() {
         {publicLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
       </nav>
       <div className="public-actions">
-        <Link className="login-link" href="/login">Log in</Link>
-        <Link className="button button-dark public-launch" href="/map">Launch application <Icon name="arrow" size={16}/></Link>
+        <Link className="login-link" href="/login">Sign in</Link>
+        <Link className="button button-dark public-launch" href="/map">Open app</Link>
         <details ref={menu} className="public-mobile-nav">
           <summary aria-label="Public menu"><Icon name="menu" size={20}/></summary>
           <nav aria-label="Mobile public navigation">
             {publicLinks.map(link => <Link key={link.href} href={link.href} onClick={closeMenu}>{link.label}</Link>)}
-            <Link href="/login" onClick={closeMenu}>Log in</Link>
-            <Link href="/map" onClick={closeMenu}>Launch application</Link>
+            <Link href="/login" onClick={closeMenu}>Sign in</Link>
+            <Link href="/map" onClick={closeMenu}>Open app</Link>
           </nav>
         </details>
       </div>
     </header>
     <main className="landing-main" id="main-content" tabIndex={-1}>
       <section className="landing-hero">
-        <h1>Understand hazards.<br/><em>Navigate uncertainty.</em></h1>
-        <p>Explore reported natural hazards around a place, see the evidence along a driving route, and check what changes on a saved journey.</p>
-        <div className="hero-actions">
-          <Link href="/map" className="button button-dark">Open hazard map <Icon name="arrow" size={17}/></Link>
-          <a href="#how-it-works" className="button hero-secondary">See how it works</a>
+        <h1>Know what’s happening<br className="hero-break"/> where you’re headed</h1>
+        <div className="hero-summary">
+          <p>See reported natural hazards near a place or along a drive. Check when a report was issued, what area it covers and who published it.</p>
+          <div className="hero-actions">
+            <Link href="/map" className="button button-dark">Open hazard map</Link>
+            <a href="#how-it-works" className="button hero-secondary">How it works</a>
+          </div>
         </div>
       </section>
       <section id="product" className="product-introduction" aria-label="Custerra product preview">
         <figure className="product-preview">
           <Link href="/map" className="hero-product-capture" aria-label="Open the hazard map shown in this preview">
-            <Image src="/product/v3-explorer.jpg" width={1440} height={1000} alt="Custerra’s explorer showing earthquake observations and original source evidence near San Francisco." priority unoptimized/>
+            <Image src="/product/v3-explorer.jpg" width={1440} height={1000} alt="Custerra’s hazard map showing earthquake observations near San Francisco and the selected USGS report." priority unoptimized/>
           </Link>
-          <figcaption className="image-provenance">San Francisco · {archiveDate} · USGS earthquake observations · © OpenStreetMap contributors</figcaption>
+          <figcaption className="image-provenance"><strong>San Francisco hazard map</strong><span>Screenshot from {archiveDate}. USGS earthquake observations. © OpenStreetMap contributors.</span></figcaption>
         </figure>
       </section>
-      <section className="source-strip" aria-label="Implemented sources">
-        <p>Evidence sources</p>
-        <div><span>USGS</span><span>NASA FIRMS <small>Thermal detections</small></span><span>GDACS</span><span>NWS <small>California only</small></span><span>NASA EONET <small>Curated context</small></span><span>Open-Meteo <small>Modeled context</small></span></div>
-      </section>
       <section id="how-it-works" className="workflow-story">
-        <div className="section-intro"><h2>From a point on the map<br/>to a journey you can check.</h2></div>
+        <div className="section-intro"><h2>From checking a place to following a journey</h2></div>
         <div className="workflow-layout">
           <div className="chapter-list" role="tablist" aria-label="Product workflow">
             {chapters.map((item, index) => <button key={item.name} id={`chapter-${index}`} role="tab"
@@ -97,22 +95,38 @@ export default function LandingPage() {
                 setChapter(next);
                 document.getElementById(`chapter-${next}`)?.focus();
               }}>
-              <span>{item.name}<small>{item.title}</small></span><Icon name="arrow" size={18}/>
+              <span>{item.name}</span>
             </button>)}
           </div>
           <div id="chapter-panel" className="chapter-panel" role="tabpanel" aria-labelledby={`chapter-${chapter}`}>
             <div className="chapter-content" key={current.name}>
-              <div className="chapter-copy"><h3>{current.title}</h3><p>{current.text}</p><Link href={current.href} className="text-link">{current.link}<Icon name="arrow" size={17}/></Link></div>
+              <div className="chapter-copy"><h3>{current.title}</h3><p>{current.text}</p><Link href={current.href} className="text-link">{current.link}</Link></div>
               <figure className="chapter-figure">
                 <div className="chapter-capture"><Image src={`/product/${current.image}`} width={1440} height={1000} unoptimized alt={current.alt}/></div>
-                <figcaption className="caption">{current.caption}</figcaption>
+                <figcaption className="caption">Screenshot from {current.date ?? archiveDate}. {current.caption}. © OpenStreetMap contributors.</figcaption>
               </figure>
             </div>
           </div>
         </div>
       </section>
-      <section id="sources" className="evidence-story"><div className="evidence-heading"><span className="eyebrow">Clarity includes the unknowns</span><h2>Know what you’re<br/><em>looking at.</em></h2><p>A marker is a starting point. Custerra keeps the source, timestamp and coverage beside the evidence so you can understand what it says.</p></div><dl className="evidence-taxonomy"><div><dt><span className="semantic-mark observed"/>Observations</dt><dd>Reported earthquakes and satellite thermal detections. A thermal anomaly is not necessarily a confirmed wildfire.</dd></div><div><dt><span className="semantic-mark advisory"/>Advisories and curated reports</dt><dd>Selected GDACS reports and NASA EONET records retain their source classifications and geographic limits.</dd></div><div><dt><span className="semantic-mark official"/>Official warnings</dt><dd>Active NWS products for California include source instructions and the warning area where supplied.</dd></div><div><dt><span className="semantic-mark experimental"/>Experimental indicators</dt><dd>Explainable activity and proximity indices. Overall location and route risk remain UNKNOWN.</dd></div><div><dt><span className="semantic-mark unknown"/>Unknown & unavailable</dt><dd>Missing evidence stays visible. An empty result never establishes safety. Zone-only alerts may have area text without a map boundary.</dd></div></dl></section>
-      <section className="closing-section"><h2>Explore the evidence<br/><em>around a place.</em></h2><Link href="/map" className="button button-dark">Explore Custerra <Icon name="arrow" size={18}/></Link><p>Public exploration. No account required.<br/>Sign in when you want to save a journey.</p></section>
-    </main><footer className="public-footer"><div><Brand/><p>Understand hazards. Navigate uncertainty.</p></div><div><Link href="/map">Explore</Link><Link href="/routes">Routes</Link><Link href="/developer">Developer API</Link><a href="https://github.com/Ap-95671/custerra#readme" target="_blank" rel="noreferrer">Documentation <Icon name="external" size={12}/></a></div><p>Experimental release candidate. Custerra is not an official emergency-warning authority. Follow local government and emergency instructions.</p><span>© {new Date().getFullYear()} Custerra</span></footer>
+      <section id="sources" className="evidence-story">
+        <div className="evidence-heading">
+          <h2>Where the data comes from</h2>
+          <p>Reports show who published them, when they were issued and where coverage applies. Missing reports don’t establish safety.</p>
+        </div>
+        <dl className="evidence-taxonomy">
+          <div><dt>Earthquakes and thermal detections</dt><dd>USGS reports earthquakes. NASA FIRMS reports satellite heat detections, which can have causes other than wildfires.</dd></div>
+          <div><dt>Official warnings</dt><dd>Active National Weather Service products cover California. Custerra shows the source’s instructions and any supplied warning boundaries.</dd></div>
+          <div><dt>Advisories and event records</dt><dd>Selected GDACS reports and NASA EONET event records show the source’s classification and geographic coverage.</dd></div>
+          <div><dt>Weather and experimental indicators</dt><dd>Open-Meteo provides modeled weather. Custerra’s activity and proximity indicators describe retrieved evidence. These indicators don’t establish travel safety.</dd></div>
+        </dl>
+      </section>
+    </main>
+    <footer className="public-footer">
+      <div><Brand/></div>
+      <nav aria-label="Footer navigation"><Link href="/map">Hazard map</Link><Link href="/routes">Route planner</Link><Link href="/developer">Developer API</Link><a href="https://github.com/Ap-95671/custerra#readme" target="_blank" rel="noreferrer">Documentation <Icon name="external" size={12}/></a></nav>
+      <p>Custerra is an experimental tool. Follow instructions from local authorities and emergency services.</p>
+      <span>© {new Date().getFullYear()} Custerra</span>
+    </footer>
   </>;
 }

@@ -1,5 +1,6 @@
-const CACHE = 'custerra-offline-shell-v7';
-const ASSETS = ['/offline.html', '/offline-viewer.js', '/offline-store.js', '/offline-geometry.js', '/offline.css'];
+const CACHE = 'custerra-offline-shell-v11';
+const ASSETS = ['/offline.html', '/offline-viewer.js', '/offline-store.js', '/offline-geometry.js', '/offline.css',
+  '/emergency-offline.html', '/emergency-offline.js', '/emergency-reference.json'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -9,10 +10,13 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Embedded public content must never fall back to the account's offline reader.
+  if (url.pathname === '/hazard-widget.html') return;
   if (ASSETS.includes(url.pathname) && !url.search) {
     event.respondWith(caches.open(CACHE).then(async cache => (await cache.match(event.request)) || fetch(event.request)));
   } else if (event.request.mode === 'navigate' && !url.pathname.startsWith('/api/')) {
-    event.respondWith(fetch(event.request).catch(async () => (await caches.open(CACHE)).match('/offline.html').then(response => response || Response.error())));
+    const fallback = url.pathname === '/safety' ? '/emergency-offline.html' : '/offline.html';
+    event.respondWith(fetch(event.request).catch(async () => (await caches.open(CACHE)).match(fallback).then(response => response || Response.error())));
   }
 });
 
@@ -36,6 +40,7 @@ self.addEventListener('push', event => {
   event.waitUntil((async () => {
     let payload; try { payload = event.data?.json(); } catch { return; }
     if (!payload || typeof payload.id !== 'string' || !/^[0-9a-f-]{36}$/i.test(payload.id) || typeof payload.title !== 'string' || typeof payload.body !== 'string') return;
+    if (payload.expiresAt !== undefined && !(typeof payload.expiresAt === 'string' && Date.parse(payload.expiresAt) > Date.now())) return;
     // Stable browser tag additionally replaces an already-visible copy if storage was evicted.
     if (!await claimPush(payload.id).catch(() => true)) return;
     await self.registration.showNotification(payload.title.slice(0,160), { body: payload.body.slice(0,800), tag: `custerra-${payload.id}`, renotify: false, data: { id: payload.id } });

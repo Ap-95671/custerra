@@ -1,0 +1,21 @@
+{
+  "executedAt": "2026-11-01T12:40:19.955331+00:00",
+  "scope": "LOCAL_SYNTHETIC_ONLY_NO_LIVE_EXPORT",
+  "sourceDatabaseCategory": "isolated_local_fixture",
+  "encryption": "CMS_AES_256_GCM_RSA_OAEP_SHA256",
+  "plainArchiveBytes": 45035,
+  "encryptedBundleBytes": 51829,
+  "archiveSha256": "f8cae8ff235f4f26e0a6c0afe24fe40b6c9f82e7f25317906a6400efc6076fc7",
+  "cipherSha256": "dd189367e35ad50329d79da0023118e74d5b82568300f0c3d1bd0af17eb0e625",
+  "authenticatedDecryption": "PASS",
+  "innerManifestUnchanged": true,
+  "allTableDigestsEqual": true,
+  "sourceUnchanged": true,
+  "observedRowLoss": 0,
+  "restoreSeconds": 0.444,
+  "totalDrillSeconds": 1.385,
+  "restoreDatabase": "custerra_restore_7194c1459235",
+  "recoveryKeys": "DISPOSABLE_TEST_KEYS_DESTROYED_AFTER_DRILL",
+  "independentLiveStorageAcceptance": "PENDING",
+  "liveBackupAccepted": false
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "rule": "CVE-2026-126360",
+    "message": "Package 'opentelemetry-api@1.45.1' is vulnerable to 'CVE-2026-126360' (also known as 'GHSA-mf5v-w3w3-f6cg').",
+    "locations": [
+      {
+        "annotations": [],
+        "id": -1,
+        "logicalLocations": [],
+        "physicalLocation": {
+          "artifactLocation": {
+            "index": -1,
+            "uri": "ml-service/requirements.txt"
+          }
+        },
+        "relationships": []
+      }
+    ]
+  }
+]

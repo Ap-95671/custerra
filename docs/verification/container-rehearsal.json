@@ -1,0 +1,12 @@
+{
+  "scope": "LOCAL_DISPOSABLE_DOCKER_SYNTHETIC_DATA_NO_UPSTREAM_ACCESS",
+  "migrations": 11,
+  "httpSessionCsrfAndB2bSmoke": "PASS",
+  "apiReplacementRecoverySeconds": 4.804,
+  "databaseOutageReadiness503": true,
+  "databaseRestartRecoverySeconds": 1.225,
+  "syntheticAccountRowDigestUnchanged": true,
+  "observedAccountRowLoss": 0,
+  "webProxyAfterReplacement": "PASS",
+  "externalAcceptance": false
+}

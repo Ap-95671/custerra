@@ -7,8 +7,10 @@ import { mapConfig } from '../../lib/maps/mapConfig';
 
 const identity = (event: History['events'][number]) => `${event.source}:${event.externalId}`;
 
-export default function HistoryMap({ data, selected, onSelect }: {
-  data: History;
+export default function HistoryMap({ query, events, visibleCount, selected, onSelect }: {
+  query: History['query'];
+  events: History['events'];
+  visibleCount: number;
   selected: string | null;
   onSelect: (key: string) => void;
 }) {
@@ -20,7 +22,7 @@ export default function HistoryMap({ data, selected, onSelect }: {
   useEffect(() => {
     if (!container.current) return;
     const clamp = (latitude: number) => Math.max(-85, Math.min(85, latitude));
-    const { latitude, longitude, radiusKm } = data.query;
+    const { latitude, longitude, radiusKm } = query;
     const center = L.latLng(clamp(latitude), longitude);
     const instance = L.map(container.current, { minZoom: 2, preferCanvas: true }).setView(center, 4);
     map.current = instance;
@@ -29,11 +31,11 @@ export default function HistoryMap({ data, selected, onSelect }: {
       .on('tileerror', () => setTileError(true)).addTo(instance);
     const area = L.circle(center, { radius: radiusKm * 1000, interactive: false, color: '#b2c8ba', weight: 1, fillOpacity: 0.04 }).addTo(instance);
     const bounds = area.getBounds();
-    for (const event of data.events) {
+    for (const event of events) {
       if (Math.abs(event.latitude) > 85) continue;
       const offset = ((event.longitude - longitude + 540) % 360) - 180;
       const position = L.latLng(event.latitude, longitude + offset);
-      const marker = L.circleMarker(position, { color: '#ffd3a9', fillColor: '#d89060', fillOpacity: 0.78, radius: 5, weight: 1 }).addTo(instance);
+      const marker = L.circleMarker(position, { color: '#ffd3a9', fillColor: '#d89060', fillOpacity: 0.78, radius: 5, weight: 1 });
       marker.on('click', () => onSelect(identity(event)));
       current.set(identity(event), marker);
       bounds.extend(position);
@@ -47,7 +49,18 @@ export default function HistoryMap({ data, selected, onSelect }: {
       map.current = null;
       current.clear();
     };
-  }, [data, onSelect]);
+  }, [query, events, onSelect]);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance) return;
+    events.forEach((event, index) => {
+      const marker = positions.current.get(identity(event));
+      if (!marker) return;
+      if (index < visibleCount) marker.addTo(instance);
+      else marker.removeFrom(instance);
+    });
+  }, [events, query, onSelect, visibleCount]);
 
   useEffect(() => {
     const marker = selected ? positions.current.get(selected) : undefined;

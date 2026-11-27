@@ -1,0 +1,6 @@
+{
+  "coreFiles": 408,
+  "coreFingerprint": "sha256:002c756b3afb2e707347bfe4a4e8f4d9ff3cae19695fc3b8fa67f0e54eef15f1",
+  "base": "9d044676b7abda01b68024ba9b12aadc9e323596",
+  "method": "Verified historical base core manifest with five replaced files and one added test resource. Unrelated local V3 work excluded."
+}

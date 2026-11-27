@@ -16,12 +16,16 @@ cleanup() {
 trap cleanup TERM INT EXIT
 # Do not expose the UI until migrations and database readiness have succeeded.
 node --input-type=module - <<'JS'
-for (let attempt = 0; attempt < 180; attempt++) {
+// Low-CPU cold starts can complete near three minutes. Keep a wall-clock bound
+// and allow the first readiness request enough CPU time to finish.
+const deadline = Date.now() + 300000;
+while (Date.now() < deadline) {
   try {
-    const response = await fetch('http://127.0.0.1:8080/actuator/health/readiness', {signal: AbortSignal.timeout(1000)});
+    const timeout = Math.max(1, Math.min(5000, deadline - Date.now()));
+    const response = await fetch('http://127.0.0.1:8080/actuator/health/readiness', {signal: AbortSignal.timeout(timeout)});
     if (response.ok && (await response.json()).status === 'UP') process.exit(0);
   } catch {}
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  await new Promise(resolve => setTimeout(resolve, Math.max(0, Math.min(1000, deadline - Date.now()))));
 }
 console.error('Demo backend did not become ready.');
 process.exit(1);

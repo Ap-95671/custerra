@@ -6,8 +6,6 @@ Owner-controlled application code is licensed under [Apache-2.0](LICENSE); see [
 
 The project uses Java/Spring, PostgreSQL, React/Next.js, Leaflet, Python/FastAPI and scientific Python packages. Dependency manifests identify versions; their licences remain separate from the application code licence.
 
-JTS Topology Suite is used for source-area geometry. See the [Eclipse Distribution License notice](docs/assets/licenses/JTS-EDL-1.0.txt).
-
 The npm lock inventory includes MIT, Apache-2.0, ISC, BSD, MPL-2.0, LGPL-3.0-or-later and compound declarations. Native image-processing distributions include LGPL-related terms. Review required notices, corresponding source/relinking obligations where applicable and artifact-specific distribution before publishing binaries or containers. Maven inherited licences, Python transitives and container OS components require additional review.
 
 ## Data and hosted services
@@ -34,3 +32,12 @@ The Custerra logo was supplied by the owner. The owner explicitly confirmed crea
 The interface uses system font stacks rather than bundled downloadable fonts. No rights to third-party logos or institutional endorsement are claimed.
 
 Technology SVG icons: Devicon, pinned revision `32fe1d3b3f36ad11f90ab94f7db59738139c2bf6`; upstream MIT notice retained at [docs/assets/licenses/devicon-MIT.txt](docs/assets/licenses/devicon-MIT.txt). Icons were placed on neutral contrast tiles; trademarks remain their owners’ property. Banner and status artwork are custom local SVG.
+
+## V3 additions
+
+- LocationTech JTS `jts-core` 1.20.0: upstream dual licensing under EPL-2.0 or Eclipse Distribution License 1.0 (BSD-3-Clause). Retain the [local EDL/BSD notice](docs/assets/licenses/JTS-EDL-1.0.txt) and [upstream license files](https://github.com/locationtech/jts/blob/master/LICENSES.md). No JTS source was modified.
+- National Weather Service: California active products only; original product type, issuer, source URL and instructions are retained. API data is open for use, with rate limits and no timely-delivery guarantee. [API documentation](https://www.weather.gov/documentation/services-web-api), [NOAA disclaimer](https://www.weather.gov/disclaimer). No agency endorsement or global warning coverage is claimed.
+- NASA EONET: curated metadata for visualization/general information; spatial/temporal extents can be approximate. Original upstream source links remain visible and retain their rights. [EONET disclaimer](https://eonet.gsfc.nasa.gov/what-is-eonet), [v3 documentation](https://eonet.gsfc.nasa.gov/docs/v3).
+- Open-Meteo elevation uses Copernicus DEM 2021 GLO-90. Attribute both Open-Meteo and Copernicus; cite DOI 10.5270/ESA-c5d3d65 where appropriate. The hosted free service's non-commercial limits remain applicable. [Elevation documentation](https://open-meteo.com/en/docs/elevation-api).
+
+V3 product stills use public locations and normal online OSM tiles, with visible attribution. Synthetic acceptance screenshots are labeled development fixtures. Neither type is a live feed or production acceptance evidence.

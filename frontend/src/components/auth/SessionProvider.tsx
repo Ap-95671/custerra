@@ -35,6 +35,6 @@ export function useSession() { return useContext(Context); }
 export function SessionGate({ children }: { children: ReactNode }) {
   const session = useSession();
   if (session.loading) return <LoadingState message="Checking your session…"/>;
-  if (!session.user) return <section className="feature-card"><h2>Keep your saved evidence private.</h2><p>{session.error || 'Sign in to save and monitor journeys or retrieve your history snapshots.'}</p><a href="/login">Sign in</a> · <a href="/register">Create an account</a>{session.error && <button onClick={() => void session.refresh()}>Retry account connection</button>}</section>;
+  if (!session.user) return <section className="feature-card"><h2>Sign in to continue</h2><p>{session.error || 'Access your private account and saved data.'}</p><div className="feature-actions"><a className="button primary" href="/login">Sign in</a><a className="button" href="/register">Create an account</a></div>{session.error && <button onClick={() => void session.refresh()}>Retry account connection</button>}</section>;
   return <Fragment key={session.user.id}>{children}</Fragment>;
 }

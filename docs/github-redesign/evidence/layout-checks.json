@@ -1,0 +1,33 @@
+{
+  "method": "GitHub-rendered Markdown in controlled local light/dark/360px containers; not physical-device testing",
+  "checks": [
+    {
+      "background": "rgb(255, 255, 255)",
+      "brokenImages": [],
+      "foreground": "rgb(23, 43, 62)",
+      "label": "Light asset contrast",
+      "scrollWidth": 960,
+      "unnamedImages": 0,
+      "width": 960
+    },
+    {
+      "background": "rgb(13, 17, 23)",
+      "brokenImages": [],
+      "foreground": "rgb(230, 237, 243)",
+      "label": "Dark asset contrast",
+      "scrollWidth": 960,
+      "unnamedImages": 0,
+      "width": 960
+    },
+    {
+      "background": "rgb(255, 255, 255)",
+      "brokenImages": [],
+      "foreground": "rgb(23, 43, 62)",
+      "label": "360px responsive layout",
+      "scrollWidth": 360,
+      "unnamedImages": 0,
+      "width": 360
+    }
+  ],
+  "actualGitHubTheme": "Light/system theme verified; theme controls did not confirm a change and original auto/light/dark settings remain unchanged"
+}

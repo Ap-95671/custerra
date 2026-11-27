@@ -1,0 +1,8 @@
+{
+  "jobId": 136445630533,
+  "source": "a3a296936aa0f3fe13d7801fea01751344deaae0",
+  "index": "sha256:d8e171729961ea677cd61091620810eec885ed8b93d36679f9103d466501e298",
+  "manifest": "sha256:297ef2855f4013af1b87135cd79a2dc33fb6c791ebaba0747ba29e90243d2697",
+  "config": "sha256:f44ffeae708bfe3588646b55622f27ff102e42292a56ee00a7a7700b3b0e427a",
+  "evidence": "The same job's BuildKit export log records all three digests; Docker .Id/runtime use the index, Trivy Metadata.ImageID uses the config."
+}

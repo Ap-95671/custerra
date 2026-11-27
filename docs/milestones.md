@@ -1,3 +1,5 @@
+Milestones 21–26 current local implementation and external gates: [Custerra V2 report](custerra-v2-report.md). Earlier milestones below remain the historical foundation.
+
 # Milestone completion log
 
 ## 12 — Multi-hazard intelligence foundation (2026-10-09)

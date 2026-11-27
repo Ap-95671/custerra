@@ -10,7 +10,7 @@ CORS allows configured exact origins and supported read/write methods with crede
 
 PostgreSQL is the runtime database. Flyway now owns schema changes, starting with `V1__initial_schema.sql`; JPA validates the resulting schema. Script-based initialization remains disabled. Automatic baselining and Flyway clean are disabled. The Spring Boot Flyway starter and PostgreSQL module follow [Spring Boot database initialization guidance](https://docs.spring.io/spring-boot/how-to/data-initialization.html). New schema changes require new versioned migrations.
 
-The health response means that the API can serve a request. Database connectivity is established during application startup, but health does not continuously probe it. Add separate readiness checks when operational deployment requires them.
+The `/api/v1/health` response is process-only liveness. Dependency readiness uses API `/actuator/health/readiness`, including PostgreSQL. Web `/health` now calls that readiness endpoint with a bounded timeout and returns minimal 200/503 without caching. See [current V2 architecture and acceptance](custerra-v2-report.md).
 
 Hazard adapters translate provider-specific DTOs into a normalized model before domain services consume them. USGS is the first implementation. Risk strategies should carry evidence, uncertainty, source and model version. Route/journey models should follow working location assessment, without introducing queues, schedulers, ML or caches prematurely.
 

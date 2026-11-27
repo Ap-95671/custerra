@@ -1,0 +1,3930 @@
+{
+  "formatVersion": 1,
+  "sourceRevision": "sha256:f6b53ca14ff7e297b5df690f21bd5fa6120cc2759bf198ffa90916a904c1b7d4",
+  "revisionScope": "ALLOWLISTED_CODE_TESTS_CONFIGURATION_SCRIPTS_EXCLUDING_DOCUMENTATION",
+  "fileCount": 490,
+  "bytes": 1778799,
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 318,
+      "sha256": "7beb70e2f9fe5fdd1712270d48ee282f5114a5063ad33688fb5f729bf70eff54",
+      "gitBlobSha": "96d9ef46af2b1683d212abaf3c33cc6307864815",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": ".env.example",
+      "bytes": 1941,
+      "sha256": "4c33f92240be70d6d145c287b99d0888d513a1c963f72a47e77ba014ee3485da",
+      "gitBlobSha": "944937f09b3d8a7d5a014683d90f450190f0f86e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": ".github/workflows/monitoring.yml",
+      "bytes": 972,
+      "sha256": "005e0ef5c261497f16b01be17f09c3331c4733c3aeb108a1851445bcf90a57fa",
+      "gitBlobSha": "6f3d761aec87da5afd73a0ddaff4cdd984e20135",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "bytes": 6842,
+      "sha256": "e2f409f2692f9a72daaec80d48ded74cb8084b749d46278ab1d72ce7d468856a",
+      "gitBlobSha": "4d29f004764b8db932b50a27c041578709cc82d0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 388,
+      "sha256": "61c525723b07e5b48d2354d907226b77305aa02a164adf76bdc969e90e5111ca",
+      "gitBlobSha": "982261c2fb89a3d135f1b00faa749a0c48b65c83",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 16874,
+      "sha256": "b5a90d8fdeaa4e794fcfb5c8c129e9e557712e0b9ec57ae781885e9904403eaf",
+      "gitBlobSha": "36e4353272c527871d8e547c5357772cf3030fdb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/pom.xml",
+      "bytes": 3841,
+      "sha256": "47d6f00e468aedc6efbe81cc58393012fa6ae81a05a387b3be814622f91ce975",
+      "gitBlobSha": "523214ab4a537ec01db4a41507f0f1778fd23a71",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/.idea/.gitignore",
+      "bytes": 228,
+      "sha256": "de3dcd3b67895aa24d01485c60e342e81e37ea1530859b0756519a00f1b6d700",
+      "gitBlobSha": "30cf57ed7cba5157ad5f7c05ede08adde945ada6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/.idea/backend.iml",
+      "bytes": 336,
+      "sha256": "0ff94b49c61885dd797e3da61dc3444c7ab48f317373ca42681910f1f8413752",
+      "gitBlobSha": "d6ebd4805981b8400db3e3291c74a743fef9a824",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/.idea/misc.xml",
+      "bytes": 242,
+      "sha256": "be19907158c89920354fc3604acfd6f52b37aeec48132eaac0b53ddb90aaf812",
+      "gitBlobSha": "f1d5b5bbe657a5925de476e5e142da56b8c790f1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/.idea/modules.xml",
+      "bytes": 266,
+      "sha256": "ad40a05d6738b1dba2b601a8ebd90844ba7a3291f1830903e61e068db004ccff",
+      "gitBlobSha": "e066844ef633dcf7d83f24067bbb6305f517da56",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/.idea/workspace.xml",
+      "bytes": 2291,
+      "sha256": "e9d37587bf6a2b57a4105d7c7eb6e21813c40d3384f02a2a6ea5e9b99982e595",
+      "gitBlobSha": "11063f53550ae69cdf8daafa6e8ef565162c02cd",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/NaturalCalamitiesApplication.java",
+      "bytes": 340,
+      "sha256": "df974235b5c7b7aabe25a551b3d7084d7c092965cc1c75c109af2351de06d327",
+      "gitBlobSha": "d713c320f79b03c493700baeed0da3f4b1e34f5f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/controller/AlertController.java",
+      "bytes": 3517,
+      "sha256": "7881dcd3f8bb0c2683f9ec972a23b03f81a302ebd783b792a40bffd55b7cd414",
+      "gitBlobSha": "7447ca5851c47e3d7b233c4baf1a5b1fe686c33d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/dto/AlertResponse.java",
+      "bytes": 346,
+      "sha256": "6e72841386e531a1d6801b1c9de5a12eeec8b56117f782af317a6bf2bb9cd33a",
+      "gitBlobSha": "26213a0365e288e47ab1bdf513591b18e6aee07e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/dto/NotificationPreference.java",
+      "bytes": 843,
+      "sha256": "cbb8f227b8199261114a46bd44fb477b63625623da124475e9ab2eaa9c8218cd",
+      "gitBlobSha": "cade20fb30887ad4784f8aea6141e5112f429fe3",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/entity/Alert.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/provider/PushGateway.java",
+      "bytes": 403,
+      "sha256": "a587537db7f44c2db20d9973dd997b9f61b7bf139bc75a2adb9a250dedc7dc4d",
+      "gitBlobSha": "313ced7e4e9f2c041cf69fe5ffc3d8197bb4727b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/provider/PushSubscriptionValidator.java",
+      "bytes": 1115,
+      "sha256": "12b255ab7719b4ceadb3287dbdf46a34045e014039466afe256f3d7d75601f9a",
+      "gitBlobSha": "f0024eef7b7bf5f12273f1e9900cbf4be44baba3",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/provider/WebPushGateway.java",
+      "bytes": 4741,
+      "sha256": "dfe68d3a1ae451a7117907a084d603748c5c317da8cdd400013d8ac7b06076e8",
+      "gitBlobSha": "f4b2295828aacf4ed7fb19f83c71c68b443d4b02",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/repository/AlertRepository.java",
+      "bytes": 4289,
+      "sha256": "fe418c7cef7436ca8542de9969b1d00a304a4e06f596448f9a0fd6556fa4ac8d",
+      "gitBlobSha": "40c3087b742a2cc9290e85893ea3433e5992287e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/repository/DeliveryRepository.java",
+      "bytes": 3284,
+      "sha256": "1736f8bf055a4a044734e5a1f49dd0db2ca5fa7e4d15f7178e99d85465464bcc",
+      "gitBlobSha": "16eddd3d9b2907688210bb86431ce7ef54097d62",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/repository/PushSubscriptionRepository.java",
+      "bytes": 3421,
+      "sha256": "1b6910b1b92dfd91de2f4379a7b343205b234a02ea99c7aae0ba2e8fa6a1d440",
+      "gitBlobSha": "ae017534e50380a3a7d99232979a2586245adbb7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/service/AlertService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/service/NotificationDispatcher.java",
+      "bytes": 3278,
+      "sha256": "48f776406bb13108ad4c4e87e31f37002c6e7e99f93817fd8fc8bd86d8cc8ca4",
+      "gitBlobSha": "0d648321e0dffe59b02809d546294786e543cd07",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/service/NotificationScheduler.java",
+      "bytes": 1165,
+      "sha256": "a8d438f764cb2b58eefea428b8b583b6706207905c448a5442e0fc1d59180caf",
+      "gitBlobSha": "cfa19c6bbab61bf0f5236abdddab6698c5bd8bc8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/alert/service/NotificationService.java",
+      "bytes": 878,
+      "sha256": "77901f85b01e273d024b905c21f9549a247ab65e5264ca7aa9d524d6a71391b6",
+      "gitBlobSha": "b0704df04190226b93babad1bc5df66311a2c09f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/AccountRepository.java",
+      "bytes": 1016,
+      "sha256": "a2e8b755def04daad22ac0309f212612d1d6edb75cdad34b503ae25ebfe79601",
+      "gitBlobSha": "c7f736e79c2e066d239981fbd5987e9571330e4c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/AccountService.java",
+      "bytes": 1007,
+      "sha256": "c9e569a0e2e2c3a28e7c38ca9e558ab45bd94e97bd6f6d126b324c9d809b32b3",
+      "gitBlobSha": "82575efe234790cc23e75fa3110e84c137c899e7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/AuthController.java",
+      "bytes": 1461,
+      "sha256": "231cf3e4e64e97d554dda5f20da72b70c23bf6bdb098238162f78b09d66b0af3",
+      "gitBlobSha": "1107141d16be72464d93967fed5bd8b2255b2413",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/AuthenticationRateLimit.java",
+      "bytes": 2155,
+      "sha256": "701437c2cb7a36342d7baa2256cd12ecacd94d104f1d9667950f0f8d0c2716a3",
+      "gitBlobSha": "2e97d7196b88555521a88cf8b8a9526c8bcbceef",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/CurrentAccount.java",
+      "bytes": 976,
+      "sha256": "4a1d34d1734c08f15c4423d6d3ba748f840fa999d6d0897381913c6c231e3892",
+      "gitBlobSha": "a6ff3bbe33a0be065de4e805b9790306484addd6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/SecurityConfiguration.java",
+      "bytes": 3499,
+      "sha256": "13de92dea6d1a9e976a999b4ef6f594f60a2bab1beee8accc13129b2f461a3fb",
+      "gitBlobSha": "eb8329f740fec9d00b3601aa098239127dd5cca1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/SecurityErrors.java",
+      "bytes": 915,
+      "sha256": "a442db76d36f839173c1c5b53833d39d65242485b90f2002b558fc37e88c6336",
+      "gitBlobSha": "0b64aa1d3533a962203704e55962f2274f8fe3b1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/controller/AuthController.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/dto/AuthResponse.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/dto/LoginRequest.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/dto/RegisterRequest.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/auth/service/AuthService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/b2b/ApiClientService.java",
+      "bytes": 8209,
+      "sha256": "a4216593d3354997278ab8ce2c69d7b1bab1d90ff3051787716aa61664f3c915",
+      "gitBlobSha": "0aa0a86586831cf0be30f93d4ff9c3678d27da5d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/b2b/ApiKeySecurity.java",
+      "bytes": 3409,
+      "sha256": "4e36413772c1028ca5f994d8cd98e0f9d2ef90dd6a93334901976375edf0f690",
+      "gitBlobSha": "fb43844d53d4c7efd2d8c1dbfa0a40e65de3f604",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/b2b/BusinessController.java",
+      "bytes": 2593,
+      "sha256": "4fab8d5c845768d4aa18f24e6df24b6d32c5992052a1b57679b240642a9cb7ee",
+      "gitBlobSha": "128b8e69e8bbf05be6792ecfe3ce93313ec569ff",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/b2b/DeveloperController.java",
+      "bytes": 1550,
+      "sha256": "ca4d2a2982c9dd58dd2995ec71417e9682a4c78c1b58da44e91e32851b645fcc",
+      "gitBlobSha": "d97f241e52eba88c02a25149e0ff342f14194611",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/b2b/PlanController.java",
+      "bytes": 584,
+      "sha256": "0609f5c581f7e9c6e195651149f13ab8b00dfc4936587328ffafb9d98c701ebb",
+      "gitBlobSha": "a8342e753445a1c1ff225584ebbd0d19093200ca",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/common/exception/ApiError.java",
+      "bytes": 324,
+      "sha256": "8560a199fdaa10990231fd4f9f10e9c1570544608e8253550dea07e40ecd7beb",
+      "gitBlobSha": "3ab11dfd7fd64c2beb6495d8e69a1589457ff628",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/common/exception/GlobalExceptionHandler.java",
+      "bytes": 2502,
+      "sha256": "d79b3e8cf7903f878b31327c995cacc5cc73ad5f14e5752a66dcc4dace4a2ea7",
+      "gitBlobSha": "364e29aecf97cddff343a7debbbd9e7e6074f855",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/common/util/GeoUtils.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/config/AppConfig.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/config/CorsConfig.java",
+      "bytes": 1010,
+      "sha256": "8257c95173d96d8725ff25e2ac99a45309caddc530722706d1731817bcd8ecf2",
+      "gitBlobSha": "dfefef1c5f9121aa5ea486973cbea30273c0f361",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/config/ExternalApiConfig.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/config/ProviderConfig.java",
+      "bytes": 698,
+      "sha256": "5d749e3ec6c0edfe4e4b36ab995d01636e0b39aa446d8d46c0f885ed002c9d26",
+      "gitBlobSha": "b81317b827f4ee40e8f968941d660b098b93d06c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/controller/DisasterController.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/dto/DisasterRequest.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/dto/DisasterResponse.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/entity/Disaster.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/repository/DisasterRepository.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/disaster/service/DisasterService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/controller/HazardController.java",
+      "bytes": 1216,
+      "sha256": "9b7e1cd8d6ad31457130f41e51e4c8c953dcc4e1ede78b622ba9c368270aabd5",
+      "gitBlobSha": "2aef921614c54207feb1622d074a469d114d03e8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/controller/NearbyHazardController.java",
+      "bytes": 1286,
+      "sha256": "afc1be1c7910de931023d1f422a77a9844f323e0b169b35d4bc17f673a250a27",
+      "gitBlobSha": "9e836c18a7b5ecd367f7ce4b349a2fd97b7e0d33",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/dto/HazardEventResponse.java",
+      "bytes": 515,
+      "sha256": "20fb5b83c44ab6ba65cab04ef554be00eb8d167652c22c372ffd6a28cc0b20cd",
+      "gitBlobSha": "23c7119dea1b09e41837d8c52f4b07978da37857",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/dto/HazardPageResponse.java",
+      "bytes": 294,
+      "sha256": "54ab3ebdf90910c8ab9f3a12543c4d391fb50550ae2cc31684d8c59db1f9ee24",
+      "gitBlobSha": "ce8a789861d4910e84ca8729f3a674571ec6a538",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/dto/NearbyHazardResponse.java",
+      "bytes": 1214,
+      "sha256": "661d55e9acfd4e5ed54a4f4dcff47b8e2e80020b48f23cd34e45b0168fbf685b",
+      "gitBlobSha": "1eb80a231fefc79021df11669afac95a6ef0baa8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/entity/HazardEvent.java",
+      "bytes": 4597,
+      "sha256": "85ec3e3159baf1ecba69f68d905948c9e37a87a5872f44ff2e88b60d0e343cab",
+      "gitBlobSha": "4500c2eff2a8a64607b0e8339841c62fb98f5a9d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/mapper/HazardMapper.java",
+      "bytes": 762,
+      "sha256": "43a7edc765d71d85bbbbf60fab66d08c30a1ed9c68e3555e9de81b74c91f1fcb",
+      "gitBlobSha": "7cb6a126d9e2090bf88eabe42cb10e98d65e6467",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/model/ConfidenceLevel.java",
+      "bytes": 102,
+      "sha256": "1b5799c12acf422e7fb671496b2501cdcaecefc91edb482a0d2e58c74cd78bea",
+      "gitBlobSha": "56885ecef764adee42e6698a77be6901a6557442",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/model/HazardType.java",
+      "bytes": 195,
+      "sha256": "afb7ef2182534a675f55a130dcb348429640eb54d5df653a8a3160a16d364819",
+      "gitBlobSha": "c1998e8fc07bea1304dc1a95acac90c8a8d95a3d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/model/InformationType.java",
+      "bytes": 157,
+      "sha256": "973bdff48a1ef5641ee3d710da2ce88a03459ae5659bb7f97c2e078ae11435d9",
+      "gitBlobSha": "8b49f613ba6757a1f12353613a736196c7f1444e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/model/SeverityLevel.java",
+      "bytes": 207,
+      "sha256": "bd1661906a7d5b4c213a9c2d1a85e1c75a81dd2248ca54430ef3d7273ddedaa7",
+      "gitBlobSha": "09d9f84943743f258a82316a8aa09c7d42faf829",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/repository/HazardRepository.java",
+      "bytes": 378,
+      "sha256": "60ee79da8a1ca5139dd405dead0df97d6f6767d7f6d6e0c47767688fa27b03ff",
+      "gitBlobSha": "b9f7907b52b457349b3e641cdec85edc09ffd406",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/service/GeoDistance.java",
+      "bytes": 630,
+      "sha256": "8a58b249a8de1a74ea995e0eab1bc7282ef5d8b2949a254c603c9a199e527d9d",
+      "gitBlobSha": "0d1e76bb479bb52a110ff4a6cd2f782a50fc8c96",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/service/HazardService.java",
+      "bytes": 2078,
+      "sha256": "4f07e98b0ff19fef0a8f614ab9be474a72ff75fcb44317108db720da93784694",
+      "gitBlobSha": "0aecb6dd3531eada2becdb07cba4babfbc7cc644",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/hazard/service/NearbyHazardService.java",
+      "bytes": 6320,
+      "sha256": "9ee732f3e9a8474f5571da7cb57a3a614374176dcf1d46623b392e8113c0bad9",
+      "gitBlobSha": "355b417e576c5b626343ee121eaeaf6bb4a24916",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/health/controller/HealthController.java",
+      "bytes": 480,
+      "sha256": "2e7e93ae36049623e08244d749c7969e688dd8f445fa65b8088148733691b933",
+      "gitBlobSha": "89528f6dd25e33ea8fdb536e5cfd53122fec9eee",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/health/dto/HealthResponse.java",
+      "bytes": 100,
+      "sha256": "f89eba7c56427c7e563bf260df9a224e03a7bc9f80d18bc924fefe12473134dc",
+      "gitBlobSha": "4463a9f37415fccddb3dedab44e6e985f6854164",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistoricalProvider.java",
+      "bytes": 200,
+      "sha256": "86d5e316c57bfda6d2ba374abb966635a86ff95be0f9d3038ea4b12d70e60b51",
+      "gitBlobSha": "23fd301d953739bcef7dfb129f581cb359673c84",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistoryController.java",
+      "bytes": 668,
+      "sha256": "e5af21131e43fc2ed9164134bf7a18b8825d14c86a67956a728b1014cd6d7177",
+      "gitBlobSha": "df74778e4abc9fbda2d7b1214e9f30a9db51d370",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistoryQuery.java",
+      "bytes": 1658,
+      "sha256": "1b2333b3709dfd88e9459d4d84e24dd1b2fc747bba5d23def93cef55f096d9db",
+      "gitBlobSha": "a188d4251a6f380b2852262615a4dbd678fe311d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistoryRepository.java",
+      "bytes": 1126,
+      "sha256": "cd1f23e2993917b2a44de4e7f2b0ada324a225f945be851f78f7db135e218ab6",
+      "gitBlobSha": "04a5770ec237b5b1a849d657d12f1fae0f7a99da",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistoryService.java",
+      "bytes": 2879,
+      "sha256": "28b86dc8aaa14e619c1f898b24b2e9b8e368f348e3444157458c4964b15f9fb4",
+      "gitBlobSha": "caaaae0ffbc06923d46c374357c0540d6ff933d9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/history/HistorySnapshot.java",
+      "bytes": 462,
+      "sha256": "12b62789de3c582adfb41d53433521e5c65c2ca59d1dbefcbfb16fa784e21be2",
+      "gitBlobSha": "df9fd8dcdb50d8c3323bb91e1510f10679d3d5cc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/dto/ExternalDisasterData.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/provider/GdacsProvider.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/provider/NasaFirmsProvider.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/provider/UsgsProvider.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/provider/WeatherProvider.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/scheduler/DisasterIngestionScheduler.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/ingestion/service/DisasterIngestionService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/controller/MonitoringController.java",
+      "bytes": 3033,
+      "sha256": "5229cd493689430053466feb7831115e415cb6baa17a80b059a271df3699090f",
+      "gitBlobSha": "5b83eb0eff076174f53f43af862976f1ce31211e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/dto/GeneratedJourneyRequest.java",
+      "bytes": 507,
+      "sha256": "fefc187abbe467e781d9201a01a0fb00c3fcf2030af50909f584f03c46fb3bfa",
+      "gitBlobSha": "5566b34ed36ae07987d9543910de924e46494162",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/dto/JourneyNotice.java",
+      "bytes": 521,
+      "sha256": "746a6c7d2c9f353a2d150f8ba4d33e600af4bd5c5cc4d95e2e263c21276d0da8",
+      "gitBlobSha": "074010446a2277447e540256376de7e014f4ebe1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/dto/JourneyProgress.java",
+      "bytes": 654,
+      "sha256": "354a7ae2b357a9698d340c53b84a19d9d783f4d43f94de216e7e3db0666d17c2",
+      "gitBlobSha": "196b286ddd522794d15085b9cbb93993a7890b2b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/dto/MonitoringRequest.java",
+      "bytes": 278,
+      "sha256": "141724158819658b2e2ea6e461b544ae9ef5f90fc0c5ba57dabd499d98214d1b",
+      "gitBlobSha": "edb06720e33e44f337a55efdac2a84f7ea29300f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/dto/MonitoringResponse.java",
+      "bytes": 1225,
+      "sha256": "e50e3e2137fb8bfe3b5ac9fae5d80017e795d478a50148f9d2f5b2cea4160e61",
+      "gitBlobSha": "286112fa9860ea7e608f0c51b95bb013562dd023",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/entity/MonitoredTrip.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/repository/MonitoredTripRepository.java",
+      "bytes": 9832,
+      "sha256": "2621eadb8d050daedce67efebf647624345f5e939cb35422bd94ef4d87fd5a59",
+      "gitBlobSha": "d7ef0612fe4a46858f5b087969c4e7e48c09deb4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/scheduler/TripMonitoringScheduler.java",
+      "bytes": 2275,
+      "sha256": "2137a9f8aec99181d15c4b89f538d395d0e7963e944759ff997642dc88808b3d",
+      "gitBlobSha": "f8513c5a60949cd8ca52168a66119ff5816ce297",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/service/JourneyEvidenceTracker.java",
+      "bytes": 6260,
+      "sha256": "367d144d9d6465b01a8d5871e5f7bfddacac0559eba4f2be6a6fcad6c38be1d2",
+      "gitBlobSha": "afe143e02f0af7962c281e21db1d95c08ce42ec9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/service/JourneyNoticeService.java",
+      "bytes": 789,
+      "sha256": "cf308b48807eef45010a910d89bb0cc1dee6ae0062b9bb2c2482d9a0fcb302eb",
+      "gitBlobSha": "267f296d32b69554950b0cbec0deb1318db7c6c2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/service/JourneyProgressPolicy.java",
+      "bytes": 2938,
+      "sha256": "65805075f28d4cf2da3691c8ba2f737b176ad15b99f0bdcf3d68776702a7862f",
+      "gitBlobSha": "d8955a7d80abaced1963021caf6bdb040cc35981",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/service/ProgressRetention.java",
+      "bytes": 765,
+      "sha256": "d48814c8c93a293521a89522c52320987e0f94ae9fe5a0e844f565c3f580c7ae",
+      "gitBlobSha": "51b108e7fe941ad83b6c904ac54409b87dbbb2e2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/service/TripMonitoringService.java",
+      "bytes": 7446,
+      "sha256": "68bb13f18620f508838ccb4d49ba86efed80c844e9f005508901274258fd39c0",
+      "gitBlobSha": "853b808a6e0b66fbb05b1df7f20959ed65e66f6b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/OperationsController.java",
+      "bytes": 861,
+      "sha256": "f86ca190a5b72c8016254ec28b74f03958b7a70da767de834c1efa88e0beffb3",
+      "gitBlobSha": "c271aadb75322376ae0751121acfd54317923207",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/OperationsSecurity.java",
+      "bytes": 2606,
+      "sha256": "db03ef214f3cad428b1d5dd2e22e8cbcc1b0a468496b6a9a8f2a476592fe4cf9",
+      "gitBlobSha": "e8a7e4bc83818413566c470999716c3fc5c0e44b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/ProductionGuard.java",
+      "bytes": 2620,
+      "sha256": "e47f6f25e16b313623754cad3bb09b19454f8e3e7b5f588318bfcc96c9089d0b",
+      "gitBlobSha": "f0ebab8db61a4d5750b1cfa7eb2a1220b5467e92",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/ProviderTelemetry.java",
+      "bytes": 3743,
+      "sha256": "a4895d2514e5a6cb8d57f469aaf4f6161e48d195d0108049bf59fd38802e414d",
+      "gitBlobSha": "e940db51b3f38b210f25dff3a333880108eefca1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/PublicLimitConfiguration.java",
+      "bytes": 644,
+      "sha256": "e88b4189f3f9730f1591c0690a715ded5cccb4c8b9e8acf9fade50b34eade0c4",
+      "gitBlobSha": "c5afdbfc11cfa5e6f8acc19c854cd3bc47a62e03",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/PublicRateLimit.java",
+      "bytes": 2070,
+      "sha256": "4ff157353485b4d7d72e45a550384eb0a75d7b6fb9de28b3add3fe3e87c88b19",
+      "gitBlobSha": "00c897efb7b89a59eead9895eb20816eeeb41eda",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/WorkerExecutionStatus.java",
+      "bytes": 1282,
+      "sha256": "b0b49e181c4511e2a40dc00b68caa3d68644e9d84a88172f8653b7608ad9c4a0",
+      "gitBlobSha": "81d5c4c8c7dac9d12cb5aeccef2f51323ebafcc2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/operations/WorkloadStatus.java",
+      "bytes": 2517,
+      "sha256": "72541b5e38901419c50dbaeaedc0b496c41a3b9817ebfbe7d7b8efb20af7f610",
+      "gitBlobSha": "8a1d2178b183a5c7617289be124c500c32075888",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/HazardProvider.java",
+      "bytes": 486,
+      "sha256": "7c986467bb53239937d716549a377db7c75426e6f048572fa5961baef595dafa",
+      "gitBlobSha": "f37aacfbdd212ee65b94ca9cb999822b13700159",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/HazardProviderAccess.java",
+      "bytes": 3536,
+      "sha256": "ccc6d0b7a677c32110629a61596e7217337c9f26be3408c86600c3259eab188e",
+      "gitBlobSha": "096aa9908937ea6270f1439e06fae1ecfd2e4bbd",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/ProviderException.java",
+      "bytes": 333,
+      "sha256": "6b003f744cf05d118699667567523849600864e8dcfbc7ee6d23438dab27ad64",
+      "gitBlobSha": "b634bc45646e1649913047a718251d07367657db",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/ProviderHttp.java",
+      "bytes": 1953,
+      "sha256": "7ee34c59e0039390e90ad93b76b60160137eb5d1d5eabb59300d7b00cc12d78c",
+      "gitBlobSha": "6365686b6e023f3db3c784d1e4755d6aedbfb482",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/firms/FirmsCsv.java",
+      "bytes": 2675,
+      "sha256": "7f9bc49c10ced1e7b4189a54546b2476485aebced8762804454d1d886b6af230",
+      "gitBlobSha": "38c33b8db25037df59adaacd9658942634cd0ca2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/firms/FirmsMapper.java",
+      "bytes": 3473,
+      "sha256": "27bd74b1b38021218f3a41746a6c966c6fc800d7e40c5c940bb97ce4f2188c95",
+      "gitBlobSha": "0300ea27c994f4c2151cc51b64cb8cd598c390c5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/firms/FirmsProperties.java",
+      "bytes": 562,
+      "sha256": "023a4a3d58b960391d061f0ae646e23a3497f411184efe19a46d65c6d12bd0bb",
+      "gitBlobSha": "ce7bd8ca5e144c14aee7fa4c3cece225eca48557",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/firms/FirmsProvider.java",
+      "bytes": 5697,
+      "sha256": "e42a7fe67fc7825a257fe6ba7f81a5aad92f9247afb9898a96b2b81a0ef57358",
+      "gitBlobSha": "516509c5d8c5e7fbe576bd573c4d16a92ed2f334",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/gdacs/GdacsMapper.java",
+      "bytes": 4950,
+      "sha256": "3653b88e2b9a43e0964b8afc17499e654ff0b68bfa7ffe537018f9cd84b9458b",
+      "gitBlobSha": "4aaaf6897b6765fd8a753ea7ffacbd12fdce6c0f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/gdacs/GdacsProperties.java",
+      "bytes": 447,
+      "sha256": "46c92a2c7b567f13980deffb2caf420196a4fb28610bbe368cd7eed8f6d54008",
+      "gitBlobSha": "c5ca66e714a0698b26ca1e06d728c32cc1487673",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/gdacs/GdacsProvider.java",
+      "bytes": 5143,
+      "sha256": "91be014e2cfd6b8c3a235f178cb797fda5044c326d586419996f2008f04013dd",
+      "gitBlobSha": "03370870f45424f2dfd55d936a0fa57b80d6631b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/CoverageStatus.java",
+      "bytes": 223,
+      "sha256": "f9b1c17cb1818871ce38098843cb46186bd71c553dd66197dbb32405221d5436",
+      "gitBlobSha": "949236fd79dfaa86e837486942a490a1d4c93d78",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/HazardQuery.java",
+      "bytes": 702,
+      "sha256": "3c4d7d4feece541fbab7e44be3418cf3097e24f45973760609fe555193967dda",
+      "gitBlobSha": "f162b78b9ed36c7ce0461c47853176dff5b38856",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/NormalizedHazardEvent.java",
+      "bytes": 1668,
+      "sha256": "a3e1e4bed965bd6ab4070c1927a038ff329e33634bf24df563aa4490c51c428b",
+      "gitBlobSha": "58b4a98e068bf2b17baf4a9f169e49bf194db57e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/ProviderMetadata.java",
+      "bytes": 205,
+      "sha256": "beee283a6c1e9b04f9553fa3c104485511c19b4d96c5f00680bf3aa4d93dc8d9",
+      "gitBlobSha": "9b9e37664b6e7ef691b6910bca5ea722e604d81d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/ProviderResult.java",
+      "bytes": 774,
+      "sha256": "bcd5618a2c36db7bb528d21601ada5383e5c21d5c6bacb6e3abfb8c93f8b5bd0",
+      "gitBlobSha": "db5efddbd09df7d9f9d2e5b5a113ff9f43d83b62",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/model/ProviderStatus.java",
+      "bytes": 937,
+      "sha256": "078435d8b95ce0d5b67a5ad29ab4c7d229fe4d7bb2b80477356d03b8b374c3e0",
+      "gitBlobSha": "f09ffe7937b46ad25b150fb51d0a598ef938bb79",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/usgs/UsgsEarthquakeProvider.java",
+      "bytes": 5761,
+      "sha256": "16be02225b8db4b15730d0d79e26013df7502c5347c483df58682b9c5a4575ac",
+      "gitBlobSha": "215748ec9cdb057e3eb4f81ed333ee086dcff8c1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/usgs/UsgsGeoJson.java",
+      "bytes": 696,
+      "sha256": "7212c9f0bb839047496a06ceeef3b4a5f2338cc816216da7ab01b62d39226acc",
+      "gitBlobSha": "2292cc5eefbaadb54bb4d3c42ebd467cc1cda3a5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/usgs/UsgsMapper.java",
+      "bytes": 2823,
+      "sha256": "6e679ce4656dd70d6c1cf9975310fc9fa5527d3cbaaaa6fffbc9bafaf03d6efb",
+      "gitBlobSha": "facfc1416f51bfd86166d9675d6521f2af7aed22",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/provider/usgs/UsgsProperties.java",
+      "bytes": 804,
+      "sha256": "51fad6dc65b845228935691d2eb9d61d572b7a241746e97bb70c6ea57a5de5f7",
+      "gitBlobSha": "b7b9bbb1de135b88996b3b71281ce9f2c8dc0ad6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/controller/MultiHazardRiskController.java",
+      "bytes": 962,
+      "sha256": "7b24c8a79d4bc46432d1b9cd09f456733efefc10414b9047174f56fe53ca8222",
+      "gitBlobSha": "35556860a6909c8c121f144a99aecbbcc00e0633",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/controller/RiskController.java",
+      "bytes": 895,
+      "sha256": "e625a01a7cb777fcdee06c46d1f062d6d73c66a88cdb4afc6e03923be4f9b289",
+      "gitBlobSha": "2457dbcf256f053a41f28ef27731d4d3867abc7d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/dto/HazardRiskResponse.java",
+      "bytes": 1338,
+      "sha256": "cd2b6d78a92b18bf24c2c682cffa87463794812d113f5f0ffdd6509aca683915",
+      "gitBlobSha": "5c8464e20ce12f8096778dafc4adc0a688bdafbc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/dto/MultiHazardRiskResponse.java",
+      "bytes": 1032,
+      "sha256": "bc06c84a93d4c4e5b68bc8086fc021686b65f24aab994a9d2fb750f20facefa3",
+      "gitBlobSha": "887326d5bbe0a53edadfc5d6e46496949b56c8b9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/dto/RiskFactorResponse.java",
+      "bytes": 489,
+      "sha256": "de7967e19f545552473a75f80ab3716f39ac9f033dcf38ec133dd0c8ba274151",
+      "gitBlobSha": "83c96acfd39803ed750ce34686a0440901cdf7b6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/dto/RiskRequest.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/dto/RiskResponse.java",
+      "bytes": 894,
+      "sha256": "46eaf050ba8307891571d51a713dc3943829e4706dd04897b726f9e4b6d4c6af",
+      "gitBlobSha": "406cc9a1bd5c14b615408d42b7f95c85715983fa",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/model/RiskLevel.java",
+      "bytes": 92,
+      "sha256": "311c242bbff963493e077bcf6b5be6fa38673945eab5801d650c0b0f47e34d94",
+      "gitBlobSha": "7188d6c3df55723502babeed7177608449818d4b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/EarthquakeActivityStrategy.java",
+      "bytes": 5414,
+      "sha256": "733220a98e0b28ca1f20146488edeba5170e1cdde5bf216a162490c2ac1081d8",
+      "gitBlobSha": "6c931711cc90f29f2cbf6bff871c3dccabe91f31",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/MultiHazardRiskService.java",
+      "bytes": 3023,
+      "sha256": "317fa6cc53a5605ef35ad22ebe546bcf0dd4434c96399427ef39bca439e825a3",
+      "gitBlobSha": "5bb8fb9908db28c7d73d41ea3c16f46a231bf32f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/RiskScoringService.java",
+      "bytes": 3194,
+      "sha256": "7333068cae643f12fca1deaeab25fd153a36e6245d6a814ac0aed7c1d9c2e4d1",
+      "gitBlobSha": "aa5e2cbaa48525ad3031c8345029cfe357415b05",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/RiskScoringStrategy.java",
+      "bytes": 673,
+      "sha256": "5dead05adb81eb7369b0c43f4b9870b687b5464003d2a0ca78c85909b86d95f0",
+      "gitBlobSha": "66af4060ab52f7ab69223ace3b7297c517be716f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/RiskService.java",
+      "bytes": 1702,
+      "sha256": "a5ea8a800e9afe7bbfd7cac94dc191533a16e8f33effed19d54a62bbfbe51c17",
+      "gitBlobSha": "e90da61fedcb80ae3d25527e7c982bd4a5b61f87",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/risk/service/ThermalActivityStrategy.java",
+      "bytes": 5108,
+      "sha256": "c15905810312d82bbd825257aa187cb3ba36884a044fb9c07e52257e36755906",
+      "gitBlobSha": "03cfab685be1cba576a09876cd648f6be3a9599c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/controller/RouteController.java",
+      "bytes": 570,
+      "sha256": "90bfa8113c869d3cbda0e718824192e2079e76e47308e0a32c7ffc760f03e641",
+      "gitBlobSha": "98dbe31ed16725c224eb438495a1a531a4e0b085",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/controller/RoutePlanningController.java",
+      "bytes": 847,
+      "sha256": "1610715b28bbe126b0594cf62e04448daa7abe15a751f2b97855567c0f1fbde0",
+      "gitBlobSha": "20aa252b354ec26ad7e996ec3763de494c35969b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/dto/PlannedRouteResponse.java",
+      "bytes": 910,
+      "sha256": "da46460596d6f525f779457f4baae631e9499a2088e3506b4aa1f310734107af",
+      "gitBlobSha": "94c71ee5916197e70771f41921ecbfb5e0c2b689",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/dto/RoutePlanRequest.java",
+      "bytes": 810,
+      "sha256": "d820d671bad9140ba5a6872b8814859b7c68c807e5663582fd418f85f1e7bce4",
+      "gitBlobSha": "83e090473317fcb8adce550b2a030fc6135519a4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/dto/RoutePoint.java",
+      "bytes": 241,
+      "sha256": "be4af67e81bd6b1d03e47858fbc6852eaabbd8951af045ef90fd80dc3b615500",
+      "gitBlobSha": "48edad2c7b06cc719b8da618ddfc47a8fefaa26b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/dto/RouteRiskRequest.java",
+      "bytes": 858,
+      "sha256": "db7cc7c82582decf570d7121671578e99c61d34c61ae3523dce4cb5237546adb",
+      "gitBlobSha": "a0c91e7982179f356fe778932724bd74d14af617",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/dto/RouteRiskResponse.java",
+      "bytes": 1233,
+      "sha256": "4e96182292ca9ae89650e0a3ec0924a6836dabd32a7409e87f5ac8dc3f3f632a",
+      "gitBlobSha": "77e2beff4f5b0e8bd8bdd55bea1d96343da1da12",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/entity/SavedRoute.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/EncodedRoute.java",
+      "bytes": 1669,
+      "sha256": "bcc7c71d6161e15ca92fbed1cca53f8e18fe9f4add8f498aae98eafee3bab59a",
+      "gitBlobSha": "c9f9ca5e345a015819f5cac605302bb47d38e164",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/GeocodingProvider.java",
+      "bytes": 520,
+      "sha256": "5a5c2540738be5cea14c2ade35c9985416f582eac26273412b198a59f2a3745e",
+      "gitBlobSha": "885c05fbc7573f07e98f5ed0c2c663d5c185b6f5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/OpenMeteoGeocodingProvider.java",
+      "bytes": 3407,
+      "sha256": "7a3f765f07267280db42a66d199cc36f04776056b8f2f1b51eb963d0ae8f7ee7",
+      "gitBlobSha": "77e89b5bf25daa7d7ad0d8958d9ad158387e4f2d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/OsrmRouteProvider.java",
+      "bytes": 4231,
+      "sha256": "66b451fcb48771aae9a01e829f968773005ea30578a42f12deeac212869d0849",
+      "gitBlobSha": "1ba6c2b90948aa5e971ab06ac5d4a769b27803e0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/PlanningProperties.java",
+      "bytes": 903,
+      "sha256": "603fb4b421a03ed2ecfec7eacb8992a5a22344cefbe18fea494340abfd3cecdf",
+      "gitBlobSha": "cb6d1f2cabdd554adc8799a61ef260ec610638f7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/provider/RouteProvider.java",
+      "bytes": 710,
+      "sha256": "a799741dfdd9fe8c2bf93015c9077dc423f960ce5dc813725f7975de43570de0",
+      "gitBlobSha": "f9e4e440309ca3c46c53948bd822233ba3a34bf0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/repository/SavedRouteRepository.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/service/RouteGeometry.java",
+      "bytes": 3115,
+      "sha256": "7f5b1f0090c3a009b91b1ae20493a57345919a6098b05d22c6cfce34ab6d6d5d",
+      "gitBlobSha": "a21bd928ff4fc38a51749cea24bee400df89efb0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/service/RoutePlanningService.java",
+      "bytes": 4254,
+      "sha256": "99c93c2c53a02154473ffbac8c5fe496c2d8a98d179d904816adb27aab74cd41",
+      "gitBlobSha": "e51461feefb98d72d378ddf15b14d5a2463637a1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/service/RouteRiskService.java",
+      "bytes": 3319,
+      "sha256": "6bc86f4a7617aa25f9768bb0a8400a187b91607a7bd89d5e2fcaa2507de70168",
+      "gitBlobSha": "d419cb79e6de8a5e64bc4b78aed11aa13e63c030",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/service/RouteSegmentIndex.java",
+      "bytes": 1859,
+      "sha256": "f2f4924d259c12b0de72129a9d9d77d7ad483bd06c8d3036990f0780c86fa6d8",
+      "gitBlobSha": "cbe804cbf996bd83f540e0295e09407c1b374480",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/route/service/RouteService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/security/SecurityConfig.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/security/jwt/JwtAuthenticationFilter.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/security/jwt/JwtService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/user/controller/UserController.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/user/dto/UserResponse.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/user/entity/User.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/user/repository/UserRepository.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/user/service/UserService.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/controller/WeatherController.java",
+      "bytes": 725,
+      "sha256": "ea38dade592ecdfe0e4af5bf21c23e70f43aaaeea2d77a2c68d5bcd53910d43a",
+      "gitBlobSha": "46dde5b0c7cb4c5c44669ece0c3a5b75f2f3979e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/dto/WeatherResponse.java",
+      "bytes": 646,
+      "sha256": "ae931c9cae3f543ba89198234c8e58f422b80784cea27bad05f60fb4c6fd2e55",
+      "gitBlobSha": "e6a2b3d98370940498a334613f7a74f31c57242a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/model/WeatherQuery.java",
+      "bytes": 377,
+      "sha256": "d971f6f9672949d74a29d6e945304b0bdc8899a55e62b2cac469e0684da42cd6",
+      "gitBlobSha": "b569f36cd6697d94edcadb1f2ff6b0a43407dfdf",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/provider/OpenMeteoMapper.java",
+      "bytes": 2928,
+      "sha256": "90886e48984a656a582a82041de770a65fe60215a40ac5bbc7407df13656c773",
+      "gitBlobSha": "1257fce9c4a0beb97ae48214f1c49c8f04e6c190",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/provider/OpenMeteoPayload.java",
+      "bytes": 541,
+      "sha256": "6a0f513d4ac1047d4e1a3c41652915c7894e8f32f8288e4df3141809bc29fc29",
+      "gitBlobSha": "e93cbaf9b2ed9aeee251d101ae57ebf099c5cae4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/provider/OpenMeteoProperties.java",
+      "bytes": 806,
+      "sha256": "052116c12df84e73c9c2c9822fff43419522a638fb6ac76bef1a08d4fa838286",
+      "gitBlobSha": "f8a1b89797c91b284925eae0cc3a83d97eefb88d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/provider/OpenMeteoProvider.java",
+      "bytes": 3496,
+      "sha256": "c2daaa2a2dfd51d5966ea92ec1fab8c06abac0c06c296714232cf6608ce95868",
+      "gitBlobSha": "4bcc1479ebbf77174e75e231878afc865350e1a6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/provider/WeatherProvider.java",
+      "bytes": 225,
+      "sha256": "780f2881c61013c78d0e9bca8eee2b122dc6b4a8a05ecf349e3c5fe1a2896a3d",
+      "gitBlobSha": "179934da3825383a6766eaf83b1d2902cf43f2c6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/weather/service/WeatherService.java",
+      "bytes": 552,
+      "sha256": "1e3ef34a9fe12770c76db3e236a240ff193b152277e16a2c9106e90614ae9250",
+      "gitBlobSha": "eccb5871784f7d3a12067fdda9f9fbeb6f57f077",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/websocket/AlertWebSocketHandler.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/java/com/nci/backend/websocket/WebSocketConfig.java",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/application.yml",
+      "bytes": 2655,
+      "sha256": "52a1b882d84741059641bb7c631fd20d2dde3ad65a84c3116651ef06e0a5cbf3",
+      "gitBlobSha": "87928bedda99163c7a0ebc28a35e97b5ba188dab",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V10__worker_execution_status.sql",
+      "bytes": 290,
+      "sha256": "90898b51f5be73b610c30f2572c5d468d5d1cddc6629e935a65e7aac1ff018b0",
+      "gitBlobSha": "12e7ae1cc5fc263350d482b159da2bacc61436be",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V11__api_client_scopes.sql",
+      "bytes": 323,
+      "sha256": "d227f9bca532fac4c17274e82fbab018f47fe6e16736a148685f9a90f359dba0",
+      "gitBlobSha": "d6421f28ad01a7a3bbd93a31f7930a26b7d01e29",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V1__initial_schema.sql",
+      "bytes": 1677,
+      "sha256": "374b75ce6fc4ddd025e8018cf52660c88504f1d1d9599b6a942966f4d510c4d8",
+      "gitBlobSha": "c6431a9b93af54a8142fff7d90364e72cbe491ff",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V2__history_and_journeys.sql",
+      "bytes": 1341,
+      "sha256": "0f822e61516e7e173a38172211d23eba69ce6d07acac99176dc30060a44fb30a",
+      "gitBlobSha": "5c2fdab83ddc7ed267f631debcf1d4ed22753c19",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V3__hazard_advisory_information_type.sql",
+      "bytes": 383,
+      "sha256": "f797c68146ffa5aace19ac977be6bb8f6c191295757c5081f4e44e1ae6c9546e",
+      "gitBlobSha": "4aeaa79377dc1eafb2ffbc51ad2ff7786515201c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V4__multi_hazard_monitoring.sql",
+      "bytes": 1170,
+      "sha256": "1b000809e9d55d9ee9e8b5cbdcceb3fe5d27a11c99b7cf5696791718f0508939",
+      "gitBlobSha": "d21f7d472e2ed778147af266266e3241ca8afbbc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V5__accounts_and_resource_ownership.sql",
+      "bytes": 684,
+      "sha256": "0fe0664cdbb27f87dc6e6beee1f953bcf354aee4a59008c3788ec3d3bed7439c",
+      "gitBlobSha": "86cd8c8f41d3b50507b7175bb33f646b572e2d71",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V6__notification_delivery.sql",
+      "bytes": 2120,
+      "sha256": "2ec59166b10e39cb647f1451ae1c6da0267c087100022dce109170cfe855289a",
+      "gitBlobSha": "584446bc2ca882dee07ddf28b91089952324ed62",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V7__api_clients_and_usage.sql",
+      "bytes": 1300,
+      "sha256": "8931eb79858e6aa729b05d953973ec22c7bf3d5c0898cd2d02f3e7e5c615a096",
+      "gitBlobSha": "84ca00b630ecbae77dc0b24f42fd79b4ad93bb3b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V8__generated_journeys_and_progress.sql",
+      "bytes": 1115,
+      "sha256": "eed64931ac39e86d765d90728fd989cb3d079ee9e5b88d52c87179a511c661ff",
+      "gitBlobSha": "c614c378d713414b16bfd1acf18d9df56ce1e7e3",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/main/resources/db/migration/V9__journey_evidence_revision_history.sql",
+      "bytes": 936,
+      "sha256": "90b21eff9c7258684f351632c19cab169304e169e3ea7094a7bd05c46f575f49",
+      "gitBlobSha": "35be3036ed03d2d426df7b1bd3f567d99f11c9b4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/NaturalCalamitiesApplicationTests.java",
+      "bytes": 5965,
+      "sha256": "9bcdb3b90a5247de6d8ddee1cd5d3cccf9c384405339fd9d6906febb26096869",
+      "gitBlobSha": "3e4f2ce5d800cbf1c6c448db576d74935cb2f5a6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/alert/NotificationPersistenceTests.java",
+      "bytes": 12084,
+      "sha256": "4cebebe4ec74e2318a14f209a1a778418349afd2a98c5c0df8163d3fd6b7c3c5",
+      "gitBlobSha": "cbfc5fc7ceae61f5f7e43b384e19ea19b1897e09",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/alert/PushFixtures.java",
+      "bytes": 1231,
+      "sha256": "07fdf305947c30ccde30f339159ea315cd64a5f7aa2457232d57ac6eb0ea9fa0",
+      "gitBlobSha": "1a21cc9b7939504e3dd45fcc850eccc5963f9245",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/alert/provider/LiveWebPushSmokeTests.java",
+      "bytes": 1444,
+      "sha256": "ac91b2ea8191d5be30ad6698a918179963a612ef6fd07a935dace64952b2a456",
+      "gitBlobSha": "8dd2cc8659e511da87fb5b645989b7f26821efb6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/alert/provider/WebPushGatewayTests.java",
+      "bytes": 3810,
+      "sha256": "b6c3da7dfbbba56efad565f4b801f5c9ed4a01dfe8dfa784673c12d018a37a53",
+      "gitBlobSha": "e68b2d3c890864b8e07dd21ffcce6ba3b903ceec",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/auth/AccountSecurityTests.java",
+      "bytes": 15481,
+      "sha256": "813bb4b7106e84af2b0c77652365ff73ffacf0e52232f4241679c0ac0e2e58fa",
+      "gitBlobSha": "9522ab27c7466ff41d5791c8757fd1cd5748c341",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/auth/SessionHttpTests.java",
+      "bytes": 4138,
+      "sha256": "f70606bc1f8069118046c2594d093266e52f446874853c0f6f837cf43114a4d0",
+      "gitBlobSha": "170c8e953d9b7b4ce5bcc8531e9d1c8770c5a7c9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/b2b/ApiClientTests.java",
+      "bytes": 10010,
+      "sha256": "504de8dda41b8e546366b52f45a8f41a5a993fb1cc29ad9afc65aefb2d1e0121",
+      "gitBlobSha": "2873efaa24060c847f2d9fed2de0a351bd4e58f0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/HazardControllerTests.java",
+      "bytes": 4248,
+      "sha256": "d5bf7836804985f41583abcfa0a87286c73983482a1c03d01187dd7e0a59887f",
+      "gitBlobSha": "c429fc0847a52076ce8d9c6f38d9ea1005ae736d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/HazardEventValidationTests.java",
+      "bytes": 3587,
+      "sha256": "d835128f8a8a216f9cd19f07e37cdec1d18f159218d2a0345a8a083e823d5a08",
+      "gitBlobSha": "e3ce1590b05bc313b576bc3d7468846e391111cc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/HazardFixtures.java",
+      "bytes": 691,
+      "sha256": "00bc123dbef1d4d91f2a1808589f3efaa43a1859b4984fa8c6e2477146baddc2",
+      "gitBlobSha": "275351170df0cf48808ba8d04777830bc24ba94b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/HazardPersistenceTests.java",
+      "bytes": 6855,
+      "sha256": "cd86e5e2694c6f82832e7e76fbb459a4ed4e7cbf6fdb3083f247834a132edc0a",
+      "gitBlobSha": "ea636580c45fb6c3c50140d52827526bf101f32f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/HazardServiceTests.java",
+      "bytes": 3547,
+      "sha256": "8b78b4f15c8b37d39809be4cf67ea741e1047a2076dda8c30c2529fa5b462987",
+      "gitBlobSha": "3aecf71e812d6ec833051c1526624212a6d0ffeb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/MultiHazardTests.java",
+      "bytes": 5409,
+      "sha256": "806fe1764fa01b098a984dce420182909ac628cc943c5b705492ad515fd2630a",
+      "gitBlobSha": "c60dbfb3c936657c7c182f5a04daececebaaa119",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/NearbyHazardControllerTests.java",
+      "bytes": 3666,
+      "sha256": "e28c85769770dd6e52dcbf5dee6ea4c3871b64f2c7296099c7bb2f6b73856eea",
+      "gitBlobSha": "7c22f82fe45bc910536f6283f884b1b2640caad0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/hazard/NearbyHazardTests.java",
+      "bytes": 3643,
+      "sha256": "9ced62fbb85b686350863cc704f7f9829dbe1e687058679e5c2deaab38d09cf3",
+      "gitBlobSha": "6901944d8ac7cb76398d8c7a88449e0544bdcafd",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/FeatureControllerTests.java",
+      "bytes": 3359,
+      "sha256": "45f7e8374e9731b191d1f59ba633856bd1a5fb3ed11fa48b8cec1a9b6607ca5c",
+      "gitBlobSha": "c290175e1081abe52d624ef88f383d16369581a0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/FeatureFixtures.java",
+      "bytes": 1215,
+      "sha256": "7884ddc47a0c42174a97faa09c8acb680c706dcd31c033d725c24894907147f8",
+      "gitBlobSha": "0cc0bb54ac1d21d2609bbdba39184d0712d330ad",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/GeometryTests.java",
+      "bytes": 1992,
+      "sha256": "8b4d9674ea374adf0bcd6142ca30cac1d36102a4176da5ecfb07a0f307e112f8",
+      "gitBlobSha": "7f1842fb3fa543b0a79c06a28eebc0cfe500c52a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/HistoryTests.java",
+      "bytes": 2466,
+      "sha256": "b14b102dbabcdaf5012c8ed8d68c08504f9c1e4eea72886be8439825de10726f",
+      "gitBlobSha": "75cd580c009991c3a91c2967853a1026ec2266c0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/JourneyPersistenceTests.java",
+      "bytes": 16765,
+      "sha256": "a9396dec7b4bc109db5a777266fd3d8f6f50a500db464a49083b8b8513bdd2e1",
+      "gitBlobSha": "df1c2953ed2e1b10485d26b3357f3820ea785da8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/MonitoringSchedulerTests.java",
+      "bytes": 1596,
+      "sha256": "587b671ad07389005b65ac2b1e982cbc54bb040d20a221ded8ba2ea9fdef5c1d",
+      "gitBlobSha": "104d0b47ad315f4344ea71964213d880de3d6c73",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/Phase27JourneyAcceptanceTests.java",
+      "bytes": 10495,
+      "sha256": "49e4ce6a752e2c1328b6d36ed6cc32fee98363d96b69dd99f412afd9102134d5",
+      "gitBlobSha": "738c6b3bd8e095a800fd748dfce1ab08f0542051",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/PlanningControllerTests.java",
+      "bytes": 1696,
+      "sha256": "c6a3611c82a769cf16952cc794a9ad958a0f3f3fe9caf395d084a441ce3a0d03",
+      "gitBlobSha": "aab486f800b7558e00de4fb9537839a21257f0b4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/ProgressGeometryTests.java",
+      "bytes": 4192,
+      "sha256": "454f6de07cca388b9f08a01571a1281b453203f1404d936e9f178416c54a2f3a",
+      "gitBlobSha": "815b631f74ae2f619ad2f50917eede85e7221efc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/RoutePlanningTests.java",
+      "bytes": 4421,
+      "sha256": "22b72dca5e9df9bec1e3901c3818ea53444c71a7e4525c29c32a4edf2b679eba",
+      "gitBlobSha": "26b01a5a8987a101544d785609c50825a84957d1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/RouteRiskTests.java",
+      "bytes": 2898,
+      "sha256": "52d4defa67ca4f2a9f375da436486830bf6a7ea8dbd19c726b850d1620cfee7e",
+      "gitBlobSha": "5c8ae6157a9dc782fbb42e538e833240693603ba",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/operations/LocalLoadTests.java",
+      "bytes": 6789,
+      "sha256": "a421a22aa6cc20f2a808ad2e72b1ab092ae1cc14878c8cf10da67d61225d1354",
+      "gitBlobSha": "9eddd2beef5adc1e3f2c32a9fae2ad1befb97589",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/operations/MigrationUpgradeTests.java",
+      "bytes": 3245,
+      "sha256": "4d91978c060d09dcdd8ce3b1a3fed6f8a1a67a7f1f9c8414eaa9b1542d22c525",
+      "gitBlobSha": "7e21c3625d16aee560d9214f5d157e33a81036f3",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/operations/OperationsSecurityTests.java",
+      "bytes": 3567,
+      "sha256": "39c1eb4bb2e4393e1bf92a18698a80fa6115c19ea4f874ccfb0ea95e234f2cbd",
+      "gitBlobSha": "6777afb51f03fe3e94213a06c02e2cb7dd19ba4e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/operations/OperationsTests.java",
+      "bytes": 2176,
+      "sha256": "b3e86e9cd669feb35c875397bd2f19793a3af8de078ea29b3c0b3078e9bd641a",
+      "gitBlobSha": "50e71c6d00dbf5229c5b7d57263c65a16b693948",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/operations/WorkerStatusPersistenceTests.java",
+      "bytes": 1811,
+      "sha256": "65f7e0ae423e55b271fa262237a3eea1f52a5f639d0c165a10a188c8ec315e78",
+      "gitBlobSha": "21cb7dd6564cdf8e89d2b02032d3118a6926f91c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/ProviderAccessTests.java",
+      "bytes": 4126,
+      "sha256": "24b0ee4f8f82274cb3954e049f00251688924642400263852778abcf83b1a882",
+      "gitBlobSha": "5b11ed8bc5f0cb4cdf613155b2400539b1052946",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/ProviderHttpSecurityTests.java",
+      "bytes": 1578,
+      "sha256": "4d78da821af8f485ba9d6447dbd239f825f1039f8b202d0c1e05012f1f8f2a4c",
+      "gitBlobSha": "9016ef195f811ce454115a172526801ec39a59d1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/firms/FirmsLiveSmokeTests.java",
+      "bytes": 1500,
+      "sha256": "33f57279bd5b2fa17a2f14a1db76272ac09a671b6575a7457cc01e63614bb4d5",
+      "gitBlobSha": "0843315359e23cd318dd2e6d7fc95961f7fb31bc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/firms/FirmsProviderTests.java",
+      "bytes": 6754,
+      "sha256": "52a0ec1db6e26b5b95c907930b0a80722662a1af9e9c83d06fbf701d655c30bc",
+      "gitBlobSha": "7b7aa77e7ba7aebd46c194bb099e9547806cbce7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/gdacs/GdacsLiveSmokeTests.java",
+      "bytes": 1192,
+      "sha256": "58fd8e486b9c1c93bf590c19b84b6cc33052987c275ecb21727f263b5833503e",
+      "gitBlobSha": "8d7e3c99b5d8390848651c04d91bb2964edbbf0b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/gdacs/GdacsProviderTests.java",
+      "bytes": 7634,
+      "sha256": "efd8dfb211bbfdff06bd74c4bccff1844bad93cb1e6bdf2e38a06d5b7d8fe516",
+      "gitBlobSha": "b0a74b832cecf8e6bf60da496cc0b5f7c62f0410",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/usgs/UsgsProviderTests.java",
+      "bytes": 7074,
+      "sha256": "d6beb7f615124a29beb80d094c16ef34423f43895211afa26e2c902c34a66415",
+      "gitBlobSha": "09b09e0007f143c24335c6a68c608ba26379da46",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/EarthquakeActivityStrategyTests.java",
+      "bytes": 7456,
+      "sha256": "7268098a43e7936f28768d6f0b79e89208f4cb2e5e2fc9c37c53e0d77dce858a",
+      "gitBlobSha": "797ec81f63c2c3be5045e50953a8c989b8303ec2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/MultiHazardRiskControllerTests.java",
+      "bytes": 2208,
+      "sha256": "3fab0d92043805fb799d53fcf36cf629adf3db94e4f89140d904985d2bb6c87d",
+      "gitBlobSha": "29c0493cab313e514db06a3ee845700862b05bd7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/MultiHazardRiskTests.java",
+      "bytes": 6674,
+      "sha256": "3174ac37e2d2f923b44b18f4b64d18bcbf5efa0ce25552a1620fcb9aabe6fa6f",
+      "gitBlobSha": "43114608650cd9f113f09d00596c724b5226b703",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/RiskControllerTests.java",
+      "bytes": 4644,
+      "sha256": "ea75daf5d2362fce948a877bc5aaedc68a5cc6035382957451921c15a88173a5",
+      "gitBlobSha": "403fea92929a00f9133c9d953defedff03c75642",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/RiskFixtures.java",
+      "bytes": 1326,
+      "sha256": "19ab869932c8bcb73e3f75a392f153662765efd95271df0cd051dc18b1754efb",
+      "gitBlobSha": "51543303475d63820f512c3428af2110eb7407e5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/risk/RiskServiceTests.java",
+      "bytes": 2747,
+      "sha256": "8513fe9bee0d5d2915d35d1292a027926b3ab0e9476a165197d5beda586868b2",
+      "gitBlobSha": "c3b04706e5c4dbca9c9ea9e03ba591ce8fb0f1f8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/route/provider/PlanningProviderTests.java",
+      "bytes": 5797,
+      "sha256": "74d7805e2200e47f6f58e0a0c55128848180cfdfaf98d07f0de0b43de72dc538",
+      "gitBlobSha": "87bb4561ce7e19521e29938fbd7811657b3f29b0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/weather/provider/OpenMeteoTests.java",
+      "bytes": 4984,
+      "sha256": "9e81429a9122413a46b95bd71aa08cbe5f74b9dfb5972d199d8fcbcd394472fc",
+      "gitBlobSha": "f5b61b4b376e7426d3829112df37baf9ddd6bd7c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/weather/provider/WeatherControllerTests.java",
+      "bytes": 2728,
+      "sha256": "58026c5b43a32a297f9361356261594becb19fedbfcfe5ac10e8716c5a9d25b2",
+      "gitBlobSha": "340979f822ac5e173a5adb256a25c5e3888a2bd9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "backend/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker",
+      "bytes": 20,
+      "sha256": "8eca853a5a457f17e0479b71dfbe95f2a13aff9eeff250261ecdc8ca9b847a6a",
+      "gitBlobSha": "fdbd0b1579e5da5a08aea2fbed29e65c1c8f3088",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/Custerra_Implementation_Report_2026-10-09.txt",
+      "bytes": 15106,
+      "sha256": "9fb017cecc037cec28c98b9984c2eded461bcf8c0fb67ee40c37cc49e0eece44",
+      "gitBlobSha": "0db4ecd875f8eebc51d17e963de083982e257219",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/api-design.md",
+      "bytes": 18482,
+      "sha256": "566005a40222159e5d279842efa97292e3040b2fd368c0243d23305be56e484f",
+      "gitBlobSha": "e82a484f59f58cca7a1c6d2531b02284250aa3a1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 13346,
+      "sha256": "a997c2d2f1352f557315afe964ed0211e5faeec8a73982a572266b5999535c0a",
+      "gitBlobSha": "bcd307a774f31dafeb18646015933352870786ce",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/authentication.md",
+      "bytes": 6151,
+      "sha256": "9b217b812de7d2f6fcf2f246750541458be0a20c1ffb2a34c42aae7d4e4276f0",
+      "gitBlobSha": "a8dfb1fc5f1d825021430f6f71a4e432cbe214ff",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/b2b-api.md",
+      "bytes": 7580,
+      "sha256": "130c4abac4d4cc56f59330258bc41516507afc80ced9dbef2e3d2db00c8d38e5",
+      "gitBlobSha": "3c8518fe10bc92974303309ce5ad8b80db716bd7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/b2b-openapi.yaml",
+      "bytes": 6279,
+      "sha256": "d344abefcd2ef103c72d7cd6553682c251a187a88f3d7f20a5add66fee1709bd",
+      "gitBlobSha": "361828e9cf19ad8b5bb02da4130810b7db8b4de0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/backup-and-recovery.md",
+      "bytes": 7278,
+      "sha256": "aa81d31045f024fd7cb5c7890a405adc4111d09734d115dda13f92176112dc21",
+      "gitBlobSha": "8039dd9fc8c0c718533bbf229d3f25027de20455",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/custerra-v2-report.md",
+      "bytes": 22478,
+      "sha256": "fe205a655de484760ae4d062c79b6bf6d2f78b52a488eaa496c329d0771b5cf6",
+      "gitBlobSha": "64aac9e174f4601dd0708daab3fb43b6b2a40a38",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/data-sources.md",
+      "bytes": 15400,
+      "sha256": "e839e02b6560a34bb4752cbeafe58d856d6f304652644fedee91f75b108f24bf",
+      "gitBlobSha": "d35291851904d176f8c37d0fc6065d53dd7a3b72",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/database-design.md",
+      "bytes": 1356,
+      "sha256": "5abd7e1fb9a58a8936fb8d39f2e5601e61f4c4f1f3fb44915db517461cd5d2dc",
+      "gitBlobSha": "daba2106c5c40003638e383afeea839522814a65",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/deployment-proposal.md",
+      "bytes": 4672,
+      "sha256": "eac51bd4b5f989eeef16a8c85c1ef9b202e55b789d45fa75a49b8a8ba68bc26e",
+      "gitBlobSha": "d9a77642050548d8a89878f4e16508d1658cb155",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/deployment.md",
+      "bytes": 12390,
+      "sha256": "08387c2039afc14babdee89954c23b69a7ec4da069db3835b9fb53ee4554c6be",
+      "gitBlobSha": "06300cbbbd5955f47ec67f3a6b9c3ce9ba550bf6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/frontend.md",
+      "bytes": 10714,
+      "sha256": "4812a8de4f6f34060e00b0a9286552ca605f775e7e7cdf2bbfd8ff6f9928158c",
+      "gitBlobSha": "0bff477d2a6784dfffec4f43b87bfc7cc5d0b0ab",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/history-and-journeys.md",
+      "bytes": 12458,
+      "sha256": "8a99d7ca6eecf4d7b1e9175b389af66e9d5b6af734304c841b36b417a33e96e8",
+      "gitBlobSha": "908e4e615138af2b3ed4dee26a18dde1115db6a5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestone-22.md",
+      "bytes": 5228,
+      "sha256": "05ae6343a33899fce6fbc2e85239b7dd361e16f4dee546c3c523ae270d0a7cfd",
+      "gitBlobSha": "fd43537806d6b31a5ab1a705e24939c3fa61eaea",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestone-23.md",
+      "bytes": 7085,
+      "sha256": "aadbd5ec9c5ff6b8811d9f4edec9df5ac9fbe2249b854c7ac208c7d52c936169",
+      "gitBlobSha": "bffaa45f17e4a89e7d4595a3a94c4f7f74f618d8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestone-24.md",
+      "bytes": 3109,
+      "sha256": "c58d99a2b1f9c203031137104924ae4b72f81f08b8651a6e64b91998a6d9195d",
+      "gitBlobSha": "34d0c0d73d38032917291ea5583b2a3a0afaaa02",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestone-25.md",
+      "bytes": 3973,
+      "sha256": "c6dfd9daaa1ae99a2bb62e0ba718cce9d66372cbf877f2b7ae4af8c5d27f2e89",
+      "gitBlobSha": "68c28c8439939a8cadf42d39f1f1301583754d5c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestone-26.md",
+      "bytes": 15123,
+      "sha256": "2d2a23fc9408972518f5cac76843a3565a0abbd865df67d3cacac2fe5b399ca7",
+      "gitBlobSha": "9ac87bd1888f33632e1d94a65171d50b22edf933",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/milestones.md",
+      "bytes": 10654,
+      "sha256": "6275a118af85f95c06f25ac612b678fa6dabb03d43bd1de5b97ca329dcffe7c9",
+      "gitBlobSha": "84e40aeadb833f8fa0d7952d06aa486e17aff68d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/ml.md",
+      "bytes": 5364,
+      "sha256": "32efdd0ce15d665ff445dca23170f97a43b7b105ccc8d0381b6b52654eb94a49",
+      "gitBlobSha": "74574842774f95a32883d878d58983cff694f53f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/notifications.md",
+      "bytes": 9654,
+      "sha256": "06d613773717e3a4eec7c9afe0847127bb095fa1987f96bc3030362fc9c4cbab",
+      "gitBlobSha": "743c6cfce94af758cecffe11d5d66595dec7edc6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/offline.md",
+      "bytes": 6622,
+      "sha256": "3243d6217ab81febbaaedeb56f87158575524294383f364dbfab908753b6ca44",
+      "gitBlobSha": "af271dba2f16f0e48a8966d43950a07a0399ce82",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/evidence/debian-advisory-review.json",
+      "bytes": 25021,
+      "sha256": "13c4c5fbe2261a21ff9ead8d1d207039926b30728a1fb16e04c2596221d6dd16",
+      "gitBlobSha": "13ee0aa072a9cb8a722675e81b8ff26a77f853f5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/evidence/maven-python-osv.json",
+      "bytes": 264,
+      "sha256": "75477efdd47cecb2d0790759929775353ac72c6fb53321dba042d98c077fe3fb",
+      "gitBlobSha": "e1bc2a4d0510dc4259f5c18e5c532b3aa04f5694",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/evidence/npm-audit.json",
+      "bytes": 7276,
+      "sha256": "ac6c4fe6b6cbdadae22e8dfe91ccc6c55b907579288db82435e997946d8c8d92",
+      "gitBlobSha": "3d9b446b83d639df33f89bc4e906234ed03c34ce",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/evidence/source-manifest.json",
+      "bytes": 142391,
+      "sha256": "8d83494ec903e9680cee512851daf32171addce4ec11a3275d4a78478fe8c54d",
+      "gitBlobSha": "4c3256c6af2d090a410247dfcb46eeee476a66df",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/evidence/staging-schema.json",
+      "bytes": 287,
+      "sha256": "020c207f68aabf598e02038918297f19eae1b3b65215d7eab3d7935d3656bef2",
+      "gitBlobSha": "45bbd8d4fb1bc90668a982ac68cde8b35c1aa165",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/execution-record.md",
+      "bytes": 5114,
+      "sha256": "ba7872ef4e2fac8c3b5a566aacc83e4345294855a8055fde19c541986c300a48",
+      "gitBlobSha": "62b86d4e9554cadd5f37476a85706dc6c361db6b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/independent-review-package.md",
+      "bytes": 4004,
+      "sha256": "282d4dddfd1c7577cbcbbc8407f6948cb66fa1fa86933d61975a19476a48fe71",
+      "gitBlobSha": "d495805f229fef06ab0e34eb749cc7bbc497cceb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/privacy-review.md",
+      "bytes": 3195,
+      "sha256": "277b9dba24ad42ebf22f2353a895068b10e19146eccc2fdb284be20306f242a8",
+      "gitBlobSha": "3bdf281478275cba63b0cefb9089e71f784e8ca0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/provider-licensing.md",
+      "bytes": 5768,
+      "sha256": "574c0ba194805350b819ea72798cfffe6fbbb53f109299fa689c7fcc0a29dcd3",
+      "gitBlobSha": "1954b118121df9315b18370daccff5ff85a98f9c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/security-remediation.md",
+      "bytes": 8646,
+      "sha256": "24b9c98782176d93447dc492354170b528ada97c81f3c6b26b2d90a422483482",
+      "gitBlobSha": "31b77a01a0ab3ad438532e2c18e8db5bab07472d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/staging-and-operations.md",
+      "bytes": 8635,
+      "sha256": "98c6e292287babc3792450569bdc74315bd69b6d665e55fd1b870641b0905db0",
+      "gitBlobSha": "f7fd81bde3a492548e4517cf9e32ecffca9db059",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/release-acceptance/staging-blueprint.yaml",
+      "bytes": 1318,
+      "sha256": "38db21332316003e7d963f94cecf45f8f94f5dd9f87862c61ec80bfe8d47bc24",
+      "gitBlobSha": "5a45589f5e29ae05ed582aa10845b79e6265f78b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/repository-audit.md",
+      "bytes": 14228,
+      "sha256": "a7d881dbc2d39c675ea26508b9d7fa5af3bec76bbdb7bf28e082c27a14490fe8",
+      "gitBlobSha": "2e29c1f4cc8572cec5a95b2e320e8b9b87942858",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/risk-model.md",
+      "bytes": 8433,
+      "sha256": "2d152a11bf9ff24aaf19d0521b1f6514b92251d025172cde3d10ad3639511e90",
+      "gitBlobSha": "f5d686cb39733172bed023971e0cffe24e834194",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/system-design.md",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v1-audit.md",
+      "bytes": 10528,
+      "sha256": "80cbbb431bae2c791e066c6ad140581e9d620dcfed59199dce5f4a738204b7d6",
+      "gitBlobSha": "97a86f2584573fb11426550c04d040f75386ce26",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/ci-acceptance.md",
+      "bytes": 4463,
+      "sha256": "de9b9d640f803479478f3beede8bfc37923cabb89ae5ab72ce1d2c239adbebd6",
+      "gitBlobSha": "adc5737dc8d09ce185ed4dec67d3cd0aa9564496",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/database-preservation.md",
+      "bytes": 8310,
+      "sha256": "be60ecc7dd0cca1a2b86ab307cf290f00683fa01b40f33ca8bb69a7cd809feec",
+      "gitBlobSha": "6de4294cdd38c3f932514ba23f5cfc100515984a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/dependency-inputs.json",
+      "bytes": 293,
+      "sha256": "14569cb02b554f79fbb5e3304113c83df75ef9ba952fb70a52e8d4b1389bba17",
+      "gitBlobSha": "983b3e9a0e4af44f110adf90032b05f65f07f4a5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/dependency-remediation.json",
+      "bytes": 1321,
+      "sha256": "499dfecd08ac7674151b10f232fbb2b65acef58676ed81290a0ce5c06794e9f9",
+      "gitBlobSha": "0b214dbb47f1cdd0a075da36911e14dafaeb1a3d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/encrypted-recovery.json",
+      "bytes": 855,
+      "sha256": "1c9bd84c4e2538f1ef57fd8633cd0ecb2bf24c4011b666318fac5acd05720d3c",
+      "gitBlobSha": "7503d3c33eb9e21903bb6c3c687a440ee5915e27",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/existing-demo-http.json",
+      "bytes": 375,
+      "sha256": "0218fb91afcfdfac40349119361cde0bda81504a2db324235382f2dba66589e4",
+      "gitBlobSha": "69e2f2219c12d259d01ca783352d80783a67ae24",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/gdacs-live-parse.json",
+      "bytes": 595,
+      "sha256": "06d0635e95ed7ae14c1d4b4a62468ee21af2b4887cf6432ff2468d2233b102e0",
+      "gitBlobSha": "68b66e9bcb6f36b17f1e934249a396afb8fcb6c6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/hosted-ci-artifacts.json",
+      "bytes": 44738,
+      "sha256": "ddb215a2127b162284803c30350ab7f9b17e7c2d2e0ad7d0ebd8c92308c67872",
+      "gitBlobSha": "68f227b900e91e55f8b8e6dc322c8582b50bbd6e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/hosted-test-summary.json",
+      "bytes": 782,
+      "sha256": "b5255d47a8c966bb32d3bbf6023da4c23a02062c24714d631d791a535be548e5",
+      "gitBlobSha": "d4d3bd0587f9cfbe4c284bf6820ce171fc7a3e2f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/initial-state.json",
+      "bytes": 1097,
+      "sha256": "a19ba18288d4afeb25b04713467e722e897af0eb91b0bdd41478a32a3e4bee20",
+      "gitBlobSha": "653a5cd12a3df190c31a6691aa356d37b96da8fc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/pre-hardening-release-source.json",
+      "bytes": 2294,
+      "sha256": "9fb7d3bc48254a1cc9e29d951ca0544172ace4657264fff45c1a77d128c30e45",
+      "gitBlobSha": "8bfb64a741b7be4b603cefebdd975ca86e257d22",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/provider-probe.json",
+      "bytes": 2083,
+      "sha256": "ea48ea6db8038d627f07178d6296b2b0f8680756ac23a926b88b76068e2a8b1e",
+      "gitBlobSha": "9f64304f72fd00d72e8051ce550de032adb27249",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/release-source.json",
+      "bytes": 2367,
+      "sha256": "3931eaf6c964baf87f680b292b0ff74bcf6bd93d31f74067bf6ab5460c3b0ea5",
+      "gitBlobSha": "2cfe7dca62561f4f2a1aceae7fedf8b2744d854c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/render-metrics.json",
+      "bytes": 1272,
+      "sha256": "147ecb6ff33cf14f29c0be924aa0fce6b5887d1bb2bb237a4bee75a323810f3a",
+      "gitBlobSha": "b48d43b4298e5484b03dff78ecbd70f0c27691f0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/runtime-hardening-artifacts.json",
+      "bytes": 37237,
+      "sha256": "9fb735cc1ddfe092cfce1649ae2dc993ba1fdcd82cf5e78863c71ef5ca7323a4",
+      "gitBlobSha": "d3207ef9382e48217009d0a08699da4d4e9c28d6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/runtime-hardening-source.json",
+      "bytes": 2367,
+      "sha256": "3931eaf6c964baf87f680b292b0ff74bcf6bd93d31f74067bf6ab5460c3b0ea5",
+      "gitBlobSha": "2cfe7dca62561f4f2a1aceae7fedf8b2744d854c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/evidence/usgs-nonempty.json",
+      "bytes": 260,
+      "sha256": "7422d1a57ef3f44b2f8d097172626ebe608f62a5c200164f80a02de8a0b7f94f",
+      "gitBlobSha": "f462463dfff7156fe68bf4857d437ceb37d238d8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/final-acceptance-report.md",
+      "bytes": 17842,
+      "sha256": "9a3129f692f8f79d44917294eeb544ed234d6e5892a35ff1db494afa4bc139f6",
+      "gitBlobSha": "e50626910edc7d0956e8b1525bbec7ac493fad1c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/journey-validation.md",
+      "bytes": 2609,
+      "sha256": "4ab9fbf6bd8c71f88622608e41ae20538ee12ed3049a16c373906371c753d2d4",
+      "gitBlobSha": "5c5653a251de7383d09c827e2bf1bfc1e72b46d1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/notification-validation.md",
+      "bytes": 2251,
+      "sha256": "a0ae0cf3c3775fa8b95113c4969ac273ff929be4e8edf662ba622da27f51c37c",
+      "gitBlobSha": "9a8847f595066d8dd8751c542046d5004dd01f54",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/provider-licensing-review.md",
+      "bytes": 2976,
+      "sha256": "4a7a3e0d8962435296a478a3562efa79c2372b1bbbc683420cb706aee7c88c85",
+      "gitBlobSha": "1c1f86c9b0878f78e6254c16c38943a70df4eb71",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/provider-validation.md",
+      "bytes": 3046,
+      "sha256": "acb7ac0dbba9916cb8debbc8fbcc2f1d0486ab313cc06fffee2ddfdc6811f3b7",
+      "gitBlobSha": "253386c33d9676972b3446836c6602c85b3c70fb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/release-candidate.md",
+      "bytes": 5667,
+      "sha256": "f8d5a81d1ba19213818f5af8ddef085e189bafe9829804c1d5cae959326830ae",
+      "gitBlobSha": "735685c5524eb0d40c14e319a3a5dc52e91962b6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/reliability-report.md",
+      "bytes": 4330,
+      "sha256": "0283a2e0b8907d74a0aca4ee36d9f47773c8dd16a495f1c87df9da5ba838226b",
+      "gitBlobSha": "f4b463cf347e5243b39f2bf861409236c3717941",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/repository-audit.md",
+      "bytes": 4252,
+      "sha256": "eb1ab3b39194597799f0553c0eb6bf946b389c67be908048c70e27a9900389b6",
+      "gitBlobSha": "75bc13d1e30a4ef028b80e18b1a515d44aa27b39",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/scientific-release-gates.md",
+      "bytes": 2017,
+      "sha256": "069a79ab0c270ee47e51d76731db2743d5c1fa33b6a55dd1bb7ef78e3dd6f3b9",
+      "gitBlobSha": "ed0d4e9a3438c586481f21f545d73ee7b76d5c82",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/security-and-privacy-review.md",
+      "bytes": 6498,
+      "sha256": "a29bb9f68968d834672b29a8130d1ec25f4ed7ac34f133ec76ddf6e18d51a427",
+      "gitBlobSha": "a50b50077b1991cc71347ec2c0db51c9a146a6b4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-external-acceptance/staging-deployment.md",
+      "bytes": 2473,
+      "sha256": "07ed93f26fced04ba7697ddd6bf29daa26e7da6d0929263e942fe9b74989f1bf",
+      "gitBlobSha": "944da50fb3790d3557ea5684b2b9b87f608d62d9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/v2-roadmap.md",
+      "bytes": 2160,
+      "sha256": "636644d2defc25f5bacad01ba71cbe426e8490c6c524986b7fbee37381c909cf",
+      "gitBlobSha": "746009aa1f5ee536c18544d6b4f52d7afafd88db",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/backup-recovery.json",
+      "bytes": 1045,
+      "sha256": "88796f2c99975880ec81bfd93e5643c383c03305c1dcf77d87c8a6caf17f8733",
+      "gitBlobSha": "2f3902d2ba97e7d985c52f42deae4f2af28eb6c2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/change-inventory.json",
+      "bytes": 7988,
+      "sha256": "305f8d98dea9a7c4c98faee1f889a00dee00bd7afc4e7f64e6cc1c48b203e6e1",
+      "gitBlobSha": "fb8f88bd94e2c85fc7149e33b2d22d255c91b303",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/container-rehearsal.json",
+      "bytes": 404,
+      "sha256": "22f4a98bacd1608532ec8245b29ec8ef9e98709a3aa7dbbe2450c62a41c32d28",
+      "gitBlobSha": "2d253dd3a5c5cb960406974128ba5dbc5485e30c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/dependency-advisories.json",
+      "bytes": 264,
+      "sha256": "75477efdd47cecb2d0790759929775353ac72c6fb53321dba042d98c077fe3fb",
+      "gitBlobSha": "e1bc2a4d0510dc4259f5c18e5c532b3aa04f5694",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/local-load-results.json",
+      "bytes": 1195,
+      "sha256": "dc415420de176f41f8eb8245ffcc0ddf3dde9264ec70e7f067df3ae7bdeeb2bc",
+      "gitBlobSha": "24d628fb1bdcfdeb9bbfc33f7449462ddf0ed97c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/notification-load-results.json",
+      "bytes": 104,
+      "sha256": "ee5d5b49e498faf5b5a0d0731d30e33029027607f73a53beabbe4f38dc499725",
+      "gitBlobSha": "3783b1706832e47337fdabd0b60052846fd8d093",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/npm-audit.json",
+      "bytes": 7276,
+      "sha256": "ac6c4fe6b6cbdadae22e8dfe91ccc6c55b907579288db82435e997946d8c8d92",
+      "gitBlobSha": "3d9b446b83d639df33f89bc4e906234ed03c34ce",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/npm-runtime-audit.json",
+      "bytes": 365,
+      "sha256": "0272511cded9fd1d04212748d8d819809ae9f88d1670908912d01888a18c6623",
+      "gitBlobSha": "0394f0c894bdd23d210a5aa2f43643a68417a1a4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "docs/verification/test-summary.json",
+      "bytes": 310,
+      "sha256": "a92b387ac150a8be97aa6e581d53c153930e06bfa0fccdb40ecf60d42b8acbb1",
+      "gitBlobSha": "24b8b32da14a5567f67cf2480dff184433a9367c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/.env.example",
+      "bytes": 319,
+      "sha256": "7a7e387013b0129ba7d59549fb395314cb69e5a855ee2c80e213808bd417f2e2",
+      "gitBlobSha": "c329d48247e46b49ad70d9dcf78ad5964f406d45",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/auth.spec.ts",
+      "bytes": 4311,
+      "sha256": "45de154483a44a8acd6ecac13e2656e447272c83f11fc1e9b80142a5b2b7f538",
+      "gitBlobSha": "8be1e2748912177e3382e9986ba2458e134a2720",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/authFixture.ts",
+      "bytes": 450,
+      "sha256": "27c1c19e2e0e82cc24de8fbf8d7f000d2522e76c1e9e451049dd93dc8002421f",
+      "gitBlobSha": "e130a2f1ba96eb9460d0820b6b0735bab2f9593b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/explorer.spec.ts",
+      "bytes": 13377,
+      "sha256": "4c502dc1458f7d5df447a63f93e4fcb67c53cc5c4e498bc4a3f9a9bae0dbb3c3",
+      "gitBlobSha": "0479d47896d3d8902ba5fe82cceb1e750ec03813",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/journeys.spec.ts",
+      "bytes": 7424,
+      "sha256": "415a6d9aa23274966585913892f64aa014a8f3924baf57631f09795ce6cda08e",
+      "gitBlobSha": "f0aa793d30a8ed5a2403b00f9db435ad8bc371e4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/notifications.spec.ts",
+      "bytes": 5541,
+      "sha256": "db85af381a92ec3ed6e816d5a6a076da2333f144a41998847428b0ac3b0ec134",
+      "gitBlobSha": "710c6c7f84d4ce26dfe8fe59c6968a3c8e8fdb99",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/offline.spec.ts",
+      "bytes": 4451,
+      "sha256": "5c83569cb845f7b070bad3eccce9e1263111bf319374c815b60022eccad32651",
+      "gitBlobSha": "f696b5ba003c5b8aec93809d44ccca80f0971578",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/e2e/planning.spec.ts",
+      "bytes": 8563,
+      "sha256": "eac6b7ef2225be74a0e72b69c74d568bae1aee23c08ec1f3a4d24074b31ff950",
+      "gitBlobSha": "4dd0f092bb50e147a80f31e9bb9c28b4ab851f2a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/eslint.config.mjs",
+      "bytes": 605,
+      "sha256": "1ab21410c3674be34fd8f2ccdd22b366d83ed48ce192437e81daa25ddfa3e766",
+      "gitBlobSha": "7d70a891a2173436bfd0ec1e950bed793070d741",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/next-env.d.ts",
+      "bytes": 288,
+      "sha256": "1862ac4bbbc5192d4bf562161df66ea547ed3e67173100656ab606ae9797db2b",
+      "gitBlobSha": "ce4e94a6b10f160ee021fe18939af160d2927dcf",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/next.config.ts",
+      "bytes": 256,
+      "sha256": "0ce91186415daa115c522abc0b92294ea916e27ab296e41aff0427f39ac9416b",
+      "gitBlobSha": "c125ca3034d80b0d0159e563ccc35b4b8027325f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "bytes": 201264,
+      "sha256": "0c2e0ba69766d847d2daf9dc15b5749bdd473124d83a10efbe22bb02b70a96b2",
+      "gitBlobSha": "04dd6c0dd44a3aef79a5e93d75c83ad62df07ab7",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/package.json",
+      "bytes": 894,
+      "sha256": "f648f5661e74add296750c9dde176e90a467d7dfbc3c53901bb2f5edff6ebda7",
+      "gitBlobSha": "e3a008f4b831c18112891b5c0efc37a9cb1fce42",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/playwright.config.ts",
+      "bytes": 281,
+      "sha256": "deeaabe5013f077caf19ce7e589d39000152cf8bd8fbfd93d2c95bc200016b5a",
+      "gitBlobSha": "60a027e950b052aa41cd3ac3784af0c8d31f53df",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/brand/custerra-logo.jpg",
+      "bytes": 63807,
+      "sha256": "9eb6adaa1a4d9bd1e8b74558606e511ab205b59ffc829687fa5d49afea98abaa",
+      "gitBlobSha": "a74aacd26ac81d956a2e41e03639a051f0574d42",
+      "mode": "100644",
+      "text": false
+    },
+    {
+      "path": "frontend/public/journey-sw.js",
+      "bytes": 3462,
+      "sha256": "f2d0b262f0cfdc7479d508f57f6f0996ac5b7809268afad3589a19e35411897f",
+      "gitBlobSha": "a72918a8268b419a683042335d2228a24ce24ff5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/offline-geometry.js",
+      "bytes": 2558,
+      "sha256": "33dc4edb9bb8588c2b0af9569b557d7f324d041d7c615dba31112b81f6f561b3",
+      "gitBlobSha": "19d3076b6b8eed84bf9e9fafa1a901b0ecc42121",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/offline-store.js",
+      "bytes": 4572,
+      "sha256": "b255934dc3f520e8c85e21ce428673d58f00475dd8532ff5d46c76d9e752ed33",
+      "gitBlobSha": "020734b8d6ab7299c12c8785234a6f6bfdcce987",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/offline-viewer.js",
+      "bytes": 5341,
+      "sha256": "29740d10a7efea8bb30d2b32d02fd9f5cf5eab59dbf0a8f2f99fbe91a45dac2f",
+      "gitBlobSha": "3cd097b8f193d136632a6a2eb326ed1303e56cb6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/offline.css",
+      "bytes": 686,
+      "sha256": "4c9fa4f37eb71c0dac1053d23850b1538bd203ea447a326261f927e709ae8e5a",
+      "gitBlobSha": "b390d624eecccebf8a20a7c9db039f9a874b4991",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/public/offline.html",
+      "bytes": 1242,
+      "sha256": "cf84588892494a63f2c19559b33b137123a00147c640f83a75994a89d99cfa3d",
+      "gitBlobSha": "5533af990a84fd561e25ded96999337368c10d98",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/alerts/page.tsx",
+      "bytes": 155,
+      "sha256": "7e657eeb6713eeea364f6d7b45483ac7401e4952b02b6e6fedb1b2b779ad7a28",
+      "gitBlobSha": "914fa92b470b3945a14fc636aeab4657da8ee814",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/api/[...path]/route.ts",
+      "bytes": 2109,
+      "sha256": "e89754cc9543a8e71dd297f93987fbae5234805661071071873a8454b8dcab04",
+      "gitBlobSha": "fefa931c9f14155c3d9802b068bea6096335db7b",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/dashboard/page.tsx",
+      "bytes": 35,
+      "sha256": "ed1e1f74060b6ecdcb1b4bd6fc8cb85bb63e3d9305d17e8523d5f7a575cb2bde",
+      "gitBlobSha": "bee8ff3025e133d69b748509449a6b4bbcbb3d85",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/disasters/page.tsx",
+      "bytes": 98,
+      "sha256": "bd1c948c0ee95ea0d8667101e873263d3d23833fc834469e10150937bb0e6695",
+      "gitBlobSha": "f1f69be0d365a80577c57303bf972fa3a214be28",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/globals.css",
+      "bytes": 11730,
+      "sha256": "aaf93d2ad9413bdbff13f210b73d92bcffa5558b424cf408634e3077288b8314",
+      "gitBlobSha": "7f49ed3460389cedf639dfe1d904be08c7e7d4dd",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/health/route.ts",
+      "bytes": 157,
+      "sha256": "d424c4a05b3fd69297d535ec0bfb3648e221d2831e8099d44e28382882c98fa2",
+      "gitBlobSha": "8c238a081e649d5ad92f3fc0778837b7b8fb7522",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/history/page.tsx",
+      "bytes": 134,
+      "sha256": "51df7921e52123ca1c6b1be324769d7a207fa72c3ebc0573a97b3e455f33cd0e",
+      "gitBlobSha": "c27525da88e8d4c47d4307665b9b974dcf719b95",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/layout.tsx",
+      "bytes": 988,
+      "sha256": "8b3ac60c8e3b97ba5d2643f3269b79e8ae181f4534061e0b4d11330538f549d7",
+      "gitBlobSha": "72c89bbc4bc4d410fef277bdff8ae5dbcda51a35",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/login/page.tsx",
+      "bytes": 124,
+      "sha256": "532c69ed8920889795465989597aaf86612e172a2fbdd1b46c3b9430d7826b6c",
+      "gitBlobSha": "b83dca703d5c94386d5856d894ee9761b8a9c14f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/map/page.tsx",
+      "bytes": 35,
+      "sha256": "ed1e1f74060b6ecdcb1b4bd6fc8cb85bb63e3d9305d17e8523d5f7a575cb2bde",
+      "gitBlobSha": "bee8ff3025e133d69b748509449a6b4bbcbb3d85",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/page.tsx",
+      "bytes": 130,
+      "sha256": "564e068c5d40c5bf6fe36522e3f710402e3a10a5f63f80ce41b2c5b4b37dc564",
+      "gitBlobSha": "a519f1860d509bca0f67dd706567569de516199e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/profile/page.tsx",
+      "bytes": 98,
+      "sha256": "bd1c948c0ee95ea0d8667101e873263d3d23833fc834469e10150937bb0e6695",
+      "gitBlobSha": "f1f69be0d365a80577c57303bf972fa3a214be28",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/register/page.tsx",
+      "bytes": 136,
+      "sha256": "038427489e26eea0922946a2b2d972976e2969e164ba4c998ec6290701e8f2bb",
+      "gitBlobSha": "a3f43a8ef1ad82d160779ed00f748214851f41fb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/routes/page.tsx",
+      "bytes": 132,
+      "sha256": "c6ffe05b455a90efe634243a45eb4c729bf676b02b5e6a7f403cba3454bd4e61",
+      "gitBlobSha": "56d4b17162ffb809df4189199cb61faabaa3be26",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/app/safety/page.tsx",
+      "bytes": 98,
+      "sha256": "bd1c948c0ee95ea0d8667101e873263d3d23833fc834469e10150937bb0e6695",
+      "gitBlobSha": "f1f69be0d365a80577c57303bf972fa3a214be28",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/LocationDashboard.tsx",
+      "bytes": 6417,
+      "sha256": "7867c695fda09edccd9eb7446a6c0a8d8217eb6efdf7b6e49fb293268aec639b",
+      "gitBlobSha": "be9421b1a50bd75d6140c2147657232c8e6a1220",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/alert/AlertCard.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/alert/AlertList.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/auth/AccountForm.tsx",
+      "bytes": 2219,
+      "sha256": "5c5f751772c83c700215741195df85a94a8dfc2341ff80abffaca3d03dd59840",
+      "gitBlobSha": "9d785aeaca1cae789330231784053e840bc4f4f9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/auth/SessionProvider.tsx",
+      "bytes": 2600,
+      "sha256": "7fe48cbe5ca969e628ef97e350c73c7ab373db96254f5e31544ae17b51ed3d47",
+      "gitBlobSha": "eb0be5a83d9b481d791c0a3699c11317c29a39cb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/common/ErrorMessage.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/common/LoadingSpinner.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/disaster/DisasterCard.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/disaster/DisasterDetails.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/disaster/DisasterList.tsx",
+      "bytes": 5059,
+      "sha256": "cf5d8387362aeae882803d2507d3f31aea7ae255d7f9b805000fd0c5cdca916a",
+      "gitBlobSha": "1d0c2176653ee855d5d20390d3efc7f12ae89050",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/history/HistoryExplorer.tsx",
+      "bytes": 4154,
+      "sha256": "8892b233e405ec9bc2336c9ed026dadc9dbb6e3e384b913b6cbef5f07dcdeb5e",
+      "gitBlobSha": "503ea5a1585b048028dfba0e593b3763a6b6a0e1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/layout/Brand.tsx",
+      "bytes": 309,
+      "sha256": "e828505ef89163b9ea32c58eb143d049bf1eae4da28f80f7e5a02c34a8dc7565",
+      "gitBlobSha": "4a2639f45c3b2304ce3c91503a079bdc4531ea35",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/layout/FeatureNav.tsx",
+      "bytes": 1207,
+      "sha256": "f8b08a97ba1db38c9fe7934e083b692b9cd7363246ff2b2f3bd8a415e8008782",
+      "gitBlobSha": "e98bc1519350c168b58b0ba511fc3131e47a94cb",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/layout/Header.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/layout/Navbar.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/layout/Sidebar.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/map/DisasterMap.tsx",
+      "bytes": 4732,
+      "sha256": "e4fe2b36aca2cc43ed2c50dc38c8446215e82441971633e1970ca48e4e80c8b7",
+      "gitBlobSha": "ea6d84c7dbd9f574300f8136e050d3dea32a34b5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/map/MapMarker.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/map/RiskLayer.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/map/RiskLegend.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/notifications/NotificationCenter.tsx",
+      "bytes": 9628,
+      "sha256": "da398e0c9b6f392c60379fbd8b539ba8018776a653b7c5a11dd7b87814949f77",
+      "gitBlobSha": "e8db5098ad7ec21b25154d8d230d8e599f69e44a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/risk/RiskSummary.tsx",
+      "bytes": 4389,
+      "sha256": "cecf907b4c85722be22f6aca23720a95d5c0020157a488ccc2cad8aeafc6095b",
+      "gitBlobSha": "4b7d7ae946c8a0bd111c66453db31fd2f47b5824",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/JourneyExplorer.tsx",
+      "bytes": 13432,
+      "sha256": "3fed0d4f132f1465419b24d9e7fbcd41583ca885fd1963b7ca622703ec764a5b",
+      "gitBlobSha": "26c7cc4b43c36f1bad20d2c086b013b2a8e78781",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/JourneyProgressPanel.tsx",
+      "bytes": 4547,
+      "sha256": "0b1adfa3f3828aea946da6b51b0041a7f132337091fb05c058b2c225845de31f",
+      "gitBlobSha": "f41a39fbfdf99749870cbe0f4c76475e343a7ffa",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/PlaceSearch.tsx",
+      "bytes": 2700,
+      "sha256": "e04ca3e37c685cc7fb572ebd74e2e7f0bda11367dff33b276e6e8c39870df7b3",
+      "gitBlobSha": "d53bd3452c756c965c82d8bd9133fdaf12690315",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/RouteForm.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/RouteMap.tsx",
+      "bytes": 2369,
+      "sha256": "8cf6f846477c1c43f135095a820d7620d7343b30db349f3c4e18bcad4cb5bf20",
+      "gitBlobSha": "86f0402307f559c3bfbcd4d1a2e4b42d5807ccff",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/RoutePlanner.tsx",
+      "bytes": 6160,
+      "sha256": "625b3bbca79f22f79eb8f1ed76eed4eaadefde16f9738a1e8b987f9e8215a96a",
+      "gitBlobSha": "706fa834d1e417efd631bf00fefe3de43267dc9c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/RouteRiskSummary.tsx",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/route/SavedRouteMap.tsx",
+      "bytes": 1770,
+      "sha256": "cb8ac7e618fc22c5d241d1ce7cb9b6db707f748347830f4d0d53901298bc07fd",
+      "gitBlobSha": "adefec3220442dce247838badded436c0587a30d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/components/weather/WeatherPanel.tsx",
+      "bytes": 2620,
+      "sha256": "78a23687689f3aeb640f4bfc5d025a667082836c6116719a2fcb699966659062",
+      "gitBlobSha": "54aebee37ea231d701e8f7597dc55df11236e7ef",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/hooks/useAlerts.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/hooks/useDisasters.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/hooks/useLocationAssessment.ts",
+      "bytes": 1792,
+      "sha256": "d2f326eb46db5e23d1fb171379ff359bc250557d49ade9226d610f1e3d072e9f",
+      "gitBlobSha": "79f32fb1b45b512dd3792e1e1d4655100061bddc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/hooks/useRouteRisk.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/alertApi.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/apiClient.ts",
+      "bytes": 2014,
+      "sha256": "6f3413ba49815c57824585fe39258ca6baf77c3d6439a32616ef76896362bbb7",
+      "gitBlobSha": "b9f0bf70026e382cc4891205d5ac35f8389ee975",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/authApi.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/disasterApi.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/journeyApi.ts",
+      "bytes": 2274,
+      "sha256": "925917577a2aeaab6d528b730b33737284aee3351b1b077849870da423f4d81c",
+      "gitBlobSha": "41d3b252e4cb059fc10077d2c482c8ef59da93af",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/routeApi.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/api/session.ts",
+      "bytes": 2725,
+      "sha256": "d1d42312fa684099e570d0d2ee4fec262743fd21f9e7ab1398448e30f8445dcd",
+      "gitBlobSha": "dc77422f57be0ac80043df7376b477107a50fa05",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/maps/hazardLayers.ts",
+      "bytes": 961,
+      "sha256": "a563b7d06328ca43a5170a2df559abd4f46276ec5fa67630e7ef324524787583",
+      "gitBlobSha": "b86e96479add981c528c62d3a281912968a3fe4a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/maps/mapConfig.ts",
+      "bytes": 280,
+      "sha256": "4c760e9edc97eca1729626af7ccd837ed0d248396b9e971eab0e1d62671a8879",
+      "gitBlobSha": "cbdca6f6dfb72cde6fdae7c0d89552f905e10e89",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/server/webReadiness.ts",
+      "bytes": 823,
+      "sha256": "fe0efd6dd43ed8d7eed4f93fb0a4eec675b7d2ee7a13ccbcbebda2381fbca74a",
+      "gitBlobSha": "f6acaa4c739f930c7dc66ca4e3cc1af047085426",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/utils/dateUtils.ts",
+      "bytes": 84,
+      "sha256": "a52d3ba1b66105878622d17c5e5f5fa37a9a51750537d46bd7bddde3c1eec63f",
+      "gitBlobSha": "9b02485a3afe80941092d14bbf3c289c05cadf2c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/lib/utils/riskUtils.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/offline/cacheManager.ts",
+      "bytes": 1874,
+      "sha256": "54088df32ca50bc1069a81d839f62ed8b26ff21cdc8543c58f0b77ad191a7ade",
+      "gitBlobSha": "4fef1a2a6e4e1f3356a4bf10d73c79f2987506a6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/store/appStore.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/alert.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/disaster.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/hazard.ts",
+      "bytes": 3503,
+      "sha256": "7984f2794561f23b8ecf062edf8f5568d92ea855c1fb542c36439a680aa8a8e6",
+      "gitBlobSha": "1bdadd86ea21a2788cf7a4fda0e4bc907b242488",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/history.ts",
+      "bytes": 714,
+      "sha256": "92773ae944eb141949f8ad3da9485fb177b25aec262acd8ca744f84ddb74b6f6",
+      "gitBlobSha": "66a97122de7b5957554ddfe456f8870beb7cd145",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/journey.ts",
+      "bytes": 3531,
+      "sha256": "adc3d37c548cf72c5e599deb0fd543cce7ed051885885f2a9e3858e3d7a93bd3",
+      "gitBlobSha": "a08f6b1c5656680797cfd41965d0131c9fb34852",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/planning.ts",
+      "bytes": 2382,
+      "sha256": "18e63868a53bb96907dbbd4a665cad60da065d69e309f34996c671b3646760b3",
+      "gitBlobSha": "67447049c8fb6d1da6a88415c9111e31f83604dd",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/risk.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/route.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/user.ts",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/src/types/weather.ts",
+      "bytes": 966,
+      "sha256": "2488f76340400ccea0df93ad9d923f1eb1df517275e2a8584bd9608bf8abb4bb",
+      "gitBlobSha": "9be517e4fb8a1ce3b366fe1cc3c62afde09fee10",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/api.test.ts",
+      "bytes": 2789,
+      "sha256": "0b8ff5126b42e86fe875aa262c37a764acf1f5652c00e13ef50b52805e757696",
+      "gitBlobSha": "1fcbabd0c6b297675d816ee92c0eff0e44c67c7f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/hazard-layers.test.ts",
+      "bytes": 1757,
+      "sha256": "5b358a8b3756f9db6c4d27ff9033623cf4e3bf90ec5233de76790c0b36a05609",
+      "gitBlobSha": "a50457b9fe698011d647098ee9d964ba351df51a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/journey.test.ts",
+      "bytes": 2047,
+      "sha256": "8ec6230b1933e9e0c2839bbbdf720bee3dafa8982d90001a503aa0bc26e43e8a",
+      "gitBlobSha": "0a63cc5258360c21f5384cdf2789dd24d806b758",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/offline.test.ts",
+      "bytes": 4456,
+      "sha256": "d33c0f03bdf6c6cb61d79fca5cd72cad89457d464a4a1295b9f4bc22215850ad",
+      "gitBlobSha": "966b77ffe5c118dc835fad6e5adfefc574f92c7c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/planning.test.ts",
+      "bytes": 854,
+      "sha256": "5a09666d5376636f2105c4f1fda48902f452e47d3bbda6be21d5e0168c8ae333",
+      "gitBlobSha": "1ec6b5f87d77890c9329a0048e7f9b5448801b2f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/proxy.test.ts",
+      "bytes": 2265,
+      "sha256": "8b6dc5ad23a8f0c9de3df69d151a05d028421808237ec52b181e33b628e0da26",
+      "gitBlobSha": "bb110c5e8c1b5ec802d4257f9a8b3932d175e1d0",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/readiness.test.ts",
+      "bytes": 1076,
+      "sha256": "fde61f7dd8351238f3c6f9ca33d3649156821560869de33846686c5796c576ee",
+      "gitBlobSha": "11b63e8ff8aeb855225b23b514460c0783ef779a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tests/session.test.ts",
+      "bytes": 2209,
+      "sha256": "7cec155b3e5bd4a3512a448ce7977a9be9e26542f47b43510784c7206d9d1314",
+      "gitBlobSha": "9df7f0fed192a73bb2f1c32b85706d4d0f38cd3d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "bytes": 710,
+      "sha256": "4f32203a6139500c109b000b2ef04ce8835d3c51dd8d8840ab6b6e6202ec0446",
+      "gitBlobSha": "8b1153f54a0b19fa5b00fcabaec9382f717760ee",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "frontend/vitest.config.ts",
+      "bytes": 143,
+      "sha256": "1ba6d2b5cb75229fd46a6b773c71d06ae1e9e55bb479def43674174b1c6c1456",
+      "gitBlobSha": "cac3b53323badd4a3b44067784b39666ca9e8785",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.backend",
+      "bytes": 726,
+      "sha256": "f1f4a2ccd2caa34a42793c9cae0eb5b63a042efdd03dd100d42dd098b6d6ea42",
+      "gitBlobSha": "a10bf20b2deb16d95d836b5aa625212b90cb8133",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.demo",
+      "bytes": 1846,
+      "sha256": "110220966341ad1e57841aa689acc8d5084de96f76a03ddf52aac30897a136fa",
+      "gitBlobSha": "8081b54cbc87df3a384d440ee772f250ab84200d",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.frontend",
+      "bytes": 953,
+      "sha256": "bffc2006b6026bf3ef542d8573c0b4ac31f472a32194b2d2fab6b8cf64971ea0",
+      "gitBlobSha": "83e2e32c09f95f96e625fd6358784b0e5f5f771f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/Dockerfile.ml",
+      "bytes": 604,
+      "sha256": "9f4137851edf7fe38b7f1aa1276d4b8cfe1575f660144b585795fe2297f47697",
+      "gitBlobSha": "4bf90726e1d0046a0fe5834dfeaad803772fc3d5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/docker-compose.yml",
+      "bytes": 1259,
+      "sha256": "8751f1a498bee57c32411fe1b6d7ce53f2f1423631eb3becf04e42c722363bf2",
+      "gitBlobSha": "a2f6ccdf2419542d287517b34c0a61b7ae038bdf",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/monitoring/alerts.test.yml",
+      "bytes": 3500,
+      "sha256": "cf66e9b481211607756890fa55c7c508ca5eafbb8273476feec0221332395de7",
+      "gitBlobSha": "b2d27445ed793910df21b8d5915924257a53e62a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/monitoring/alerts.yml",
+      "bytes": 2002,
+      "sha256": "210ee66d114be198e9851606fc77a2fa72b24f175e80bfb3588217a5debc4a89",
+      "gitBlobSha": "a9425f75884652ff1d6a87c03f65cb31d76683e5",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/monitoring/prometheus.yml",
+      "bytes": 754,
+      "sha256": "2a72ede33cfa3fc630d1741753e4b128f79bf08d92025df6e3b1ff49f5bfd5bb",
+      "gitBlobSha": "333bda66f58b24f519ab69974de736d87a8ecda2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/render-paid.yaml",
+      "bytes": 1635,
+      "sha256": "543b530ca808525f565be22fc5a182a31a7ba0c45ecbc7275c3bd8905d0d68ca",
+      "gitBlobSha": "3ec1f84547b4864772f0d89b3db920bd47f5da52",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/render-staging.yaml",
+      "bytes": 1117,
+      "sha256": "adb2ffd0e094c24af79ec256bceb6a328d2ca0719e02155714c5df3719d365d5",
+      "gitBlobSha": "9d74d230cef27a8f3041724858ed09814e13e36a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/start-backend.sh",
+      "bytes": 342,
+      "sha256": "189889b48da1ae56ba76ba208253b5bca12b4b263d3f9fd0dd2431cf5e74b5bf",
+      "gitBlobSha": "23e0db44311e3506c2f8d8d6751b7ad25a61bb63",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "infrastructure/start-demo.sh",
+      "bytes": 1162,
+      "sha256": "2dc3a738c9867a565dc36a5e0e5861b0cb51be161f6613d953c07f42740025e9",
+      "gitBlobSha": "7409812c74cebdcd6f9fa78e199d675cf124e23c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/api/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/api/prediction.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/api/risk.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/core/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/core/config.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/geospatial/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/geospatial/hazard_distance.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/geospatial/route_analysis.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/main.py",
+      "bytes": 889,
+      "sha256": "e2b5a8699b992f585efd571af50c38d598d8827d9aec28da1a34408f74636b99",
+      "gitBlobSha": "8dedc643e41e5f16775b270d4b974d2db64968c6",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/ml/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/ml/model_loader.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/ml/risk_model.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/schemas/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/schemas/prediction.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/schemas/risk.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/services/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/services/prediction_service.py",
+      "bytes": 1405,
+      "sha256": "70c51c51e3d2ece7f75457b8cf6da69630708668deef98fd212f5cf458b130e6",
+      "gitBlobSha": "9a0669cfffd626761980f77f81bd3ae107aebbb1",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/services/risk_service.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/app/utils/geo_utils.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/artifacts/evaluation.json",
+      "bytes": 7804,
+      "sha256": "af9bbd8e9a0c578e2cc75c1218f989c6ed2eac239c8714af68343d71227eaad9",
+      "gitBlobSha": "d5784cfd78ad56eb1dd2f5588ad604d75489c3e3",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/artifacts/model.json",
+      "bytes": 1639,
+      "sha256": "75bec1ef7099bef2a5426952e0664d22555b6625dc81c1d23ef86e26e32dd977",
+      "gitBlobSha": "a6efabf5f724af19151fb4de457ca18f4e75eea4",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/data/algerian-forest-fires.csv",
+      "bytes": 14759,
+      "sha256": "3be9ea1575c093cf6bfa7b56110cedc827aa8ca7953bf571530f8cd9990e0a0c",
+      "gitBlobSha": "32a3e8b04014c8bb9f387becc472f9452d7aa24a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/requirements.txt",
+      "bytes": 507,
+      "sha256": "9bb5739be089a40495cf0cdd87e51996789cc9b11e70fb3e3b1b567b19b295d5",
+      "gitBlobSha": "ce7d1c45f69bcdce75f1ef9598431d9cec3e5b8c",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/research/evaluate_v2.py",
+      "bytes": 4227,
+      "sha256": "747f54bb21e89ecd161e471c2d6b822326729c173cae457badc1d928bda24704",
+      "gitBlobSha": "0de3dd9e92445ab4a7d46c70084692082bf26216",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/research/train.py",
+      "bytes": 6452,
+      "sha256": "c5eb778dc0452b5ead527ef0b463fff822cb8472956973c818cc0cafd74b45e5",
+      "gitBlobSha": "850b5f39ce018a64c802896e01c11a485974042e",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/tests/test_evaluation_v2.py",
+      "bytes": 1184,
+      "sha256": "8070a8356747094117f3622cfebd297012c5c08a070a9dc8c5df1863283edb16",
+      "gitBlobSha": "2397a31002aca6a9669696317d57d0877e2f4a4f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/tests/test_health.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/tests/test_research.py",
+      "bytes": 2408,
+      "sha256": "bc6dff70c34378ffa460f968cfc4800b3683b8821f7d8d3714fc9aa051c634ee",
+      "gitBlobSha": "0d3442c38acd9a6d7ed8afec1b9e05a293d177c8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "ml-service/tests/test_risk.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlobSha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "render.yaml",
+      "bytes": 1690,
+      "sha256": "9e06b5e900ad0c60b5a64522646f1179d31b134c3a60e5b8d2df640f7cb1e28c",
+      "gitBlobSha": "9db44c594497b11e1c615572fcfaf2a7b7e79349",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "research/error-analysis.md",
+      "bytes": 1736,
+      "sha256": "e51035420417c6435c5844fb5176477e44ed74502afacafe6486c72e655f1117",
+      "gitBlobSha": "52c082a663c0987cd35e2610dab274bff03a8ccf",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "research/evaluation-report.md",
+      "bytes": 2528,
+      "sha256": "ab308e0c811207c8c70fb0b529ec367de8ac5033796ef76f9265deaf4a972116",
+      "gitBlobSha": "4ff20a6b873a3fb6283b701f55e33e825129b8f2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "research/methodology.md",
+      "bytes": 3345,
+      "sha256": "cfd06116aa62a1477adf06b0236f8de455d7b10dc845b8b690a11c194af269a2",
+      "gitBlobSha": "63de418ea288a84dbf5eae0d1562ad972277f784",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "research/model-card.md",
+      "bytes": 2964,
+      "sha256": "309d88452096e1854f3e973e5dd3a6700ce1d7521551431e8e24a94509b553a6",
+      "gitBlobSha": "e7dda80be9727ec8590c8a527a8951c6693a91e9",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "research/results.json",
+      "bytes": 9928,
+      "sha256": "f3732f3984603e0836d678471ba7064923b129f3ff340671c2ff06f37cc9fca9",
+      "gitBlobSha": "414a78f645eb5a8d4f6da32a1fedc2813e676546",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/audit-dependencies.py",
+      "bytes": 2659,
+      "sha256": "c4178d1b10bf54115a0de981ed00abf62e5f4aa6a88c53bf8441d8375f206bdf",
+      "gitBlobSha": "0055d53413e8ca13fb8b82bf0d8316c6ca8ba236",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/check-container-advisories.py",
+      "bytes": 2902,
+      "sha256": "0bd846645882b1ca73d15e176b03145a04e54c3138650457f40006175403436f",
+      "gitBlobSha": "b8abadb3c068c9dd3df9a5c790b10a3212a2a8ae",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/database-backup.py",
+      "bytes": 7678,
+      "sha256": "1334a2992ad2d08a156177c4a621b5930e7655fb0f2524681e839cbb70b8b28b",
+      "gitBlobSha": "c2b422c6cfc50eb0965aa2c54789d9064fc43698",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/encrypted-database-backup.py",
+      "bytes": 8462,
+      "sha256": "77bed9b3ce9fc103301edbd188679d993247ca73251a3a9c45ae826c3239e90c",
+      "gitBlobSha": "3e2fd14a5dd9b7d9469ce454d545d82cb57a312f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/generate-vapid.mjs",
+      "bytes": 794,
+      "sha256": "9772b35e0e5ade40e20914056385e306e480cc987d5758ccb6c3f1aec4094361",
+      "gitBlobSha": "346f20ea4d4c602c62c4fad654ed94c79fe46c59",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/release-source-manifest.py",
+      "bytes": 6504,
+      "sha256": "a7183a809fc53dc25f9d89aa79e7f58d7f35d4cce74a047bd68684ea5320eb72",
+      "gitBlobSha": "b3c4d767526b2f1e3a2cb13e887e4b18dca82a5a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/tests/test_container_advisories.py",
+      "bytes": 2325,
+      "sha256": "e712dcade1ea39d6a80346c204547e8d0b053e292e5e5db3c0c106443e8cd65d",
+      "gitBlobSha": "9f674cae99d144a48084e4661c0600ef874fbf1f",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/tests/test_encrypted_backup.py",
+      "bytes": 6181,
+      "sha256": "fd63766c1f31ff12f67bb7f5411de148550ea27782c299704583cca853a05cfd",
+      "gitBlobSha": "0ab34cd5b76443d871a542c41073b4639672fc6a",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/tests/test_release_scope.py",
+      "bytes": 1060,
+      "sha256": "ac9d0f569b6a7f137e629319a3ce930358e23d7b9d550710e24c6dcef6a90677",
+      "gitBlobSha": "69944589495ce05c7b2992644708a1694ffcfd46",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-container-replacement.py",
+      "bytes": 6793,
+      "sha256": "1ee5b8328a7b9f75883618a97203f5da0bf41a4b5233b111cf691a6befe564b4",
+      "gitBlobSha": "68a5a6b5210e582fab3b4a4eab10800bf771b9e8",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-database-recovery.py",
+      "bytes": 3713,
+      "sha256": "85693f9d9dd0630b5d6da6ef46d1f8de308f8bfb168d792da3d6c5ef7c0c7e42",
+      "gitBlobSha": "d51e2c4bfee614e95abb8a9568136fea677dd356",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-demo-runtime.py",
+      "bytes": 7096,
+      "sha256": "a8b254b705d00724fb5b454a3a5322525fa591b225c153bb44641822a9baa6e6",
+      "gitBlobSha": "ccf6279b86c3a2d9ab381085f2395273b14e5ca2",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-encrypted-database-recovery.py",
+      "bytes": 4340,
+      "sha256": "de46ccc56ce2123e9b22ac2784c17134b31af2f8b69e37ec91179441a7a107e9",
+      "gitBlobSha": "87bfa5e652262679e26c9c1a7187c35d121e2b78",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-local-deployment.py",
+      "bytes": 2777,
+      "sha256": "4eb316fbbcfc3c01e2d2114758382c4a8122c1f39a3d67d758be180a207fb105",
+      "gitBlobSha": "dc390ed519bdf5586591b9a92be045ae37ddb6fc",
+      "mode": "100644",
+      "text": true
+    },
+    {
+      "path": "scripts/verify-runtime-image.py",
+      "bytes": 2566,
+      "sha256": "8fc81a1f9634c3b1e7b0636f3c31ad3e9b721e8ff50da3a378c65917231cf856",
+      "gitBlobSha": "b4aa466310933fdeb852193b037f22e2478feda9",
+      "mode": "100644",
+      "text": true
+    }
+  ],
+  "secretPreflight": "NO_MATCHES_IN_LIMITED_PATTERNS_NOT_A_SECURITY_CERTIFICATION"
+}

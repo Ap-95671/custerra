@@ -1,0 +1,21 @@
+# Phase 27.8 — Reliability and observability
+
+Status: VERIFIED WITH LIMITATIONS for bounded current fixtures/control-plane evidence; sustained staging operations PENDING.
+
+Fresh hosted backend tests exercise bounded concurrent nearby/risk/route/auth/journey/inbox/B2B calls, shared atomic quotas, connection-pool exhaustion/recovery, worker/lease reconstruction and notification concurrency. These are simulated-provider in-process tests against PostgreSQL, not public upstream load or a production throughput benchmark. Current artifacts retain actual per-operation latency and dispatch measurements; no historical Milestone 26 figures are relabeled as fresh results.
+
+A hosted-only disposable combined-demo runtime test checks the same-origin proxy, session/CSRF, inbox and key lifecycle; returns web readiness 503 during a database outage; restarts/replaces containers; compares all public-table content digests; records time, image identity, memory snapshot and OOM state. Provider URLs are closed, all data synthetic and worker/push flags disabled. Only resources created by each invocation are removed. The current target budget is **512 MiB / 0.15 CPU**, based on Render's observed control-plane limits. See final CI artifact/results before claiming that experiment passed.
+
+Read-only Render metrics for the **older existing demo** reported CPU limit 0.15, memory limit approximately 512 MiB and one memory-use sample of 373,805,060 bytes. CPU-usage and HTTP-latency series were empty. See [control-plane sample](evidence/render-metrics.json). This is not a V2 uptime/latency evaluation. A bounded old-demo health request timed out; sleeping/cold-start behavior prevents an outage conclusion from that single request.
+
+Private Prometheus HTTP/provider/JVM/pool metrics and aggregate provider/workload/worker endpoints exist and are access-controlled in current tests. No collector, external alert receiver, long-term dashboard store, on-call routing or sustained SLO evaluation was configured. A separate private collector must use protected API connectivity; do not expose operations/metrics through the public consumer proxy to make scraping easier. Combined free-demo loopback APIs cannot automatically be scraped by an external collector.
+
+Proposed availability, freshness, monitoring/dispatch-delay and RPO/RTO targets in [Milestone 26](../milestone-26.md) remain proposals. Source controls are process-local; multiple replicas need shared provider budgets. Session storage is in-memory, so replacement can require reauthentication. Sleeping free hosting and disabled workers cannot establish dependable continuous monitoring.
+
+## Final hosted measurements
+
+Candidate `bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44`, run 41314501249, November 1, 2026. Combined synthetic demo **PASSED** at 512 MiB / **0.15 CPU**: database stop-to-readiness recovery **10.889 s**, same-image application stop/replacement-to-readiness **111.266 s**, one post-recovery memory sample **310.8 MiB / 512 MiB**, OOMKilled false, eleven migrations, all public-table content digests unchanged, zero observed fixture-row loss. HTTP session/CSRF/proxy/inbox/B2B checks passed. Public provider requests zero; no real push. Resources created by the harness were removed in its finally cleanup. PostgreSQL was a separate container outside the application's resource cap. These single trials are not percentile latency, representative-scale recovery or actual Render performance.
+
+Bounded MockMvc/real-PostgreSQL load: eight concurrent calls each for nearby, route, risk, authentication, saved journeys, notifications and B2B, zero failures. Respectively p95: 41.486, 40.543, 26.553, 3009.223, 48.149, 25.160 and 74.041 ms. Twenty synthetic gateway deliveries across four workers: zero failures/duplicates, 129.742 ms wall time with 5 ms simulated gateway delay. No public load was generated. Hosted encrypted fixture restore: 0.924 s / full drill 2.729 s, unchanged source/all-table digests. [Machine-readable results](evidence/runtime-hardening-artifacts.json).
+
+Heavy image builds/scans ran on hosted GitHub machines. No new container image archive or full source checkout was retained on this Mac. The isolated local PostgreSQL test instance was stopped after focused checks. Existing prior-project caches/images were not indiscriminately deleted.

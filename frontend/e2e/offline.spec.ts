@@ -14,7 +14,7 @@ test('explicit offline save survives disconnected navigation and reload without 
     if(path.endsWith('/areas'))return r.fulfill({json:savedArea});
     return r.fulfill({ json: path.endsWith('/monitoring') ? { schedulerEnabled: false, intervalMs: 300000 } : path.endsWith('/notices') ? [] : path.endsWith(id) ? journey : [journey] });
   });
-  await page.goto('/routes'); await page.getByRole('button', { name: 'Offline test journey · ACTIVE' }).click();
+  await page.goto('/routes'); await page.getByRole('button', { name: 'Offline test journey Active' }).click();
   await page.getByRole('button', { name: 'Save offline copy' }).click();
   await expect(page.getByText('Offline copy saved.', { exact: false })).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -23,7 +23,7 @@ test('explicit offline save survives disconnected navigation and reload without 
   await expect(offline.getByRole('heading', { name: 'Offline journey copies' })).toBeVisible();
   await expect(offline.getByRole('heading', { name: 'Offline test journey' })).toBeVisible();
   await expect(offline.getByRole('img', { name: /Saved route shape/ })).toBeVisible();
-  await expect(offline.getByText('Last saved check error: PROVIDER_TIMEOUT', { exact: false })).toBeVisible();
+  await expect(offline.getByText('Last saved check error: Provider timeout', { exact: false })).toBeVisible();
   await expect(offline.getByText('Incomplete catalog coverage:', { exact: false })).toBeVisible();
   await expect(offline.getByRole('button', { name: 'Check now' })).toHaveCount(0);
   await expect(offline.getByText(alert.title,{exact:false})).toBeVisible();
@@ -32,12 +32,16 @@ test('explicit offline save survives disconnected navigation and reload without 
   await offline.setViewportSize({ width: 390, height: 844 });
   expect(await offline.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await offline.screenshot({ path: test.info().outputPath('offline-mobile.png'), fullPage: true });
-  const cached = await offline.evaluate(async () => { const cache = await caches.open('custerra-offline-shell-v7'); return (await cache.keys()).map(r => new URL(r.url).pathname).sort(); });
-  expect(cached).toEqual(['/offline-geometry.js', '/offline-store.js', '/offline-viewer.js', '/offline.css', '/offline.html']);
+  const cached = await offline.evaluate(async () => {
+    const shells = (await caches.keys()).filter(key => key.startsWith('custerra-offline-shell-'));
+    if (shells.length !== 1) throw new Error('Expected one active offline shell');
+    return (await (await caches.open(shells[0])).keys()).map(request => new URL(request.url).pathname).sort();
+  });
+  expect(cached).toEqual(['/emergency-offline.html', '/emergency-offline.js', '/emergency-reference.json', '/offline-geometry.js', '/offline-store.js', '/offline-viewer.js', '/offline.css', '/offline.html']);
   await offline.getByRole('button', { name: 'Remove this offline copy' }).click();
-  await expect(offline.getByText('No valid offline copies.', { exact: false })).toBeVisible();
+  await expect(offline.getByText('No offline copies.', { exact: false })).toBeVisible();
   await context.setOffline(false); await offline.goto('/routes');
-  await expect(offline.getByRole('heading', { name: 'Evidence along your route.' })).toBeVisible();
+  await expect(offline.getByRole('heading', { name: 'Route planner' })).toBeVisible();
   expect(mutations).toEqual([]);
 });
 test('offline viewer treats stored titles as text and expires old copies', async ({ page }) => {
@@ -46,5 +50,5 @@ test('offline viewer treats stored titles as text and expires old copies', async
   await page.reload(); await expect(page.getByRole('heading', { name: '<img src=x onerror=alert(1)>' })).toBeVisible();
   await expect(page.locator('img')).toHaveCount(0);
   await page.evaluate(() => { const values = JSON.parse(localStorage.getItem('custerra.journey-copies.v1')!); values[0].savedAt = '2000-01-01T00:00:00Z'; localStorage.setItem('custerra.journey-copies.v1', JSON.stringify(values)); });
-  await page.reload(); await expect(page.getByText('No valid offline copies.', { exact: false })).toBeVisible();
+  await page.reload(); await expect(page.getByText('No offline copies.', { exact: false })).toBeVisible();
 });

@@ -1,0 +1,29 @@
+{
+  "checkedOn": "2026-11-01",
+  "method": "Public npm registry metadata and maintainer advisory, no repository source submitted",
+  "sources": [
+    "https://registry.npmjs.org/minimatch",
+    "https://registry.npmjs.org/eslint",
+    "https://registry.npmjs.org/eslint-plugin-jsx-a11y",
+    "https://registry.npmjs.org/typescript-eslint",
+    "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249"
+  ],
+  "observedLatest": {
+    "minimatch": "11.0.3",
+    "eslint": "10.14.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "typescript-eslint": "8.72.1"
+  },
+  "compatibility": {
+    "eslintLatestMinimatch": "^10.2.6",
+    "jsxA11yLatestMinimatch": "^3.1.2",
+    "jsxA11yLatestEslintPeers": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9",
+    "typescriptEslintLatestEslintPeers": "^8.57.0 || ^9.0.0 || ^10.0.0",
+    "patchedMinimatchMajor": "11",
+    "safeCompatibleOldMajorPatchObserved": false
+  },
+  "disposition": "BLOCKED_UPSTREAM_COMPATIBILITY_NO_SUPPRESSION_OR_FORCED_MAJOR_OVERRIDE",
+  "lockfilesChanged": false,
+  "strictGatePreserved": true,
+  "independentAdvisoryApplicabilityDecision": "PENDING"
+}

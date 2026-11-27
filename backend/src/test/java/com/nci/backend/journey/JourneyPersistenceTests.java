@@ -168,6 +168,11 @@ class JourneyPersistenceTests {
         histories.save(snapshot);
         assertThat(histories.find(snapshot.id()).orElseThrow()).isEqualTo(snapshot);
         assertThat(histories.find(UUID.randomUUID())).isEmpty();
+        assertThat(histories.recent(0, 21)).containsExactly(new HistoryService.Summary(snapshot.id(), query, NOW, 1, false));
+        assertThat(histories.recent(1, 21)).isEmpty();
+        when(current.id()).thenReturn(UUID.randomUUID());
+        assertThat(histories.recent(0, 21)).isEmpty();
+        assertThat(histories.find(snapshot.id())).isEmpty();
     }
 
     @Test

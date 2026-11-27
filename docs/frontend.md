@@ -72,3 +72,10 @@ Registration and login use cookie sessions and fresh CSRF tokens. The global ses
 ## Milestone 17 notification center
 
 `/alerts` requires sign-in and displays owned evidence, read state and delivery attempts, with hazard/severity preferences. Browser subscription requires an explicit button and browser permission; configuration readiness is shown before opt-in. Push links load their specific owned item. The shared service worker handles push identity deduplication separately from offline journey storage. Fixture browser tests cover mobile layout, preference/read changes, evidence deep links and worker push events with native display stubbed. A separate opt-in smoke subsequently verified real push-provider acceptance and native Chrome notification receipt; headless fixtures still do not establish OS display. See [notifications](notifications.md).
+
+
+## V3 local frontend (3 November 2026)
+
+The public home is now an editorial product page; `/map` and `/dashboard` retain the operational explorer. Shared application navigation, dark/light surfaces, source inspection, display-only clustering, a dedicated journey entry, developer credential management and privacy/settings views are implemented locally. Existing API and account boundaries remain unchanged. The standalone offline reader uses shell cache v5 with the same five assets and version-1 stored data.
+
+See [the frontend implementation report](v3-frontend.md) for the route audit, design system, responsive/motion rules, actual local verification, reference interpretation, performance measurements and exact continuation. Advanced provider/geometry features and existing production gates remain pending; the redesign was not deployed by this work.

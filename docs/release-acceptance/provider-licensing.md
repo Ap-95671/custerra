@@ -1,0 +1,35 @@
+# Provider access, data licensing and FIRMS readiness
+
+Primary sources checked November 1, 2026. Technical review only; independent legal/commercial approval PENDING. Data rights, API entitlement, attribution and service reliability are separate questions.
+
+| Source | Attribution and rights | Service/caching restrictions and remaining decision |
+| --- | --- | --- |
+| [USGS](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) | USGS-produced material generally US public domain; retain USGS/source credit; separately marked third-party material/identifiers have other rights | Bounded catalog queries; no unlimited API/SLA or blanket third-party redistribution rights inferred |
+| [NASA scientific data](https://science.data.nasa.gov/about/license) / [FIRMS](https://firms.modaps.eosdis.nasa.gov/api/area/) | NASA says unrestricted NASA-led mission data default to CC0, with source citation encouraged; labeled restrictions override. Preserve FIRMS/LANCE, VIIRS Suomi NPP product, acquisition/retrieval time, confidence and evidence type | Free emailed MAP_KEY; area API accepts 1–5 days and bounding boxes. Published budget 5,000 transactions/10 min; larger queries can cost multiple transactions. Product-specific terms/metadata and actual key acceptance remain unverified; do not infer rights to NASA marks or endorsement |
+| [GDACS](https://www.gdacs.org/About/termofuse.aspx) | Retain GDACS and upstream provenance. Automated modeled impacts have uncertainty and require validation; official authorities take precedence | No availability/completeness guarantee. This disclaimer is not a blanket commercial redistribution license; actual downstream rights need qualified review |
+| [Open-Meteo weather](https://open-meteo.com/en/terms) | Data CC BY 4.0; attribution and license link present in UI | Free API is non-commercial with published request limits; commercial service entitlement requires an appropriate paid agreement. No commercial subscription approved. Saved snapshots/offline redistribution must retain attribution |
+| [Open-Meteo geocoding](https://open-meteo.com/en/docs/geocoding-api) | Retain Open-Meteo / GeoNames credit; review database-specific attribution and derivative database obligations | Same hosted-service commercial-access question; commercial endpoint/key differs. Stored selected places do not confer unrestricted hosted API access |
+| [FOSSGIS routing](https://routing.openstreetmap.de/about.html) | OSRM / OpenStreetMap contributor attribution; visible fix-map link already implemented | Valid identifying User-Agent/referrer, max 1 req/s, no scraping/heavy use. Route requests are logged by provider. New User-Agent fixes identification; multi-replica aggregate budgets and intended commercial capacity still need approval |
+| [OpenStreetMap tiles](https://operations.osmfoundation.org/policies/tiles/) | Visible OSM attribution and copyright link; data licensing and tile-service policy differ | Correct HTTPS tile URL, normal browser referrer/cache. No bulk/offline prefetch, no cache bypass, no SLA. Current offline feature saves journey evidence, not tile packs. Higher-scale/commercial hosting requires a suitable service arrangement |
+
+The official NASA science-data policy was accessible. The two linked Earthdata FIRMS FAQ/data-use pages returned 403/unavailable; their full current product-specific wording was **not** verified. No proxy was used to bypass those restrictions. Source/product-specific review remains open rather than treating the general CC0 policy as complete legal clearance.
+
+Current [NASA MAP_KEY registration](https://firms.modaps.eosdis.nasa.gov/api/map_key/) asks for an email and sends the key by email. The owner can register or retrieve an existing key through NASA's authenticated download interface, then provide it privately as `FIRMS_MAP_KEY`. No registration email was submitted, mailbox accessed, credential invented or key sent to a third party.
+
+## FIRMS verification boundary
+
+Environment and local `.env`/`.env.push` were inspected for **presence only**: no configured FIRMS key. Zero live FIRMS API requests were made. Fixed provider host/product, 2 MB response bound, timeouts, dateline-split bounding boxes and maximum five-date coverage are implemented. The adapter identifies satellite detections as **thermal anomalies, not confirmed wildfires**, with unknown severity; the category alone is not confirmation.
+
+Current local fixture tests cover UTC acquisition parsing, lat/lon/metadata, confidence and radiative power, absent confidence, malformed/oversized CSV, invalid rows, empty rows, timeout, 429, duplicate/revised observations and non-leaking errors. API/UI tests retain provenance and explicit missing coverage. These do not prove live HTTP authentication or nonempty current satellite rows.
+
+The existing opt-in `FirmsLiveSmokeTests` requires `CUSTERRA_FIRMS_LIVE_AUTHORIZED=true` plus the private key. Its tiny equatorial query can return empty and **cannot alone close nonempty live parsing acceptance**. Once authorized, choose a public, recent product-supported area and a bounded time range; record HTTP status, coverage, normalized fields and attribution without the key/credentialed URL. If empty, keep nonempty acceptance pending; do not manufacture an incident or deliberately exhaust NASA's quota. Confirm actual API/UI rendering on the approved staging revision before signoff.
+
+Existing bounded real USGS/GDACS/weather/geocoding/OSRM observations are preserved as dated Phase 27 evidence in [provider-validation.md](../v2-external-acceptance/provider-validation.md). They are not relabeled as fresh staging/provider acceptance. B2B is USGS-scoped; consumer-provider integration does not authorize resale of all sources.
+
+## V3 source additions — local review, 4 November 2026
+
+NWS California active products retain original authority, classifications, instructions, timestamps, source link and optional geometry. [NWS API documentation](https://www.weather.gov/documentation/services-web-api) describes open use with rate limits; [NOAA's disclaimer](https://www.weather.gov/disclaimer) does not guarantee timely delivery or endorsement. California-only coverage is explicit. Cache/backoff is 60 seconds; no global warning entitlement is inferred.
+
+NASA EONET supplies bounded, approximate visualization/general-information metadata, not official spatial/temporal extents ([disclaimer](https://eonet.gsfc.nasa.gov/what-is-eonet)). Upstream source links retain their own interpretation and rights. Open-Meteo elevation uses Copernicus DEM GLO-90 with required attribution; free hosted non-commercial limits still apply ([methodology](https://open-meteo.com/en/docs/elevation-api)). No new paid/B2B resale entitlement was assumed. JTS 1.20.0's EDL/BSD notice is retained in the repository license assets; independent distribution review remains required.
+
+FIRMS nonempty live parsing is now verified locally with an owner-configured MAP_KEY. A dated successful sample does not establish service availability, geographic completeness or commercial rights.

@@ -1,3 +1,5 @@
+V2 additions: [generated journeys and opt-in progress](milestone-22.md), [provider reliability and owned evidence history](milestone-23.md). Earlier scopes below remain historical documentation.
+
 # Historical exposure, route foundation and monitoring — Milestones 8–10
 
 These features extend the location explorer with saved historical evidence and journey monitoring. The UI is available at `/history` and `/routes`, linked from the location explorer. History and stateless waypoint assessment remain earthquake-specific. Saved journey monitoring now retrieves USGS observations, FIRMS thermal anomalies and GDACS advisories (Milestone 15). Historical frequency and route proximity do not change the existing location-risk formula; overall route risk is UNKNOWN.

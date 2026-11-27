@@ -1,0 +1,129 @@
+{
+  "scope": "ALL_ADVERTISED_REFS_LOCAL_MIRROR",
+  "date": "2026-11-02",
+  "refs": [
+    "refs/heads/acceptance/security-and-operations 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/heads/main 8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+    "refs/heads/phase27/release-candidate bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+    "refs/pull/1/head 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/pull/1/merge 2562a13c232db2350e26761717c5bff86a0a8fde"
+  ],
+  "commits": 17,
+  "uniqueBlobs": 441,
+  "objectLines": 769,
+  "piiAndCredentialPatternCandidates": [
+    {
+      "blob": "e68b2d3c890864b8e07dd21ffcce6ba3b903ceec",
+      "path": "backend/src/test/java/com/nci/backend/alert/provider/WebPushGatewayTests.java",
+      "rule": "email",
+      "occurrences": 4
+    },
+    {
+      "blob": "e68b2d3c890864b8e07dd21ffcce6ba3b903ceec",
+      "path": "backend/src/test/java/com/nci/backend/alert/provider/WebPushGatewayTests.java",
+      "rule": "credential-url",
+      "occurrences": 1
+    },
+    {
+      "blob": "b0a74b832cecf8e6bf60da496cc0b5f7c62f0410",
+      "path": "backend/src/test/java/com/nci/backend/provider/gdacs/GdacsProviderTests.java",
+      "rule": "email",
+      "occurrences": 1
+    },
+    {
+      "blob": "1fcbabd0c6b297675d816ee92c0eff0e44c67c7f",
+      "path": "frontend/tests/api.test.ts",
+      "rule": "email",
+      "occurrences": 1
+    },
+    {
+      "blob": "1fcbabd0c6b297675d816ee92c0eff0e44c67c7f",
+      "path": "frontend/tests/api.test.ts",
+      "rule": "credential-url",
+      "occurrences": 1
+    }
+  ],
+  "distinctCommitEmailCount": 3,
+  "gitFsck": "PASS",
+  "unadvertisedServerRefs": "NOT_ACCESSIBLE_NOT_CLAIMED",
+  "gitLfsAndSubmodules": {
+    "allReachableLfsPointers": [],
+    "allReachableGitlinks": [],
+    "historicalGitmodules": []
+  },
+  "scanner": {
+    "name": "gitleaks",
+    "version": "8.30.1",
+    "archiveChecksumVerified": true,
+    "archiveSha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+    "rawFindings": 1,
+    "confirmedCredentialFindings": 0,
+    "disposition": [
+      {
+        "rule": "generic-api-key",
+        "path": "frontend/public/offline-store.js",
+        "line": 2,
+        "commit": "5b75e25a2f24775bf9c35b5f96a71258d86598f5",
+        "classification": "FALSE_POSITIVE_PUBLIC_LOCALSTORAGE_NAMESPACE",
+        "reason": "Literal custerra.journey-copies.v1 is a browser storage identifier, not an authentication credential; current source already documents this exact constant."
+      }
+    ]
+  },
+  "historicalPathCount": 446,
+  "sensitiveFilenameReview": {
+    "realEnvFiles": [],
+    "backupOrPrivateKeyFiles": []
+  },
+  "patternDispositions": [
+    {
+      "path": "backend/src/test/java/com/nci/backend/alert/provider/WebPushGatewayTests.java",
+      "disposition": "Explicit negative test uses public example.invalid/test fixture addresses; not a live credential or personal address."
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/provider/gdacs/GdacsProviderTests.java",
+      "disposition": "Explicit negative test uses public example.invalid/test fixture addresses; not a live credential or personal address."
+    },
+    {
+      "path": "frontend/tests/api.test.ts",
+      "disposition": "Explicit negative test uses public example.invalid/test fixture addresses; not a live credential or personal address."
+    }
+  ],
+  "commitMetadataDecision": "Two distinct author/committer emails exist in reachable history. Owner must explicitly accept public exposure of existing metadata or authorize a separate remediation; no history rewrite performed.",
+  "decision": "NOT_READY_FOR_PUBLIC_VISIBILITY: licence/asset/provider/distribution review and owner authorization remain required; security gate fails.",
+  "initialSnapshot": {
+    "commits": 15,
+    "uniqueBlobs": 421,
+    "objectLines": 741
+  },
+  "finalAdvertisedRefs": [
+    "refs/heads/acceptance/security-and-operations",
+    "refs/heads/docs/github-portfolio",
+    "refs/heads/main",
+    "refs/heads/phase27/release-candidate",
+    "refs/pull/1/head",
+    "refs/pull/1/merge",
+    "refs/pull/12/head",
+    "refs/pull/12/merge"
+  ],
+  "localAuditRefs": [
+    "refs/heads/acceptance/security-and-operations 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/heads/docs/github-portfolio c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+    "refs/heads/main 8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+    "refs/heads/phase27/release-candidate bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+    "refs/pull/1/head 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/pull/1/merge 2562a13c232db2350e26761717c5bff86a0a8fde",
+    "refs/remotes/publication-audit/acceptance/security-and-operations 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/remotes/publication-audit/docs/github-portfolio c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+    "refs/remotes/publication-audit/main 8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+    "refs/remotes/publication-audit/phase27/release-candidate bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+    "refs/remotes/publication-pull/1/head 9d044676b7abda01b68024ba9b12aadc9e323596",
+    "refs/remotes/publication-pull/1/merge 2562a13c232db2350e26761717c5bff86a0a8fde",
+    "refs/remotes/publication-pull/12/head c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+    "refs/remotes/publication-pull/12/merge 4e7214395b884f64ad6c3fa2b5f598df8a59d895"
+  ],
+  "finalDocumentationCommit": "c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+  "finalHistoryScannerExitCode": 1,
+  "finalHistoryRawFindings": 1,
+  "newAllowlistedFilesScanFindings": 0,
+  "initialDistinctCommitEmailCount": 2
+}

@@ -1,4 +1,6 @@
 "use client";
+import { displayLabel, reportedLabel } from '../../lib/utils/displayLabels';
+import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { hazardLayers, eventLayer, hazardLabel, informationLabel } from '../../lib/maps/hazardLayers';
@@ -65,8 +67,15 @@ export default function DisasterMap({ query, items, intelligenceItems, visible, 
         const id=`${event.source}:${event.externalId}`;const layer=hazardLayers[eventLayer(event)];
         const marker=L.marker([event.latitude,event.longitude],{bubblingMouseEvents:false,title:`${layer.label}: ${event.title}`,keyboard:true,icon:L.divIcon({className:`hazard-marker ${selected===id?'selected':''}`,html:`<span style="color:${layer.color}">${layer.symbol}</span>`,iconSize:[26,26],iconAnchor:[13,13]})}).addTo(group);
         const content=document.createElement('div');const title=document.createElement('strong');title.textContent=event.title;content.append(title);
-        const text=document.createElement('p');text.textContent=`${hazardLabel(event)} · ${informationLabel(event.informationType)} · Severity: ${event.severity} · Confidence: ${event.confidence??'UNKNOWN'} · ${item.distanceKm.toFixed(1)} km away · ${event.startedAt} · Source: ${event.source}`;content.append(text);
-        const href=safeSourceUrl(event.sourceUrl);if(href){const link=document.createElement('a');link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source evidence ↗';content.append(link);}
+        const text = document.createElement('p');
+        const severity = reportedLabel(event.severity), confidence = reportedLabel(event.confidence);
+        text.textContent = [
+          hazardLabel(event), informationLabel(event.informationType),
+          severity && `Severity: ${severity}`, confidence && `Confidence: ${confidence}`,
+          `${item.distanceKm.toFixed(1)} km away`, formatTimestamp(event.startedAt), `Source: ${event.source}`,
+        ].filter(Boolean).join(' · ');
+        content.append(text);
+        const href=safeSourceUrl(event.sourceUrl);if(href){const link=document.createElement('a');link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.textContent='View source report';content.append(link);}
         marker.bindPopup(content, { autoPan: false }).on('click',()=>handlers.current.onSelect(id));if(selected===id)marker.openPopup();
       }
     }
@@ -92,9 +101,9 @@ export default function DisasterMap({ query, items, intelligenceItems, visible, 
       try{
         const geometry=sourceGeometry(item.event.geometry,query?.longitude??0) as Geometry;
         const selectedItem=`INTELLIGENCE:${item.event.source}:${item.event.id}`===selected;
-        const color=item.event.source==='NWS'?(item.event.severity==='Extreme'||item.event.severity==='Severe'?'#d9877c':'#c5b57f'):'#83b9b3';
+        const color=item.event.source!=='EONET'?(item.event.severity==='Extreme'||item.event.severity==='Severe'?'#d9877c':'#c5b57f'):'#83b9b3';
         const feature=L.geoJSON({type:'Feature',properties:{},geometry} as Feature<Geometry>,{style:{color,weight:selectedItem?4:2,fillOpacity:selectedItem ? .22 : .08},pointToLayer:(_feature,latlng)=>L.circleMarker(latlng,{radius:selectedItem?8:5,color,fillOpacity:.65})}).addTo(group);
-        const text=document.createElement('span');text.textContent=`${item.event.source} · ${item.event.title} · ${item.state}`;
+        const text=document.createElement('span');text.textContent=`${item.event.source} · ${item.event.title} · ${displayLabel(item.state)}`;
         feature.bindTooltip(text).on('click',()=>handlers.current.onSelect(`INTELLIGENCE:${item.event.source}:${item.event.id}`));
         if (selectedItem) {
           const track = reportedPositions(item.event.track, query?.longitude ?? 0);
@@ -121,5 +130,5 @@ export default function DisasterMap({ query, items, intelligenceItems, visible, 
     }
     return()=>{group.remove();};
   },[intelligenceItems,selected,query]);
-  return <>{items.length > 300 && <div className="marker-limit" role="status">Dense observations are grouped by screen position. Up to 300 markers or groups are drawn. All retrieved evidence remains listed below.</div>}<div ref={node} className="map-canvas" aria-label="Interactive world map. Click to choose coordinates, or use the coordinate form." />{query && Math.abs(query.latitude) > 85 && <div className="polar-note" role="status">Polar coordinates are outside the basemap extent. Results below still use the selected coordinates.</div>}{tilesFailed && <div className="tile-error" role="status">Some map tiles could not load. Coordinate search and event details remain available.</div>}</>;
+  return <>{items.length > 300 && <div className="marker-limit" role="status">The map groups nearby reports. Open the list below to see individual reports.</div>}<div ref={node} className="map-canvas" aria-label="Interactive world map. Click to choose coordinates, or use the coordinate form." />{query && Math.abs(query.latitude) > 85 && <div className="polar-note" role="status">Polar coordinates are outside the basemap extent. Results below still use the selected coordinates.</div>}{tilesFailed && <div className="tile-error" role="status">Some map tiles could not load. Coordinate search and event details remain available.</div>}</>;
 }

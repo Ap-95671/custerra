@@ -1,4 +1,5 @@
 "use client";
+import { displayLabel } from '../../lib/utils/displayLabels';
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import type { Journey } from '../../types/journey';
@@ -25,7 +26,7 @@ export default function SavedRouteMap({ journey,areaExposure,selectedSegment }: 
     if(selectedSegment!=null&&selectedSegment>=0&&selectedSegment<points.length-1){const focus=L.polyline(points.slice(selectedSegment,selectedSegment+2),{color:'#d9877c',weight:8,className:'selected-route-segment'}).addTo(map);map.fitBounds(focus.getBounds(),{padding:[35,35],maxZoom:13});}
     const p=journey.progress;
     if(p?.state==='MATCHED' && now-Date.parse(p.observedAt)<=300000)L.polyline(points.slice(p.segmentIndex),{color:'#8eb8ad',weight:6,className:'remaining-route-line'}).addTo(map);
-    if(p){const label=document.createElement('span');label.textContent=`${now-Date.parse(p.observedAt)>300000?'STALE':p.state} position · ±${p.accuracyMeters.toFixed(0)} m`;L.circleMarker([p.position.latitude,p.position.longitude],{radius:6,color:'#db9c75',fillOpacity:.8}).addTo(map).bindTooltip(label);}
+    if(p){const label=document.createElement('span');label.textContent=`${now-Date.parse(p.observedAt)>300000? 'Out of date' : displayLabel(p.state)} position · ±${p.accuracyMeters.toFixed(0)} m`;L.circleMarker([p.position.latitude,p.position.longitude],{radius:6,color:'#db9c75',fillOpacity:.8}).addTo(map).bindTooltip(label);}
     return ()=>{observer.disconnect();map.remove();};
   },[journey,now,areaExposure,selectedSegment]);
   return <><div ref={node} className="route-map" aria-label="Saved journey route"/><p>Saved geometry is shown in gray; a recent matched remaining route is shown in teal. Route details and timestamps remain available if map tiles fail.</p></>;

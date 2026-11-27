@@ -1,0 +1,10 @@
+{
+  "observedAt": "2026-11-01T13:24:02.396119+00:00",
+  "url": "https://custerra-demo.onrender.com/api/v1/health",
+  "requests": 1,
+  "scope": "EXISTING_OLD_DEMO_PUBLIC_PROCESS_HEALTH_ONLY",
+  "status": "UNVERIFIED",
+  "errorType": "TimeoutError",
+  "limitation": "A cold sleeping service may exceed this bounded timeout; no outage conclusion.",
+  "elapsedSeconds": 45.089
+}

@@ -1,0 +1,308 @@
+{
+  "method": "Bounded HEAD requests; restricted responses do not establish a broken canonical link",
+  "results": [
+    {
+      "url": "http://localhost:3000",
+      "status": null,
+      "result": "LOCAL_DEVELOPMENT_EXAMPLE_NOT_RUNNING",
+      "errorType": "URLError"
+    },
+    {
+      "url": "http://localhost:8080/api/v1/health",
+      "status": null,
+      "result": "LOCAL_DEVELOPMENT_EXAMPLE_NOT_RUNNING",
+      "errorType": "URLError"
+    },
+    {
+      "url": "https://archive.ics.uci.edu/dataset/547/algerian+forest+fires+dataset",
+      "status": 200,
+      "finalUrl": "https://archive.ics.uci.edu/dataset/547/algerian+forest+fires+dataset",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://custerra-demo.onrender.com",
+      "status": null,
+      "result": "HISTORICAL_FREE_DEMO_TIMEOUT_NOT_CURRENT_PREVIEW",
+      "errorType": "TimeoutError"
+    },
+    {
+      "url": "https://custerra-v2-staging.onrender.com",
+      "status": 200,
+      "finalUrl": "https://custerra-v2-staging.onrender.com",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe",
+      "status": 200,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "status": 200,
+      "finalUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "status": 200,
+      "finalUrl": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html",
+      "status": 200,
+      "finalUrl": "https://docs.spring.io/spring-boot/how-to/data-initialization.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html",
+      "status": 200,
+      "finalUrl": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html",
+      "status": 200,
+      "finalUrl": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html",
+      "status": 200,
+      "finalUrl": "https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/form.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html",
+      "status": 200,
+      "finalUrl": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://doi.org/10.24432/C5KW4N",
+      "status": 200,
+      "finalUrl": "https://archive.ics.uci.edu/dataset/547/algerian+forest+fires+dataset",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "status": 200,
+      "finalUrl": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "status": 200,
+      "finalUrl": "https://earthquake.usgs.gov/fdsnws/event/1/",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+      "status": 200,
+      "finalUrl": "https://firms.modaps.eosdis.nasa.gov/api/area/",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671/Ap-95671/actions/workflows/contribution-visuals.yml",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671/Ap-95671/actions/workflows/contribution-visuals.yml",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671/abhiai-backend",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671/abhiai-backend",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671/abhiai-frontend",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671/abhiai-frontend",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671/atomic-model",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671/atomic-model",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Ap-95671/custerra/actions/runs/41329770686",
+      "status": 404,
+      "result": "EXPECTED_PRIVATE_REPOSITORY"
+    },
+    {
+      "url": "https://github.com/Ap-95671/custerra/actions/runs/41329771068",
+      "status": 404,
+      "result": "EXPECTED_PRIVATE_REPOSITORY"
+    },
+    {
+      "url": "https://github.com/Ap-95671/custerra/issues",
+      "status": 404,
+      "result": "EXPECTED_PRIVATE_REPOSITORY"
+    },
+    {
+      "url": "https://github.com/Ap-95671/custerra/pull/1",
+      "status": 404,
+      "result": "EXPECTED_PRIVATE_REPOSITORY"
+    },
+    {
+      "url": "https://github.com/Ap-95671?tab=overview",
+      "status": 200,
+      "finalUrl": "https://github.com/Ap-95671?tab=overview",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/Platane/snk",
+      "status": 200,
+      "finalUrl": "https://github.com/Platane/snk",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/devicons/devicon",
+      "status": 200,
+      "finalUrl": "https://github.com/devicons/devicon",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/users/Ap-95671/projects/2",
+      "status": 200,
+      "finalUrl": "https://github.com/users/Ap-95671/projects/2",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://github.com/web-push-libs/webpush-java",
+      "status": 200,
+      "finalUrl": "https://github.com/web-push-libs/webpush-java",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://jdbc.postgresql.org/documentation/ssl/",
+      "status": 200,
+      "finalUrl": "https://jdbc.postgresql.org/documentation/ssl/",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://nextjs.org/docs/app/api-reference/config/next-config-js/output",
+      "status": 200,
+      "finalUrl": "https://nextjs.org/docs/app/api-reference/config/next-config-js/output",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://open-meteo.com/en/docs",
+      "status": 200,
+      "finalUrl": "https://open-meteo.com/en/docs",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://open-meteo.com/en/docs/geocoding-api",
+      "status": 200,
+      "finalUrl": "https://open-meteo.com/en/docs/geocoding-api",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://open-meteo.com/en/terms",
+      "status": 200,
+      "finalUrl": "https://open-meteo.com/en/terms",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://operations.osmfoundation.org/policies/tiles/",
+      "status": 200,
+      "finalUrl": "https://operations.osmfoundation.org/policies/tiles/",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://render.com/docs/blueprint-spec",
+      "status": 200,
+      "finalUrl": "https://render.com/docs/blueprint-spec",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://render.com/docs/free",
+      "status": 200,
+      "finalUrl": "https://render.com/docs/free",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://render.com/docs/postgresql-creating-connecting",
+      "status": 200,
+      "finalUrl": "https://render.com/docs/postgresql-creating-connecting",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://routing.openstreetmap.de/about.html",
+      "status": 200,
+      "finalUrl": "https://routing.openstreetmap.de/about.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/calibration.html",
+      "status": 200,
+      "finalUrl": "https://scikit-learn.org/stable/modules/calibration.html",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.bouncycastle.org/download/bouncy-castle-java/",
+      "status": 200,
+      "finalUrl": "https://www.bouncycastle.org/download/bouncy-castle-java/",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software/data-use-policy",
+      "status": 200,
+      "finalUrl": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.gdacs.org/About/termofuse.aspx",
+      "status": 200,
+      "finalUrl": "https://www.gdacs.org/About/termofuse.aspx",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.gdacs.org/Documents/2025/GDACS_API_quickstart_v2.pdf",
+      "status": 200,
+      "finalUrl": "https://www.gdacs.org/Documents/2025/GDACS_API_quickstart_v2.pdf",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.gdacs.org/feed_reference.aspx",
+      "status": 200,
+      "finalUrl": "https://www.gdacs.org/feed_reference.aspx",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.gdacs.org/xml/rss.xml",
+      "status": 200,
+      "finalUrl": "https://www.gdacs.org/xml/rss.xml",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.linkedin.com/in/abhishek-prajapati-a05252254/",
+      "status": 405,
+      "result": "RESTRICTED_OR_HEAD_UNSUPPORTED"
+    },
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "status": 200,
+      "finalUrl": "https://www.openstreetmap.org/copyright",
+      "result": "REACHABLE"
+    },
+    {
+      "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "status": 202,
+      "finalUrl": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "result": "REACHABLE"
+    }
+  ],
+  "currentStagingPreview": "https://custerra-v2-staging.onrender.com; HTTP reachable in this check",
+  "publicRepositoryAccessibility": "Custerra intentionally remains private; unauthenticated 404s are expected and are not a successful public-access check."
+}

@@ -1,0 +1,150 @@
+{
+  "verifiedAt": "2026-11-01",
+  "scope": "SEPARATE_FREE_STAGING_ONLY",
+  "authorization": {
+    "stagingName": "custerra-v2-staging",
+    "provider": "Neon Free in Singapore",
+    "paidResources": "PROHIBITED",
+    "liveBackup": "DEFERRED_BY_EXPLICIT_DO_NOT_DO_BACKUP"
+  },
+  "render": {
+    "workspaceId": "tea-da5cqv3tqb8s73a2sdog",
+    "serviceId": "srv-dbjnfis9v7es73akgs50",
+    "name": "custerra-v2-staging",
+    "url": "https://custerra-v2-staging.onrender.com",
+    "region": "singapore",
+    "plan": "free",
+    "autoDeploy": "no",
+    "healthCheck": "/health",
+    "deployId": "dep-dbjnfj49v7es73akgtdg",
+    "deployStatus": "live",
+    "source": "9d044676b7abda01b68024ba9b12aadc9e323596",
+    "finishedAt": "2026-11-01T17:39:03.112784Z"
+  },
+  "neon": {
+    "organizationId": "org-purple-grass-54359929",
+    "organizationPlan": "free",
+    "projectId": "icy-base-04799922",
+    "name": "custerra-v2-staging",
+    "region": "aws-ap-southeast-1",
+    "postgres": 17,
+    "branchId": "br-purple-tooth-aofp76sn",
+    "database": "custerra_v2_staging",
+    "role": "custerra_staging",
+    "computeMinCu": 0.25,
+    "computeMaxCu": 0.25,
+    "suspendTimeoutReported": 0,
+    "automaticIdleSuspensionExperiment": "NOT_PERFORMED"
+  },
+  "configuration": {
+    "verifiedTls": true,
+    "secureCookies": true,
+    "monitoringEnabled": false,
+    "notificationDispatchEnabled": false,
+    "firmsConfigured": false,
+    "vapidConfigured": false,
+    "poolMinimumIdle": 0,
+    "poolMaximumSize": 3,
+    "poolIdleTimeoutMs": 60000
+  },
+  "migrations": [
+    {
+      "version": "1",
+      "script": "V1__initial_schema.sql",
+      "checksum": -1001663428,
+      "success": true
+    },
+    {
+      "version": "2",
+      "script": "V2__history_and_journeys.sql",
+      "checksum": 562887895,
+      "success": true
+    },
+    {
+      "version": "3",
+      "script": "V3__hazard_advisory_information_type.sql",
+      "checksum": -1751893281,
+      "success": true
+    },
+    {
+      "version": "4",
+      "script": "V4__multi_hazard_monitoring.sql",
+      "checksum": 119575098,
+      "success": true
+    },
+    {
+      "version": "5",
+      "script": "V5__accounts_and_resource_ownership.sql",
+      "checksum": -1453568540,
+      "success": true
+    },
+    {
+      "version": "6",
+      "script": "V6__notification_delivery.sql",
+      "checksum": 556254268,
+      "success": true
+    },
+    {
+      "version": "7",
+      "script": "V7__api_clients_and_usage.sql",
+      "checksum": 1029105345,
+      "success": true
+    },
+    {
+      "version": "8",
+      "script": "V8__generated_journeys_and_progress.sql",
+      "checksum": -1910698109,
+      "success": true
+    },
+    {
+      "version": "9",
+      "script": "V9__journey_evidence_revision_history.sql",
+      "checksum": -1793366973,
+      "success": true
+    },
+    {
+      "version": "10",
+      "script": "V10__worker_execution_status.sql",
+      "checksum": -1996904754,
+      "success": true
+    },
+    {
+      "version": "11",
+      "script": "V11__api_client_scopes.sql",
+      "checksum": -902128026,
+      "success": true
+    }
+  ],
+  "existingProduction": {
+    "source": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+    "deploy": "dep-dbiaeqbncjis73aq7rag",
+    "status": "live",
+    "changed": false,
+    "privateDataCopied": false
+  },
+  "billing": {
+    "renderHobbyNoCardAtProvisioning": true,
+    "paidPlanOrAddonCreated": false,
+    "paymentMethodAdded": false,
+    "costGuaranteeBeyondFreeAllowances": false,
+    "usageMetricsMayLag": true
+  },
+  "testEvidence": [
+    "staging-http.json",
+    "staging-remaining-route.json",
+    "staging-browser.json"
+  ],
+  "remainingGates": [
+    "weather upstream 502",
+    "nonempty monitored-event notice generation/dedup",
+    "actual disconnected-browser offline behavior",
+    "native push",
+    "live FIRMS",
+    "live backup deferred",
+    "compatible cross-version rollback",
+    "operational alert receiver",
+    "security findings and independent signoffs"
+  ],
+  "productionAccepted": false,
+  "phase2Started": false
+}

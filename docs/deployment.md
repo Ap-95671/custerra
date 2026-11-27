@@ -1,3 +1,5 @@
+Current local V2 release results, patched dependencies, database-aware web readiness and pending hosted acceptance: [Milestone 26](milestone-26.md). Historical hosted records below describe the previous deployed revision.
+
 # Deployment and reliability — Milestone 19
 
 The selected hosted target is a **free demo on Render**, as requested by the user. It combines the existing Next.js and Spring Boot processes in one 512 MB container, with Spring bound only to loopback, and uses free managed PostgreSQL. The browser still makes same-origin `/api/v1` calls. Research remains separate and is not publicly deployed.
@@ -39,6 +41,19 @@ Compose's database is local PostgreSQL in a dedicated named volume; it is not th
 
 Connect a private metrics scraper before release. Suggested initial alerts: readiness failure for 2 minutes; any job failure; push FAILED/UNCERTAIN growth; a queried critical source UNAVAILABLE or STALE; sustained 5xx or increasing API latency. Thresholds need traffic-based tuning. Logs intentionally omit credentials, coordinates and upstream exception bodies. Central log retention/export is an operator configuration, not supplied by writing a Dockerfile.
 
+## Incident response
+
+Open an internal incident record with the UTC start time, affected environment, release digest, observed symptoms and last successful check. Assign an operator and a reviewer for consequential changes. Record provider names, status codes and aggregate counts. Keep account data, coordinates, raw credentials and authentication headers out of the record.
+
+| Signal | Triage and containment | Recovery check |
+| --- | --- | --- |
+| Readiness fails or a migration stalls | Compare public `/health` with private liveness and readiness. Check database reachability, TLS and Flyway logs through the host. Hold rollout if a new image failed. Use an approved prior image only after confirming compatibility with the applied schema. | Verify readiness, migration checksums, authenticated ownership checks and the recovery timeline. Use the isolated restore procedure if data integrity is in doubt. [Database recovery](backup-and-recovery.md) |
+| Official feed becomes stale, unavailable or mis-scoped | Read `/api/internal/operations/providers` over the private path. Record the affected source, scope and last confirmed retrieval. Direct users to the originating authority for current instructions. Pause the affected source with its existing configuration if it is publishing demonstrably incorrect evidence. | Observe a bounded fresh request and verify source authority, scope, expiry and revision handling before restoring normal coverage. |
+| Notification jobs stall or delivery becomes uncertain | Check `/api/internal/operations/workload` and `/api/internal/operations/workers`, then compare queue age, worker state and delivery failures. The operator can pause outbound dispatch through `NOTIFICATIONS_ENABLED` while investigating. Preserve queued records and avoid replaying deliveries with an uncertain outcome. | Confirm a synthetic account receives one scoped event under the applicable permission and quiet-hours settings. Verify queue catch-up and provider and device results separately. [Notification policy](notifications.md) |
+| Suspicious access, disclosure or credential exposure | Restrict the affected access path and preserve restricted evidence. Identify the affected key or account scope, revoke or rotate exposed credentials, and review authorization logs and data-access scope with the privacy and security owners. | Verify revoked credentials are denied and authenticated access remains scoped. Record the affected data, containment and verified recovery. Have the designated owners determine user and regulator notification obligations. |
+
+Close the incident after the operator and reviewer confirm recovery, record customer impact and assign follow-up work. For rehearsals, use synthetic accounts and a separate database. The contained demo rehearsal covers dependency failure and image replacement. Hosted on-call routing and escalation still need named owners and a rehearsal. [Monitoring and staged recovery](release-acceptance/staging-and-operations.md)
+
 ## Database, retention and recovery
 
 The current pool limit is ten connections per process. Budget managed database connections for deployments, migrations and monitoring; avoid multiplying replicas before reviewing the budget. Owner/time and queue-due indexes bound routine notification reads and dispatch. Monitor storage, dead tuples, queue backlog and slow queries.
@@ -74,3 +89,7 @@ Database inbound rules contain only the two user-approved shared Singapore Rende
 This completes the selected free-demo acceptance. Protected metrics/provider diagnostics exist on the loopback backend and were tested locally; an external metrics collector/alert integration is not configured for this free demo. Durable backups, restore drills, continuous monitoring and operational model validation remain future production work. Live FIRMS verification remains explicitly deferred.
 
 The live Manali query retrieved USGS/GDACS responses with explicit coverage. Open-Meteo returned upstream HTTP 502 on the initial attempt and retry; weather context displayed unavailable. FIRMS remained NOT_CONFIGURED as expected. These provider gaps are not counted as successful live weather/FIRMS verification.
+
+## Milestone 21 recovery and operations
+
+See [the verified local recovery procedure](backup-and-recovery.md) and [fresh audit results](v1-audit.md). No live backup or deployment change was performed. The private `/api/internal/operations/workload` endpoint exposes durable journey/notification backlog and explicit worker enablement flags. It is not a guarantee that a worker is running. Production TLS validation now rejects misleading/duplicate SSL parameters and custom verification bypasses. Provider redirects are refused.

@@ -21,6 +21,7 @@ paths:
         '200': {$ref: '#/components/responses/Evidence'}
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
         '429': {$ref: '#/components/responses/Quota'}
         '502': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
@@ -38,6 +39,7 @@ paths:
         '200': {$ref: '#/components/responses/Evidence'}
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
         '429': {$ref: '#/components/responses/Quota'}
         '502': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
@@ -55,6 +57,7 @@ paths:
         '200': {$ref: '#/components/responses/Evidence'}
         '400': {$ref: '#/components/responses/Error'}
         '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
         '429': {$ref: '#/components/responses/Quota'}
         '502': {$ref: '#/components/responses/Error'}
         '503': {$ref: '#/components/responses/Error'}
@@ -65,7 +68,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: Custerra API key
-      description: A high-entropy cst_ credential; consumer session cookies are not accepted.
+      description: A high-entropy cst_ credential; consumer session cookies are not accepted. Keys require nearby, location or route scope for the corresponding operation.
   parameters:
     Latitude:
       name: latitude

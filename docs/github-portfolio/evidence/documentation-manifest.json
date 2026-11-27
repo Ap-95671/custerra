@@ -1,0 +1,120 @@
+{
+  "commit": "c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+  "base": "9d044676b7abda01b68024ba9b12aadc9e323596",
+  "branch": "docs/github-portfolio",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "7a98289de34d2884fdd68f34e44ebc34a7484cce8cf5148f6ce6747650837987",
+      "blob": "942fd9cbd7cda70221d278876008fc55ab0470f8"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "2d1395afe81792d64ca0b2354c407c259e918228dfadde7aeb00751508a4a23b",
+      "blob": "ab0a6ade29ea3673b465f80f5551d9e6921e4501"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "8519ac45da1f0d8db8396c897b02092c16731bdc05fc1c992f8f92d4cdbf2a3d",
+      "blob": "0d9e22ccd0599121c8f8f307a53ebfcff29f7dde"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "bbfafc4f67920d599705fa830f747768d521c2277ceaf26b6f4eabb110ed66c3",
+      "blob": "91b3f7e8ee7b7f502072110e887459a61b8d39bd"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "d8a07a681c384f54ad3633f4dd9cb83b53c4fd84e9b0e7d31be0ceb25b0a0118",
+      "blob": "15bad7b036a8cdd306dcdf5201bb4ce7715a2b43"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "547550f9ba552d6fada652508936af9aeb192dee62696b01e6c6645cd2859e5f",
+      "blob": "2ef36696f16278f4fa4a4db6a38b0c45dc3cda1a"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "4b2ee298d9d73aef90032e8c22e710fb222fd651d71c1bcaf8666acf15524499",
+      "blob": "7fb12ed6fae54a2a0e47c9af587ac57200e68f03"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "sha256": "f351fb4fb327f0c3aabd141e1c03143e5101d0fd96ec1edb2884a9afe02f74c4",
+      "blob": "229d7607e2b1ee02e261262e31b4fa8991ac2599"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "sha256": "c54c34123ffdc9535c6081223078311dffbda4db4bad6236094f699cec0c9c16",
+      "blob": "be8a3159c93c60993f13c38cb56f681edb2c04f0"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/research_proposal.yml",
+      "sha256": "5bc7de2e2505124a878ce96e403846c2536bb141e92052c262456945e0664764",
+      "blob": "330a99b7e21bcc4e80e24898a915aad2bf769980"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb",
+      "blob": "3ba13e0cec6cbbfd462e9ebf529dd2093148cd69"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "abfd0c2ea1cd10e6827aac7679a4e3beb53e0f56eeaff6618841e36e1598c930",
+      "blob": "c8802bd2032ab0b316379b82db2fe3f03547b51e"
+    },
+    {
+      "path": "docs/overview.md",
+      "sha256": "74bfb4128a140c5fd800117b3b1efc5dcba1d0ea3a53f88043eee62eb29f1294",
+      "blob": "68f222aba0d99496e621d04ee55e006d293cb734"
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "e37e9ce9d33b6e73093fd62903d752b38d95175a8201276d13f775c75fa59438",
+      "blob": "0982393c253d79778ad344942ea581fb22a9f420"
+    },
+    {
+      "path": "docs/limitations.md",
+      "sha256": "a590177759632bb563bbcf9649a9b89566cc10053089a1afe06ff2203ccba9a5",
+      "blob": "332a5043f7190149f075a2f4ae3c3ae94c499ef8"
+    },
+    {
+      "path": "docs/public-release-checklist.md",
+      "sha256": "e0d2748c392f13aaf194f69260fa17211a8864e71104161893790ad989769156",
+      "blob": "dd0c5795dd3126a16b649774676cb9432ce77d7b"
+    },
+    {
+      "path": "docs/assets/screenshots/README.md",
+      "sha256": "d4491ef301d0ba45e5ab19d3bd142eed5ab746313ca30d686cc3c51d41ccd106",
+      "blob": "a9f966a8963128eeea7825f81fca8c28eb5bc80e"
+    },
+    {
+      "path": "docs/assets/screenshots/location-explorer.jpg",
+      "sha256": "d98c696c52b0c9967ef78ccd62d15bb7a97fecefcde48e7d2eb67185bde8aa06",
+      "blob": "20a3bb26957466d5b681d814be4b09255b6475c4"
+    },
+    {
+      "path": "docs/assets/screenshots/driving-route.jpg",
+      "sha256": "1fed67879eec007c1806ea0091afbbc3721354e64b4045bfd247bb42e1f889df",
+      "blob": "d2587aa94b377b7ad975ae5c00f34290949d571f"
+    },
+    {
+      "path": "docs/assets/screenshots/offline-copy.jpg",
+      "sha256": "05618f81c10080cf09eb38572fb6eb075b7023c29019a479cd1b05f1bb1ef0a8",
+      "blob": "b288b5b851f3541347b63c0a9dd86f6d85e6bf2b"
+    }
+  ],
+  "applicationCodeChanged": false,
+  "workflowsChanged": false,
+  "internalReportsIncluded": false,
+  "newFileSecretScan": "PASS_0_FINDINGS",
+  "relativeLinkCheck": "PASS",
+  "issueFormYaml": "PASS",
+  "diffCheck": "PASS",
+  "cloudChecks": "SKIP_REQUESTED_DOCUMENTATION_ONLY_UNCHANGED_APPLICATION_BASELINE",
+  "remoteHeadVerified": "c9e3f5b89be049f97848558dc2c2d7735948bd2e",
+  "allRemoteBlobsMatched": true,
+  "githubRenderedImages": "PASS",
+  "githubRenderedMermaid": "PASS",
+  "date": "2026-11-02"
+}

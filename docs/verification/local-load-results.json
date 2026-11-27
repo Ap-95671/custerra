@@ -1,0 +1,59 @@
+{
+  "nearby" : {
+    "failures" : 0,
+    "p95Ms" : 10.891291,
+    "requests" : 8,
+    "p50Ms" : 10.689292,
+    "wallMs" : 11.277458,
+    "concurrency" : 8
+  },
+  "route" : {
+    "failures" : 0,
+    "p95Ms" : 7.763459,
+    "requests" : 8,
+    "p50Ms" : 7.691917,
+    "wallMs" : 7.8675,
+    "concurrency" : 8
+  },
+  "risk" : {
+    "failures" : 0,
+    "p95Ms" : 16.704458,
+    "requests" : 8,
+    "p50Ms" : 16.045208,
+    "wallMs" : 16.864083,
+    "concurrency" : 8
+  },
+  "authentication" : {
+    "failures" : 0,
+    "p95Ms" : 599.952167,
+    "requests" : 8,
+    "p50Ms" : 592.743375,
+    "wallMs" : 600.046959,
+    "concurrency" : 8
+  },
+  "saved_journeys" : {
+    "failures" : 0,
+    "p95Ms" : 13.505792,
+    "requests" : 8,
+    "p50Ms" : 13.424125,
+    "wallMs" : 14.555667,
+    "concurrency" : 8
+  },
+  "notifications" : {
+    "failures" : 0,
+    "p95Ms" : 4.380458,
+    "requests" : 8,
+    "p50Ms" : 4.340875,
+    "wallMs" : 4.539334,
+    "concurrency" : 8
+  },
+  "b2b" : {
+    "failures" : 0,
+    "p95Ms" : 13.221167,
+    "requests" : 8,
+    "p50Ms" : 9.16375,
+    "wallMs" : 13.400375,
+    "concurrency" : 8
+  },
+  "scope" : "LOCAL_MOCKMVC_REAL_POSTGRES_SIMULATED_PROVIDER_NO_NETWORK_SLO"
+}

@@ -1,0 +1,111 @@
+{
+  "reviewedDate": "2026-11-20",
+  "candidate": "a3a296936aa0f3fe13d7801fea01751344deaae0",
+  "run": {
+    "id": 44431694418,
+    "url": "https://github.com/Ap-95671/custerra/actions/runs/44431694418",
+    "attempt": 2,
+    "status": "completed",
+    "conclusion": "failure",
+    "head": "a3a296936aa0f3fe13d7801fea01751344deaae0",
+    "jobs": [
+      {
+        "name": "containers (demo)",
+        "id": 136445630533,
+        "status": "completed",
+        "conclusion": "failure",
+        "runAttempt": 2
+      },
+      {
+        "name": "research",
+        "id": 136445632276,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      },
+      {
+        "name": "containers (frontend)",
+        "id": 136445633275,
+        "status": "completed",
+        "conclusion": "failure",
+        "runAttempt": 2
+      },
+      {
+        "name": "containers (ml)",
+        "id": 136445633395,
+        "status": "completed",
+        "conclusion": "failure",
+        "runAttempt": 2
+      },
+      {
+        "name": "backend",
+        "id": 136445684628,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      },
+      {
+        "name": "dependency-report / osv-scan",
+        "id": 136445689106,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      },
+      {
+        "name": "frontend",
+        "id": 136445697965,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      },
+      {
+        "name": "containers (backend)",
+        "id": 136445714411,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      },
+      {
+        "name": "source-secrets",
+        "id": 136445726276,
+        "status": "completed",
+        "conclusion": "success",
+        "runAttempt": 2
+      }
+    ]
+  },
+  "backend": {
+    "discovered": 209,
+    "passed": 206,
+    "failed": 0,
+    "skipped": 3
+  },
+  "frontendUnit": 27,
+  "browserChromium": 26,
+  "research": 5,
+  "scriptTests": 12,
+  "sourceSecretFindings": 0,
+  "osvFindings": 0,
+  "runtimeToolsChecks": 3,
+  "singleConnectionRegression": "PASS",
+  "combinedRuntime": {
+    "scope": "HOSTED_CI_DISPOSABLE_COMBINED_DEMO_SYNTHETIC_ONLY",
+    "memoryLimitMiB": 512,
+    "cpuLimit": 0.15,
+    "migrations": 11,
+    "httpSessionCsrfProxyAndB2b": "PASS",
+    "databaseOutageReadiness503": true,
+    "databaseStopToRecoverySeconds": 10.394,
+    "combinedReplacementRecoverySeconds": 108.764,
+    "allTableDigestsUnchanged": true,
+    "observedRowLoss": 0,
+    "outOfMemoryKilled": "false",
+    "memoryUsageOneSnapshot": "320.6MiB / 512MiB",
+    "imageId": "sha256:d8e171729961ea677cd61091620810eec885ed8b93d36679f9103d466501e298",
+    "publicProviderRequests": 0,
+    "realPushSent": false,
+    "productionAcceptance": false
+  },
+  "productionAcceptance": false,
+  "liveBackup": "DEFERRED_BY_USER"
+}

@@ -1,0 +1,4276 @@
+{
+  "date": "2026-11-01",
+  "scope": "DECLARED_LICENSE_INVENTORY_NOT_LEGAL_CLEARANCE",
+  "npmPackageCount": 372,
+  "npmLicenseCounts": {
+    "MIT": 282,
+    "Apache-2.0": 36,
+    "LGPL-3.0-or-later": 10,
+    "Apache-2.0 AND LGPL-3.0-or-later AND MIT": 1,
+    "Apache-2.0 AND LGPL-3.0-or-later": 3,
+    "BlueOak-1.0.0": 1,
+    "ISC": 12,
+    "Python-2.0": 1,
+    "MPL-2.0": 13,
+    "CC-BY-4.0": 1,
+    "BSD-2-Clause": 8,
+    "BSD-3-Clause": 2,
+    "CC0-1.0": 1,
+    "0BSD": 1
+  },
+  "npm": [
+    {
+      "path": "node_modules/@babel/code-frame",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/compat-data",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/core",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/generator",
+      "version": "7.29.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-compilation-targets",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-globals",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-module-imports",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-module-transforms",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-string-parser",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-identifier",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helper-validator-option",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/helpers",
+      "version": "7.29.10",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/parser",
+      "version": "7.29.9",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/template",
+      "version": "7.29.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/traverse",
+      "version": "7.29.10",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@babel/types",
+      "version": "7.29.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@emnapi/runtime",
+      "version": "1.11.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@eslint-community/eslint-utils",
+      "version": "4.10.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint-community/eslint-utils/node_modules/eslint-visitor-keys",
+      "version": "3.4.3",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint-community/regexpp",
+      "version": "4.12.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/config-array",
+      "version": "0.21.2",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/config-helpers",
+      "version": "0.4.2",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/core",
+      "version": "0.17.0",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/eslintrc",
+      "version": "3.3.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/eslintrc/node_modules/globals",
+      "version": "14.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/js",
+      "version": "9.39.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/object-schema",
+      "version": "2.1.7",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@eslint/plugin-kit",
+      "version": "0.4.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@humanfs/core",
+      "version": "0.19.2",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@humanfs/node",
+      "version": "0.16.8",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@humanfs/types",
+      "version": "0.15.0",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@humanwhocodes/module-importer",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@humanwhocodes/retry",
+      "version": "0.4.3",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@img/colour",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-darwin-arm64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-darwin-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-freebsd-wasm32",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-darwin-arm64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-darwin-x64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-arm",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-arm64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-ppc64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-riscv64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-s390x",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linux-x64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-arm64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-libvips-linuxmusl-x64",
+      "version": "1.3.4",
+      "license": "LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-arm",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-arm64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-ppc64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-riscv64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-s390x",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linux-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linuxmusl-arm64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-linuxmusl-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-wasm32",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-webcontainers-wasm32",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-arm64",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-ia32",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@img/sharp-win32-x64",
+      "version": "0.35.5",
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@jridgewell/gen-mapping",
+      "version": "0.3.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@jridgewell/remapping",
+      "version": "2.3.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@jridgewell/resolve-uri",
+      "version": "3.1.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@jridgewell/sourcemap-codec",
+      "version": "1.6.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@jridgewell/trace-mapping",
+      "version": "0.3.31",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@next/env",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@next/swc-darwin-arm64",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-darwin-x64",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-linux-arm64-gnu",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-linux-arm64-musl",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-linux-x64-gnu",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-linux-x64-musl",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-win32-arm64-msvc",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@next/swc-win32-x64-msvc",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@oxc-project/types",
+      "version": "0.153.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@playwright/test",
+      "version": "1.64.0",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@rolldown/binding-android-arm-eabi",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-android-arm64",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-darwin-arm64",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-darwin-x64",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-freebsd-x64",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm64-gnu",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-arm64-musl",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-s390x-gnu",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-x64-gnu",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-linux-x64-musl",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-openharmony-arm64",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-win32-arm64-msvc",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/binding-win32-x64-msvc",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/@rolldown/pluginutils",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@swc/helpers",
+      "version": "0.5.23",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/chai",
+      "version": "5.2.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/deep-eql",
+      "version": "4.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/estree",
+      "version": "1.0.9",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/geojson",
+      "version": "7946.0.16",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/json-schema",
+      "version": "7.0.15",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/leaflet",
+      "version": "1.9.22",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/node",
+      "version": "24.19.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/react",
+      "version": "19.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@types/react-dom",
+      "version": "19.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/eslint-plugin",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore",
+      "version": "7.0.12",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/parser",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/project-service",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/scope-manager",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/tsconfig-utils",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/type-utils",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/types",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match",
+      "version": "4.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+      "version": "5.0.12",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+      "version": "7.8.5",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/utils",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/visitor-keys",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/visitor-keys/node_modules/eslint-visitor-keys",
+      "version": "5.0.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@vitest/mocker",
+      "version": "5.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/@vitest/spy",
+      "version": "5.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/acorn",
+      "version": "8.19.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/acorn-jsx",
+      "version": "5.3.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ajv",
+      "version": "6.15.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ansi-styles",
+      "version": "4.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/argparse",
+      "version": "2.0.1",
+      "license": "Python-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/aria-query",
+      "version": "5.3.2",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/array-buffer-byte-length",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/array-includes",
+      "version": "3.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/array.prototype.flat",
+      "version": "1.3.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/array.prototype.flatmap",
+      "version": "1.3.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/arraybuffer.prototype.slice",
+      "version": "1.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/assertion-error",
+      "version": "2.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ast-types-flow",
+      "version": "0.0.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/async-function",
+      "version": "1.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/available-typed-arrays",
+      "version": "1.0.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/axe-core",
+      "version": "4.14.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/axobject-query",
+      "version": "4.1.0",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/balanced-match",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/baseline-browser-mapping",
+      "version": "2.11.27",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/brace-expansion",
+      "version": "1.1.21",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/browserslist",
+      "version": "4.29.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/call-bind",
+      "version": "1.0.9",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/call-bind-apply-helpers",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/call-bound",
+      "version": "1.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/callsites",
+      "version": "3.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/caniuse-lite",
+      "version": "1.0.30001815",
+      "license": "CC-BY-4.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/chai",
+      "version": "6.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/chalk",
+      "version": "4.1.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/client-only",
+      "version": "0.0.1",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/color-convert",
+      "version": "2.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/color-name",
+      "version": "1.1.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/concat-map",
+      "version": "0.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/convert-source-map",
+      "version": "2.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/cross-spawn",
+      "version": "7.0.6",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/csstype",
+      "version": "3.2.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/damerau-levenshtein",
+      "version": "1.0.8",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/data-view-buffer",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/data-view-byte-length",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/data-view-byte-offset",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/debug",
+      "version": "4.4.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/deep-is",
+      "version": "0.1.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/define-data-property",
+      "version": "1.1.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/define-properties",
+      "version": "1.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/detect-libc",
+      "version": "2.1.2",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/dunder-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/electron-to-chromium",
+      "version": "1.5.451",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/emoji-regex",
+      "version": "9.2.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-abstract",
+      "version": "1.24.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-abstract-get",
+      "version": "1.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-define-property",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-errors",
+      "version": "1.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-module-lexer",
+      "version": "2.3.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-object-atoms",
+      "version": "1.1.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-set-tostringtag",
+      "version": "2.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-shim-unscopables",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/es-to-primitive",
+      "version": "1.3.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/escalade",
+      "version": "3.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/escape-string-regexp",
+      "version": "4.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/eslint",
+      "version": "9.39.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/eslint-plugin-jsx-a11y",
+      "version": "6.10.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/eslint-plugin-react-hooks",
+      "version": "7.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/eslint-scope",
+      "version": "8.4.0",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/eslint-visitor-keys",
+      "version": "4.2.1",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/espree",
+      "version": "10.4.0",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/esquery",
+      "version": "1.7.0",
+      "license": "BSD-3-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/esrecurse",
+      "version": "4.3.0",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/estraverse",
+      "version": "5.3.0",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/estree-walker",
+      "version": "3.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/esutils",
+      "version": "2.0.3",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/expect-type",
+      "version": "1.4.0",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/fast-deep-equal",
+      "version": "3.1.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/fast-json-stable-stringify",
+      "version": "2.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/fast-levenshtein",
+      "version": "2.0.6",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/file-entry-cache",
+      "version": "8.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/find-up",
+      "version": "5.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/flat-cache",
+      "version": "4.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/flatted",
+      "version": "3.4.4",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/for-each",
+      "version": "0.3.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/fsevents",
+      "version": "2.3.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/function-bind",
+      "version": "1.1.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/function.prototype.name",
+      "version": "1.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/functions-have-names",
+      "version": "1.2.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/generator-function",
+      "version": "2.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/gensync",
+      "version": "1.0.0-beta.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/get-intrinsic",
+      "version": "1.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/get-proto",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/get-symbol-description",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/glob-parent",
+      "version": "6.0.2",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/globals",
+      "version": "16.5.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/globalthis",
+      "version": "1.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/gopd",
+      "version": "1.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-bigints",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-flag",
+      "version": "4.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-property-descriptors",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-proto",
+      "version": "1.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-symbols",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/has-tostringtag",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/hasown",
+      "version": "2.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/hermes-estree",
+      "version": "0.25.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/hermes-parser",
+      "version": "0.25.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ignore",
+      "version": "5.3.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/import-fresh",
+      "version": "3.3.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/imurmurhash",
+      "version": "0.1.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/internal-slot",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-array-buffer",
+      "version": "3.0.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-async-function",
+      "version": "2.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-bigint",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-boolean-object",
+      "version": "1.2.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-callable",
+      "version": "1.2.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-data-view",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-date-object",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-document.all",
+      "version": "1.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-extglob",
+      "version": "2.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-finalizationregistry",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-generator-function",
+      "version": "1.1.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-glob",
+      "version": "4.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-map",
+      "version": "2.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-negative-zero",
+      "version": "2.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-number-object",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-regex",
+      "version": "1.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-set",
+      "version": "2.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-shared-array-buffer",
+      "version": "1.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-string",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-symbol",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-typed-array",
+      "version": "1.1.15",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-weakmap",
+      "version": "2.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-weakref",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/is-weakset",
+      "version": "2.0.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/isarray",
+      "version": "2.0.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/isexe",
+      "version": "2.0.0",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/js-tokens",
+      "version": "4.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/js-yaml",
+      "version": "4.3.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/jsesc",
+      "version": "3.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/json-buffer",
+      "version": "3.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/json-schema-traverse",
+      "version": "0.4.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/json-stable-stringify-without-jsonify",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/json5",
+      "version": "2.2.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/jsx-ast-utils",
+      "version": "3.3.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/keyv",
+      "version": "4.5.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/language-subtag-registry",
+      "version": "0.3.23",
+      "license": "CC0-1.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/language-tags",
+      "version": "1.0.9",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/leaflet",
+      "version": "1.9.4",
+      "license": "BSD-2-Clause",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/levn",
+      "version": "0.4.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/lightningcss",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/lightningcss-android-arm64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-darwin-arm64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-darwin-x64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-freebsd-x64",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm-gnueabihf",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-linux-arm64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-linux-x64-gnu",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-linux-x64-musl",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-win32-arm64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/lightningcss-win32-x64-msvc",
+      "version": "1.33.0",
+      "license": "MPL-2.0",
+      "developmentOnly": true,
+      "optional": true
+    },
+    {
+      "path": "node_modules/locate-path",
+      "version": "6.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/lodash.merge",
+      "version": "4.6.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/lru-cache",
+      "version": "5.1.1",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/magic-string",
+      "version": "1.4.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/math-intrinsics",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/minimatch",
+      "version": "3.1.5",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ms",
+      "version": "2.1.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/nanoid",
+      "version": "3.3.20",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/natural-compare",
+      "version": "1.4.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/next",
+      "version": "16.4.3",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/node-releases",
+      "version": "2.0.58",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/object-inspect",
+      "version": "1.13.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/object-keys",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/object.assign",
+      "version": "4.1.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/object.fromentries",
+      "version": "2.0.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/object.values",
+      "version": "1.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/obug",
+      "version": "2.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/optionator",
+      "version": "0.9.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/own-keys",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/p-limit",
+      "version": "3.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/p-locate",
+      "version": "5.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/parent-module",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/path-exists",
+      "version": "4.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/path-key",
+      "version": "3.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/picocolors",
+      "version": "1.1.1",
+      "license": "ISC",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/playwright",
+      "version": "1.64.0",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/playwright-core",
+      "version": "1.64.0",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/possible-typed-array-names",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/postcss",
+      "version": "8.5.23",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/prelude-ls",
+      "version": "1.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/punycode",
+      "version": "2.3.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/react",
+      "version": "19.3.0",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/react-dom",
+      "version": "19.3.0",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/reflect.getprototypeof",
+      "version": "1.0.10",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/regexp.prototype.flags",
+      "version": "1.5.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/resolve-from",
+      "version": "4.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/rolldown",
+      "version": "1.2.13",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/safe-array-concat",
+      "version": "1.1.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/safe-push-apply",
+      "version": "1.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/safe-regex-test",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/scheduler",
+      "version": "0.28.0",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/semver",
+      "version": "6.3.1",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/set-function-length",
+      "version": "1.2.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/set-function-name",
+      "version": "2.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/set-proto",
+      "version": "1.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/sharp",
+      "version": "0.35.5",
+      "license": "Apache-2.0",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/sharp/node_modules/semver",
+      "version": "7.8.5",
+      "license": "ISC",
+      "developmentOnly": false,
+      "optional": true
+    },
+    {
+      "path": "node_modules/shebang-command",
+      "version": "2.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/shebang-regex",
+      "version": "3.0.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/side-channel",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/side-channel-list",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/side-channel-map",
+      "version": "1.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/side-channel-weakmap",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/source-map-js",
+      "version": "1.2.2",
+      "license": "BSD-3-Clause",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/std-env",
+      "version": "4.3.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/stop-iteration-iterator",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/string.prototype.includes",
+      "version": "2.0.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/string.prototype.trim",
+      "version": "1.2.11",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/string.prototype.trimend",
+      "version": "1.0.10",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/string.prototype.trimstart",
+      "version": "1.0.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/strip-json-comments",
+      "version": "3.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/styled-jsx",
+      "version": "5.1.6",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/supports-color",
+      "version": "7.2.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tinybench",
+      "version": "6.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tinyexec",
+      "version": "1.3.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tinyglobby",
+      "version": "0.2.17",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tinyglobby/node_modules/fdir",
+      "version": "6.5.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tinyglobby/node_modules/picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/ts-api-utils",
+      "version": "2.5.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/tslib",
+      "version": "2.8.1",
+      "license": "0BSD",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/type-check",
+      "version": "0.4.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typed-array-buffer",
+      "version": "1.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typed-array-byte-length",
+      "version": "1.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typed-array-byte-offset",
+      "version": "1.0.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typed-array-length",
+      "version": "1.0.8",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typescript",
+      "version": "5.9.3",
+      "license": "Apache-2.0",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/typescript-eslint",
+      "version": "8.71.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/unbox-primitive",
+      "version": "1.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/undici-types",
+      "version": "7.24.6",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/update-browserslist-db",
+      "version": "1.3.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/uri-js",
+      "version": "4.4.1",
+      "license": "BSD-2-Clause",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/vite",
+      "version": "8.3.4",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/vite/node_modules/picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/vite/node_modules/postcss",
+      "version": "8.5.29",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/vitest",
+      "version": "5.0.3",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/vitest/node_modules/picomatch",
+      "version": "4.0.7",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/which",
+      "version": "2.0.2",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/which-boxed-primitive",
+      "version": "1.1.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/which-builtin-type",
+      "version": "1.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/which-collection",
+      "version": "1.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/which-typed-array",
+      "version": "1.1.24",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/why-is-node-running",
+      "version": "3.2.1",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/word-wrap",
+      "version": "1.2.5",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/yallist",
+      "version": "3.1.1",
+      "license": "ISC",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/yocto-queue",
+      "version": "0.1.0",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    },
+    {
+      "path": "node_modules/zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "developmentOnly": false,
+      "optional": false
+    },
+    {
+      "path": "node_modules/zod-validation-error",
+      "version": "4.0.2",
+      "license": "MIT",
+      "developmentOnly": true,
+      "optional": false
+    }
+  ],
+  "mavenResolvedCoordinates": 144,
+  "maven": [
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-actuator:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-logging:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "ch.qos.logback:logback-classic:1.5.38",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "ch.qos.logback:logback-core:1.5.38",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-to-slf4j:2.25.5",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apache.logging.log4j:log4j-api:2.25.5",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.slf4j:jul-to-slf4j:2.0.20",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-autoconfigure:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.annotation:jakarta.annotation-api:3.0.0",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "EPL 2.0",
+          "url": "https://www.eclipse.org/legal/epl-2.0"
+        },
+        {
+          "name": "GPL2 w/ CPE",
+          "url": "https://www.gnu.org/software/classpath/license.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.yaml:snakeyaml:2.5",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-micrometer-metrics:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-micrometer-metrics:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-micrometer-observation:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-actuator-autoconfigure:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-actuator:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-health:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-observation:1.16.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-commons:1.16.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-jakarta9:1.16.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-registry-prometheus:1.16.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.micrometer:micrometer-core:1.16.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.hdrhistogram:HdrHistogram:2.2.2",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Public Domain, per Creative Commons CC0",
+          "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "name": "BSD-2-Clause",
+          "url": "https://opensource.org/licenses/BSD-2-Clause"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.latencyutils:LatencyUtils:2.0.3",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Public Domain, per Creative Commons CC0",
+          "url": "http://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-core:1.4.3",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-model:1.4.3",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-config:1.4.3",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-tracer-common:1.4.3",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-exposition-formats:1.4.3",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "io.prometheus:prometheus-metrics-exposition-textformats:1.4.3",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-aspectj:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-aop:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-beans:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.aspectj:aspectjweaver:1.9.25.1",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License - v 2.0",
+          "url": "https://www.eclipse.org/org/documents/epl-2.0/EPL-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "nl.martijndwars:web-push:5.1.2",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "MIT License",
+          "url": "https://opensource.org/licenses/MIT"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.bouncycastle:bcprov-jdk18on:1.86",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.bitbucket.b_c:jose4j:0.9.6",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.slf4j:slf4j-api:2.0.20",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-security:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-security:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.security:spring-security-config:7.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.security:spring-security-test:7.0.8",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.security:spring-security-core:7.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.security:spring-security-crypto:7.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-context:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-expression:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.security:spring-security-web:7.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-web:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-core:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "commons-logging:commons-logging:1.3.6",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-test:7.0.10",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-webmvc:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-jackson:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-jackson:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "tools.jackson.core:jackson-databind:3.1.7",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "tools.jackson.core:jackson-core:3.1.7",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-tomcat:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-tomcat-runtime:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apache.tomcat.embed:tomcat-embed-core:11.0.27",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apache.tomcat.embed:tomcat-embed-websocket:11.0.27",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-tomcat:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-http-converter:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-webmvc:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-servlet:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-webmvc:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-validation:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-validation:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apache.tomcat.embed:tomcat-embed-el:11.0.27",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.hibernate.validator:hibernate-validator:9.0.2.Final",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.validation:jakarta.validation-api:3.1.1",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.jboss.logging:jboss-logging:3.6.3.Final",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License 2.0",
+          "url": "https://repository.jboss.org/licenses/apache-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.fasterxml:classmate:1.7.3",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-data-jpa:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-jdbc:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.zaxxer:HikariCP:7.0.2",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-data-jpa:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-data-commons:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-persistence:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.data:spring-data-commons:4.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-hibernate:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-jpa:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.persistence:jakarta.persistence-api:3.2.0",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v. 2.0",
+          "url": "http://www.eclipse.org/legal/epl-2.0"
+        },
+        {
+          "name": "Eclipse Distribution License v. 1.0",
+          "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.hibernate.orm:hibernate-core:7.2.25.Final",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.transaction:jakarta.transaction-api:2.0.1",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "EPL 2.0",
+          "url": "http://www.eclipse.org/legal/epl-2.0"
+        },
+        {
+          "name": "GPL2 w/ CPE",
+          "url": "https://www.gnu.org/software/classpath/license.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.hibernate.models:hibernate-models:1.0.1",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License Version 2.0",
+          "url": "http://www.apache.org/licenses/"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.glassfish.jaxb:jaxb-runtime:4.0.9",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.glassfish.jaxb:jaxb-core:4.0.9",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.eclipse.angus:angus-activation:2.0.3",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.glassfish.jaxb:txw2:4.0.9",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.sun.istack:istack-commons-runtime:4.1.2",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.inject:jakarta.inject-api:2.0.1",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-orm:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.data:spring-data-jpa:4.0.8",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-tx:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.antlr:antlr4-runtime:4.13.2",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-aspects:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-jdbc:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-sql:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-transaction:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework:spring-jdbc:7.0.10",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.postgresql:postgresql:42.7.14",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "BSD-2-Clause",
+          "url": "https://jdbc.postgresql.org/about/license.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.checkerframework:checker-qual:3.55.1",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The MIT License",
+          "url": "https://opensource.org/licenses/MIT"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-flyway:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-flyway:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.flywaydb:flyway-database-postgresql:11.14.1",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.flywaydb:flyway-core:11.14.1",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-databind:2.21.7",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-annotations:2.21",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.fasterxml.jackson.core:jackson-core:2.21.7",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-webmvc-test:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-jackson-test:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-starter-test:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-test:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-test-autoconfigure:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.jayway.jsonpath:json-path:2.10.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.xml.bind:jakarta.xml.bind-api:4.0.5",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "jakarta.activation:jakarta.activation-api:2.1.4",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "EDL 1.0",
+          "url": "http://www.eclipse.org/org/documents/edl-v10.php"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "net.minidev:json-smart:2.6.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "net.minidev:accessors-smart:2.6.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.ow2.asm:asm:9.7.1",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://asm.ow2.io/license.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.assertj:assertj-core:3.27.7",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "net.bytebuddy:byte-buddy:1.17.8",
+      "scope": "runtime",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.awaitility:awaitility:4.3.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.hamcrest:hamcrest:3.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://raw.githubusercontent.com/hamcrest/JavaHamcrest/master/LICENSE"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-api:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.opentest4j:opentest4j:1.3.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-commons:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.apiguardian:apiguardian-api:1.1.2",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-params:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-engine:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.junit.platform:junit-platform-engine:6.0.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Eclipse Public License v2.0",
+          "url": "https://www.eclipse.org/legal/epl-v20.html"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.mockito:mockito-core:5.20.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "MIT",
+          "url": "https://opensource.org/licenses/MIT"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "net.bytebuddy:byte-buddy-agent:1.17.8",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.objenesis:objenesis:3.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.mockito:mockito-junit-jupiter:5.20.0",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "MIT",
+          "url": "https://opensource.org/licenses/MIT"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.skyscreamer:jsonassert:1.5.3",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "com.vaadin.external.google:android-json:0.0.20131108.vaadin1",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.xmlunit:xmlunit-core:2.10.4",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-webmvc-test:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-web-server:4.0.9",
+      "scope": "compile",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    },
+    {
+      "coordinate": "org.springframework.boot:spring-boot-resttestclient:4.0.9",
+      "scope": "test",
+      "pomPresent": true,
+      "directPomLicenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0"
+        }
+      ],
+      "inheritedLicensesResolved": false
+    }
+  ],
+  "pythonRequirements": [
+    "annotated-doc==0.0.5",
+    "annotated-types==0.8.0",
+    "anyio==4.15.1",
+    "certifi==2026.10.23",
+    "click==8.5.0",
+    "cloudpickle==3.1.2",
+    "fastapi==0.162.0",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httpx==0.28.1",
+    "idna==3.20",
+    "iniconfig==2.3.1",
+    "joblib==1.6.0",
+    "narwhals==2.27.1",
+    "numpy==2.5.4",
+    "opentelemetry-api==1.45.1",
+    "packaging==26.3",
+    "pluggy==1.7.0",
+    "pydantic==2.14.1",
+    "pydantic_core==2.50.1",
+    "Pygments==2.21.0",
+    "pytest==9.1.1",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "starlette==1.10.0",
+    "threadpoolctl==3.7.0",
+    "typing-inspection==0.4.4",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.54.0"
+  ],
+  "gaps": [
+    "Maven inherited licence declarations and all NOTICE texts not fully resolved",
+    "Python transitive distribution rights not fully inventoried",
+    "Container OS and bundled native library source/notice obligations require artifact-specific review",
+    "Owner logo rights/third-party contributions not independently established"
+  ],
+  "distributionAttention": [
+    "LGPL-3.0-or-later and compound LGPL declarations in optional native image packages",
+    "MPL-2.0 file-level obligations",
+    "Third-party data and map attribution are independent of application licence"
+  ]
+}

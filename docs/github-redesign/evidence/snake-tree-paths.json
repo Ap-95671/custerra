@@ -1,0 +1,10 @@
+[
+  "action.yml",
+  "packages/action/github-action.ts",
+  "packages/action/index.ts",
+  "packages/github-user-contribution-service/index.ts",
+  "packages/github-user-contribution/__tests__/getGithubUserContribution.spec.ts",
+  "packages/github-user-contribution/fetchContributionHtml.ts",
+  "packages/github-user-contribution/index.ts",
+  "svg-only/action.yml"
+]

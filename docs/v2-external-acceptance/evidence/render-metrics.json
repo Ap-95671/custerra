@@ -1,0 +1,64 @@
+{
+  "resourceId": "srv-dbfpbta9lscs73dv8dr0",
+  "scope": "EXISTING_OLD_DEMO_CONTROL_PLANE_SAMPLE_NOT_NEW_CANDIDATE_UPTIME",
+  "metrics": [
+    {
+      "type": "cpu_limit",
+      "data": [
+        {
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-11-01T13:30:13.002Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-11-01T13:40:13.002Z",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_limit",
+      "data": [
+        {
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-11-01T13:30:13.219Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-11-01T13:40:13.219Z",
+              "value": 536870900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cpu_usage",
+      "data": []
+    },
+    {
+      "type": "memory_usage",
+      "data": [
+        {
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-11-01T13:30:13.869Z",
+              "value": 373805060
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "http_latency",
+      "data": []
+    }
+  ]
+}

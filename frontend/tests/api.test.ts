@@ -32,7 +32,7 @@ test('provider failure is explicit', async () => {
 });
 test('unreachable API reports connectivity rather than no observations', async () => {
   vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('failed')));
-  await expect(getNearby(query, new AbortController().signal)).rejects.toThrow('Cannot reach');
+  await expect(getNearby(query, new AbortController().signal)).rejects.toThrow('Could not connect');
 });
 
 test('weather uses coordinates only and identifies its own provider errors', async () => {

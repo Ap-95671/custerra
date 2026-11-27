@@ -1,0 +1,9 @@
+{
+  "executedAt": "2026-11-01T13:28:57.272076Z",
+  "nonemptyRowParsingVerified": true,
+  "normalizedRows": 42,
+  "truncated": false,
+  "scope": "ONE_BOUNDED_PUBLIC_CALIFORNIA_QUERY_NO_RETRIES",
+  "coordinateAndSourceContract": true,
+  "coverage": "COMPLETE"
+}

@@ -20,11 +20,8 @@ export default function RouteMap({ route, areaExposure, selectedSegment, onSelec
 
       const line = L.polyline(points, { color: '#80a99d', weight: 4, className: 'planned-route-line' }).addTo(map);
       map.fitBounds(line.getBounds(), { padding: [25, 25], maxZoom: 14, animate: false });
-      const path = line.getElement();
-      path?.setAttribute('pathLength', '1');
-      path?.setAttribute('data-draw', '');
-      L.circleMarker(points[0], { radius: 7, color: '#123b36' }).addTo(map).bindTooltip('From · snapped road position');
-      L.circleMarker(points[points.length - 1], { radius: 7, color: '#123b36' }).addTo(map).bindTooltip('To · snapped road position');
+      L.circleMarker(points[0], { radius: 7, color: '#123b36' }).addTo(map).bindTooltip('Start on the road network');
+      L.circleMarker(points[points.length - 1], { radius: 7, color: '#123b36' }).addTo(map).bindTooltip('Destination on the road network');
       const segments = new Set(route.assessment?.matches.map(match => match.segmentIndex) ?? []);
       for (const index of segments) if (index < points.length - 1) L.polyline([points[index], points[index + 1]], { color: '#d5956d', weight: 7 }).addTo(map).bindTooltip(`Evidence near segment ${index + 1}`).on('click',()=>selectRef.current?.(index));
       for (const match of route.assessment?.matches ?? []) {

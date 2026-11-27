@@ -1,0 +1,16 @@
+{
+  "executedAt": "2026-11-01T13:28:58.039551+00:00",
+  "sourceUrl": "https://www.gdacs.org/xml/rss.xml",
+  "captureSha256": "ed5fdf580fa42b4d1bf916967d9ae491ba0895619fdc286a71e1cd6ce367c63a",
+  "captureBytes": 773146,
+  "feedItems": 252,
+  "normalizedRows": 243,
+  "rejectedOrUnsupportedRows": 9,
+  "coverage": "PARTIAL",
+  "nonemptyLiveMapperParsing": "PASS",
+  "httpsEvidenceLinks": "PASS",
+  "legacyReportNormalization": "KNOWN_GDACS_REPORT_HTTP_CITATION_TO_HTTPS_NO_HTTP_FETCH",
+  "targetedTestsPassed": 18,
+  "targetedTestsFailed": 0,
+  "additionalProviderFetchesDuringFixValidation": 0
+}

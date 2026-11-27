@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-01",
+  "environment": "https://custerra-v2-staging.onrender.com",
+  "browser": "Codex in-app browser",
+  "scope": "ACTUAL_BROWSER_PUBLIC_COORDINATES_SYNTHETIC_ACCOUNT",
+  "location": {
+    "publicTestLocation": "San Francisco",
+    "usgsObservationsDisplayed": 26,
+    "firms": "NOT_CONFIGURED",
+    "gdacs": "PROVIDER_BUSY_AT_OBSERVATION",
+    "weather": "UNAVAILABLE_UPSTREAM_502",
+    "coverage": "PARTIAL",
+    "overallRisk": "UNKNOWN",
+    "screenshot": "staging-location.jpg"
+  },
+  "route": {
+    "publicTestPlaces": [
+      "Berlin",
+      "Potsdam"
+    ],
+    "provider": "OSRM / OpenStreetMap",
+    "savedStatus": "PLANNED",
+    "savedVertices": 906,
+    "distanceKmDisplayed": 36,
+    "durationMinutesDisplayed": 40,
+    "exposure": "UNKNOWN"
+  },
+  "offline": {
+    "savedCopyCount": 1,
+    "verticesDisplayed": 906,
+    "savedAt": "2026-11-01T17:46:58.090Z",
+    "expiresAt": "2026-11-08T17:46:58.090Z",
+    "viewerReadable": true,
+    "networkDisconnected": false,
+    "copiesAfterSignOut": 0,
+    "storageAfterSignOutKiB": 0,
+    "screenshot": "staging-offline.jpg",
+    "cleanupScreenshot": "staging-offline-cleared.jpg",
+    "elapsedExpiryTested": false
+  },
+  "realLocationPermissionGranted": false,
+  "realPushSent": false,
+  "productionDataAccessed": false,
+  "result": "PASS_WITH_STATED_LIMITATIONS"
+}

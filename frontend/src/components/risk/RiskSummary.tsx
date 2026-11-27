@@ -1,19 +1,76 @@
-import type { Risk } from '../../types/hazard';
-import { safeSourceUrl } from '../../types/hazard';
+import { coverageLabel, displayLabel, reportedLabel } from '../../lib/utils/displayLabels';
+import { safeSourceUrl, type Nearby, type Risk } from '../../types/hazard';
 import type { Result } from '../../hooks/useLocationAssessment';
 import { formatTimestamp as time } from '../../lib/utils/dateUtils';
-export default function RiskSummary({ risk, hasQuery, onRetry }: { risk: Result<Risk>; hasQuery: boolean; onRetry: () => void }) {
-  const earthquake = risk.data?.hazards.find(h => h.hazardType === 'EARTHQUAKE');
-  return (        <aside className="risk-panel" aria-label="Risk summary"><p className="eyebrow">02 — LOCATION CONTEXT</p><h2>What the evidence says</h2>
-          <div className="overall"><span>Overall location risk</span><strong>{risk.data?.overallRisk ?? 'UNKNOWN'}</strong><p>{risk.data?.explanation ?? "Available observations cannot establish overall risk or travel safety."}</p></div>
-          {risk.loading && <p role="status" className="loading">Assessing recent activity…</p>}
-          {risk.error && <div role="alert" className="error">{risk.error}<button onClick={() => onRetry()}>Retry assessment</button></div>}
-          {!hasQuery && <p className="muted">Choose a location to see hazard-specific activity and source evidence.</p>}
-          {earthquake && <div className="activity"><div className="section-heading"><h3>Earthquake activity</h3><span className="tag">EXPERIMENTAL</span></div><div className="score"><strong>{earthquake.score ?? '—'}<small>{earthquake.score !== null ? '/100' : ''}</small></strong><span>{earthquake.riskLevel}<small>Confidence: {earthquake.confidence.toLowerCase()}</small></span></div><p>{earthquake.explanation}</p><details><summary>How this assessment was made</summary><p>Version: {earthquake.modelVersion}</p><p>Each event combines magnitude, distance and age. The largest contribution determines the indicator. This is not a probability or forecast.</p>{earthquake.factors.length === 0 && <p>No scorable evidence. Unknown does not mean safe.</p>}<ul className="factors">{earthquake.factors.map((factor, i) => <li key={`${factor.source}:${factor.externalId}:${i}`}><a href={safeSourceUrl(factor.sourceUrl)} target="_blank" rel="noreferrer">{factor.source} · {factor.externalId} ↗</a><span>M {factor.magnitude ?? 'unknown'} · {factor.distanceKm.toFixed(1)} km · {factor.ageHours.toFixed(1)} h</span><span>Contribution: {factor.contribution ?? 'unknown'}</span></li>)}</ul></details><small className="timestamp">Assessed {time(risk.data!.assessedAt)}</small></div>}
-          {risk.data?.hazards.filter(h => h.hazardType !== 'EARTHQUAKE' && h.scope !== 'NOT_ASSESSED').map(h => <div className="activity" key={h.hazardType}><h3>{h.hazardType === 'WILDFIRE' ? 'Thermal detection proximity' : h.hazardType}</h3><span className="tag">EXPERIMENTAL</span><p className="hazard-score"><strong>{h.score ?? '—'}{h.score !== null ? '/100' : ''}</strong> · {h.riskLevel} · Confidence: {h.confidence}</p><p>{h.explanation}</p><details><summary>Evidence and limitations</summary><p>Version: {h.modelVersion}</p><ul>{h.factors.map(f => <li key={`${f.source}:${f.externalId}`}><a href={safeSourceUrl(f.sourceUrl)}>{f.source} · {f.externalId}</a><p>{f.distanceKm.toFixed(1)} km · {f.ageHours.toFixed(1)} h · contribution {f.contribution ?? 'unknown'}</p><p>{f.explanation}</p></li>)}</ul><ul>{h.limitations.map(note => <li key={note}>{note}</li>)}</ul></details>{h.environmentalContext?.map(f => <p key={f.code}>{f.source} modeled wind: {f.value} {f.unit} · valid {time(f.validAt)}. {f.explanation}</p>)}</div>)}
-          {risk.data?.dominantHazards && <p>Highest available indicator category: {risk.data.dominantHazards.join(', ') || 'None scorable'}. Unknown hazard categories are not included as zero.</p>}
-          {risk.data?.providerStatuses && <details><summary>Assessment source coverage</summary><ul>{risk.data.providerStatuses.map(s => <li key={s.provider}>{s.provider}: {s.coverageStatus}</li>)}</ul><p>Weather context: {risk.data.weatherStatus ?? 'UNKNOWN'}</p></details>}
-          {risk.data?.sourceResultsTruncated && <p className="notice">One or more sources were truncated. Affected hazard indicators are withheld.</p>}
-          <div className="unassessed"><h3>Coverage gaps</h3><p>Flood, landslide, cyclone and other uncalibrated hazard risk models remain UNKNOWN. Official source alerts are a separate evidence layer. Thermal proximity is not confirmed wildfire risk. Geographical relevance is unknown.</p></div>
-        </aside>);
+
+type Indicator = Risk['hazards'][number];
+
+function missingIndicatorReason(indicator: Indicator) {
+  const limits = indicator.limitations;
+  if (limits.includes('TRUNCATED_SOURCE_RESULTS')) return 'The source reached its result limit, so there’s no activity score for this search.';
+  if (limits.includes('INCOMPLETE_SOURCE_QUERY') || limits.includes('INCOMPLETE_FIRMS_QUERY')) {
+    return 'The reporting source returned incomplete data. Try again or check source coverage.';
+  }
+  if (limits.includes('LOW_OR_UNKNOWN_DETECTION_CONFIDENCE')) return 'Some detections lack the confidence required for this indicator.';
+  if (limits.includes('MISSING_OR_INVALID_MAGNITUDE') || limits.includes('INVALID_EVIDENCE')) {
+    return 'Some observations are missing measurements needed to calculate this indicator.';
+  }
+  if (limits.includes('NO_SCORABLE_OBSERVATIONS')) return 'No eligible observations in this area and time window. Try expanding the radius or date range.';
+  return 'There isn’t enough usable data to calculate this indicator.';
+}
+
+function ActivityIndicator({ indicator, assessedAt }: { indicator: Indicator; assessedAt: string }) {
+  const isEarthquake = indicator.hazardType === 'EARTHQUAKE';
+  const confidence = reportedLabel(indicator.confidence);
+
+  return <section className="activity">
+    <div className="section-heading">
+      <h3>{isEarthquake ? 'Earthquake activity' : indicator.hazardType === 'WILDFIRE' ? 'Thermal detection proximity' : displayLabel(indicator.hazardType)}</h3>
+      <span className="tag">Experimental</span>
+    </div>
+    {indicator.score === null ? <p>{missingIndicatorReason(indicator)}</p> : <>
+      <div className="score hazard-score"><strong>{indicator.score}<small>/100</small></strong><span>{reportedLabel(indicator.riskLevel)}{confidence && <small>Confidence: {confidence}</small>}</span></div>
+      <p>{indicator.explanation}</p>
+    </>}
+    {indicator.factors.length > 0 && <details>
+      <summary>Observations used ({indicator.factors.length})</summary>
+      <p>{isEarthquake ? 'Contributions reflect magnitude, distance and how recently each earthquake occurred.' : 'Contributions reflect distance and how recently each detection occurred.'} The highest contribution determines the indicator.</p>
+      <ul className="factors">{indicator.factors.map(factor => <li key={`${factor.source}:${factor.externalId}`}>
+        <a href={safeSourceUrl(factor.sourceUrl)} target="_blank" rel="noreferrer">{factor.source} report</a>
+        <span>{factor.magnitude !== null && `M ${factor.magnitude} · `}{factor.distanceKm.toFixed(1)} km · {factor.ageHours.toFixed(1)} h ago</span>
+        {factor.contribution !== null && <span>Contribution: {factor.contribution}</span>}
+      </li>)}</ul>
+    </details>}
+    {indicator.environmentalContext?.map(factor => <p key={factor.code}>{factor.source === 'OPEN_METEO' ? 'Open-Meteo' : factor.source} modeled wind: {factor.value} {factor.unit} · valid {time(factor.validAt)}. {factor.explanation}</p>)}
+    <small className="timestamp">Checked {time(assessedAt)}</small>
+  </section>;
+}
+
+export default function RiskSummary({ risk, hazards, hasQuery, onRetry }: {
+  risk: Result<Risk>; hazards: Result<Nearby>; hasQuery: boolean; onRetry: () => void;
+}) {
+  const nearby = hazards.data;
+  const count = nearby?.items.length ?? 0;
+  const indicators = risk.data?.hazards.filter(indicator => indicator.scope !== 'NOT_ASSESSED');
+
+  return <section className="risk-panel" aria-label="Risk summary">
+    <h2>Location overview</h2>
+    {!hasQuery && <p>Choose a point on the map or search for a place to see reports nearby.</p>}
+    {nearby && (count > 0 || nearby.coverageStatus !== 'UNAVAILABLE') && <div className="overall">
+      <strong>{count === 0 ? 'No matching reports' : `${count} nearby ${count === 1 ? 'report' : 'reports'}`}</strong>
+      <p>Source coverage: {coverageLabel(nearby.coverageStatus)}. <a href="#nearby-hazards">View reports and sources</a></p>
+    </div>}
+    {nearby?.coverageStatus === 'UNAVAILABLE' && <p>Nearby reports could not be retrieved. <a href="#nearby-hazards">Check sources and retry</a>.</p>}
+    {hazards.error && <p><a href="#nearby-hazards">Nearby reports could not load</a>.</p>}
+    {risk.loading && <p role="status" className="loading">Assessing recent activity…</p>}
+    {risk.error && <div role="alert" className="error"><p>Activity indicators couldn’t load. {risk.error}</p><button onClick={onRetry}>Retry assessment</button></div>}
+    {indicators?.map(indicator => <ActivityIndicator key={indicator.hazardType} indicator={indicator} assessedAt={risk.data!.assessedAt}/>)}
+    {risk.data?.providerStatuses?.length ? <details>
+      <summary>Activity indicator source coverage</summary>
+      <ul>{risk.data.providerStatuses.map(source => <li key={source.provider}>{source.provider}: {coverageLabel(source.coverageStatus)}</li>)}</ul>
+      {risk.data.weatherStatus && <p>Weather context: {coverageLabel(risk.data.weatherStatus)}</p>}
+    </details> : null}
+    {risk.data?.sourceResultsTruncated && <p className="notice">One or more sources reached their result limit. Affected indicators are withheld.</p>}
+    {hasQuery && <p className="scope-note">Custerra doesn’t rate overall travel safety. Use these reports and follow official local guidance.</p>}
+  </section>;
 }

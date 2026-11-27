@@ -1,0 +1,20 @@
+{
+  "reviewedOn": "2026-11-25",
+  "contacts": [
+    {"country": "India", "number": "112", "agency": "Ministry of Home Affairs", "source": "https://www.mha.gov.in/emergency-response-support-system-erss"},
+    {"country": "United States", "number": "911", "agency": "National 911 Program", "source": "https://www.911.gov/calling-911/"},
+    {"country": "Australia", "number": "000", "agency": "Triple Zero · Australian Government", "source": "https://www.infrastructure.gov.au/media-communications/phone/triple-zero"},
+    {"country": "European Union", "number": "112", "agency": "European Commission", "source": "https://digital-strategy.ec.europa.eu/en/policies/112"},
+    {"country": "New Zealand", "number": "111", "agency": "New Zealand Police", "source": "https://www.police.govt.nz/call-111"},
+    {"country": "United Kingdom", "number": "999", "agency": "GOV.UK", "source": "https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers"}
+  ],
+  "guidance": [
+    {"hazard": "Flood", "action": "Stay out of floodwater on foot and in a vehicle. Turn back at flooded roads and obey road barriers.", "agency": "National Weather Service", "source": "https://www.weather.gov/safety/flood-turn-around-dont-drown"},
+    {"hazard": "Earthquake", "action": "If you are indoors when shaking starts, drop, take cover under a sturdy table or desk if available, and hold on until the shaking stops.", "agency": "U.S. Geological Survey", "source": "https://www.usgs.gov/faqs/what-should-i-do-during-earthquake"},
+    {"hazard": "Wildfire", "action": "Follow local evacuation instructions. If officials order you to leave, go immediately.", "agency": "National Weather Service", "source": "https://www.weather.gov/safety/wildfire-set"},
+    {"hazard": "Tsunami", "action": "In a low-lying coastal area, a strong or long earthquake can be a natural tsunami warning. Protect yourself during shaking, then move to higher ground or inland as soon as you can safely move.", "agency": "National Weather Service", "source": "https://www.weather.gov/safety/tsunami-during"},
+    {"hazard": "Tornado", "action": "If a tornado warning covers your location, go to a basement or safe room. If neither is available, use an interior room on the lowest floor and stay away from windows.", "agency": "National Weather Service", "source": "https://www.weather.gov/safety/tornado-during"},
+    {"hazard": "Extreme heat", "action": "Stay in an air-conditioned space during extreme heat if possible. Reschedule strenuous outdoor activities and check on people who need help staying cool.", "agency": "National Weather Service", "source": "https://www.weather.gov/safety/heat-ww"},
+    {"hazard": "Tropical cyclone", "action": "Follow local evacuation orders promptly. Stay away from floodwater and damaged roads or bridges, and return to an evacuated area when officials say it is safe.", "agency": "National Weather Service", "source": "https://www.weather.gov/mhx/hurricaneprep"}
+  ]
+}

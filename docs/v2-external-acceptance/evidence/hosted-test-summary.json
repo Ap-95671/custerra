@@ -1,0 +1,35 @@
+{
+  "executedDate": "2026-11-01",
+  "commit": "bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+  "workflowRun": 41314501249,
+  "overall": "failure",
+  "backend": {
+    "discovered": 207,
+    "passed": 204,
+    "failed": 0,
+    "skipped": 3
+  },
+  "frontendUnit": {
+    "passed": 27,
+    "failed": 0
+  },
+  "chromiumBrowser": {
+    "passed": 26,
+    "failed": 0
+  },
+  "research": {
+    "passed": 5,
+    "failed": 0,
+    "warnings": 1
+  },
+  "scriptTests": {
+    "passed": 8,
+    "failed": 0
+  },
+  "sourceSecretFindings": 0,
+  "provenance": "Backend JUnit artifact; hosted job logs for frontend/research/script counts. Opt-in FIRMS/GDACS/real-Web-Push checks skipped; bounded provider probes recorded separately.",
+  "isolatedRuntimeToolChecks": {
+    "passed": 3,
+    "failed": 0
+  }
+}

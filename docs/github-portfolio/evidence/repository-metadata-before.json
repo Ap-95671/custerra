@@ -1,0 +1,30 @@
+{
+  "custerra": {
+    "description": "Multi-hazard evidence, route exposure and journey monitoring prototype.",
+    "homepage": null,
+    "topics": [],
+    "visibility": "private",
+    "default_branch": "main"
+  },
+  "abhiai-backend": {
+    "description": null,
+    "homepage": null,
+    "topics": [],
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "abhiai-frontend": {
+    "description": "AbhiAI Next.js frontend",
+    "homepage": "https://abhiai-frontend.vercel.app",
+    "topics": [],
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "atomic-model": {
+    "description": "A Python-based atomic model simulator with particle visualization and basic physics calculations.",
+    "homepage": null,
+    "topics": [],
+    "visibility": "public",
+    "default_branch": "main"
+  }
+}

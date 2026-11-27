@@ -1,0 +1,166 @@
+{
+  "documentationHead": "a04994641e9bf555009e62dfaa74ea0b523ffbc3",
+  "documentationBase": "8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+  "releaseCandidateHead": "7093d1de6ca3bb7c8e87e919812e01fdec6cd0af",
+  "applicationBaseline": "9d044676b7abda01b68024ba9b12aadc9e323596",
+  "applicationCodeChanged": false,
+  "workflowFilesChangedInCusterra": false,
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6a1adc995fa5ef0246d66de763377c22ea0dddc206c182ac923f8b425f7ddfe5"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "sha256": "4b2ee298d9d73aef90032e8c22e710fb222fd651d71c1bcaf8666acf15524499"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "sha256": "1f103c6a9dd07cd13a9a6f17ace6b813f47747eb9cb7e00488cb2073caaf91bb"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/documentation.yml",
+      "sha256": "c54c34123ffdc9535c6081223078311dffbda4db4bad6236094f699cec0c9c16"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "sha256": "f351fb4fb327f0c3aabd141e1c03143e5101d0fd96ec1edb2884a9afe02f74c4"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/research_proposal.yml",
+      "sha256": "5bc7de2e2505124a878ce96e403846c2536bb141e92052c262456945e0664764"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "sha256": "547550f9ba552d6fada652508936af9aeb192dee62696b01e6c6645cd2859e5f"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "bbfafc4f67920d599705fa830f747768d521c2277ceaf26b6f4eabb110ed66c3"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "2d1395afe81792d64ca0b2354c407c259e918228dfadde7aeb00751508a4a23b"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "8519ac45da1f0d8db8396c897b02092c16731bdc05fc1c992f8f92d4cdbf2a3d"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "c119d93894bf6bd224eb9e727d1f4e71dc6bdebcdb235b0abbd007e35957d957"
+    },
+    {
+      "path": "docs/assets/custerra-banner.svg",
+      "sha256": "fbebd4b3356b6e7df9c42025295011b7569929efa367550ab82d702c73ea042c"
+    },
+    {
+      "path": "docs/assets/custerra-logo.jpg",
+      "sha256": "9eb6adaa1a4d9bd1e8b74558606e511ab205b59ffc829687fa5d49afea98abaa"
+    },
+    {
+      "path": "docs/assets/icons/docker.svg",
+      "sha256": "79f0bcfd433e5d6d1ddac698e9f75ae4535f4ca396f01182e6ef6108ffb26694"
+    },
+    {
+      "path": "docs/assets/icons/fastapi.svg",
+      "sha256": "15cb2a5b233a30c0566ada46647046c8ab852c8d12ed309b4d5c46f60c88024e"
+    },
+    {
+      "path": "docs/assets/icons/githubactions.svg",
+      "sha256": "271a702d0a9aed41e6c1660bf3e62306e0d385f0820718f5035c5cfd07297bf7"
+    },
+    {
+      "path": "docs/assets/icons/java.svg",
+      "sha256": "ac0e5915edc0c023624f80ee0f7f8ab48521b0d162d8e0d7862549f1b50d5141"
+    },
+    {
+      "path": "docs/assets/icons/maven.svg",
+      "sha256": "ca80387020b276656af6be30ba18051d944160b33ff48ab31368c1282b8103af"
+    },
+    {
+      "path": "docs/assets/icons/nextjs.svg",
+      "sha256": "88cadf0d6b6d545a69eec15253cefb3b873dc9dc962f29e27ff2ef730c60738d"
+    },
+    {
+      "path": "docs/assets/icons/numpy.svg",
+      "sha256": "ab59b052dcbfe303e49984b304cb3648fdd57b592cd67bd6385dbd9340b17130"
+    },
+    {
+      "path": "docs/assets/icons/postgresql.svg",
+      "sha256": "52c56025594062f401f1c430ce4fac4503b6d5c5021063ff9fc39f0e28c08537"
+    },
+    {
+      "path": "docs/assets/icons/python.svg",
+      "sha256": "27e4ec13b11f3e15394dae523e1b0f81b8e7b64b6d525414f0fbab13122d11d8"
+    },
+    {
+      "path": "docs/assets/icons/react.svg",
+      "sha256": "489f075414c2f64247161f03711cbc65d76b8e66088e02c18e7d1c7a93b2eaee"
+    },
+    {
+      "path": "docs/assets/icons/scikitlearn.svg",
+      "sha256": "c90f799d6c5a48037f95762a8e211e1d5c3c0aee15313603dbf70fcbcec8c4a4"
+    },
+    {
+      "path": "docs/assets/icons/spring.svg",
+      "sha256": "8a81243a1f857174f41cbb6d7dcb78bbc2f5d7aca340983f637215256c212bfe"
+    },
+    {
+      "path": "docs/assets/icons/typescript.svg",
+      "sha256": "1e36ea931b90078466ad8ad00a389265760f5ab2497aa8d5d5d65cc0dcce045a"
+    },
+    {
+      "path": "docs/assets/licenses/devicon-MIT.txt",
+      "sha256": "121194741d4a915b9f5890fdd6dd95121f9b1f816517c792358d72d7c838d664"
+    },
+    {
+      "path": "docs/assets/screenshots/README.md",
+      "sha256": "d4491ef301d0ba45e5ab19d3bd142eed5ab746313ca30d686cc3c51d41ccd106"
+    },
+    {
+      "path": "docs/assets/screenshots/driving-route.jpg",
+      "sha256": "1fed67879eec007c1806ea0091afbbc3721354e64b4045bfd247bb42e1f889df"
+    },
+    {
+      "path": "docs/assets/screenshots/location-explorer.jpg",
+      "sha256": "d98c696c52b0c9967ef78ccd62d15bb7a97fecefcde48e7d2eb67185bde8aa06"
+    },
+    {
+      "path": "docs/assets/screenshots/offline-copy.jpg",
+      "sha256": "05618f81c10080cf09eb38572fb6eb075b7023c29019a479cd1b05f1bb1ef0a8"
+    },
+    {
+      "path": "docs/assets/status-candidate.svg",
+      "sha256": "eb3ef5fb22874990a332688cfb38e980fb2055c798c7826904c182bd8388a4b8"
+    },
+    {
+      "path": "docs/assets/status-evidence.svg",
+      "sha256": "d196095d68c4a5be1b9e45d814dc47a7312e01208e2ad28ec78d53debb6af241"
+    },
+    {
+      "path": "docs/assets/status-license.svg",
+      "sha256": "8c5311f7ca691a80dcb7f4f85ee601c7921ecd638f3c991fc8ae6587db3ab65a"
+    },
+    {
+      "path": "docs/getting-started.md",
+      "sha256": "ab320ba05c6c7a3a0400dd2937a70d443f9d29819174334a9436369de00da7fa"
+    },
+    {
+      "path": "docs/limitations.md",
+      "sha256": "a590177759632bb563bbcf9649a9b89566cc10053089a1afe06ff2203ccba9a5"
+    },
+    {
+      "path": "docs/overview.md",
+      "sha256": "74bfb4128a140c5fd800117b3b1efc5dcba1d0ea3a53f88043eee62eb29f1294"
+    },
+    {
+      "path": "docs/public-release-checklist.md",
+      "sha256": "e0d2748c392f13aaf194f69260fa17211a8864e71104161893790ad989769156"
+    },
+    {
+      "path": "docs/verification.md",
+      "sha256": "e37e9ce9d33b6e73093fd62903d752b38d95175a8201276d13f775c75fa59438"
+    }
+  ]
+}

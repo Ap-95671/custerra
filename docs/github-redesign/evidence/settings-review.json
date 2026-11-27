@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-02",
+  "repositoryVisibility": {
+    "abhiai-backend": "public",
+    "abhiai-frontend": "public",
+    "Ap-95671": "public",
+    "atomic-model": "public",
+    "custerra": "private",
+    "hello": "private",
+    "web-design": "private"
+  },
+  "settingsReadOnly": {
+    "privateReporting": {
+      "httpStatus": 404,
+      "data": {}
+    },
+    "mainProtection": {
+      "httpStatus": 403,
+      "data": {
+        "protectionObservation": "UNVERIFIED_HTTP_403"
+      }
+    },
+    "actionsPermissions": {
+      "httpStatus": 200,
+      "data": {
+        "default_workflow_permissions": "read",
+        "can_approve_pull_request_reviews": false
+      }
+    },
+    "profileRun": {
+      "httpStatus": 200,
+      "data": {
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/Ap-95671/Ap-95671/actions/runs/41373102245",
+        "head_sha": "8333b4122f2fefdce2085ee97b09ec1e87af5b41"
+      }
+    }
+  },
+  "settingsChanged": false,
+  "otherPrivateRepositoriesPublished": false,
+  "paidFeatureEnabled": false
+}

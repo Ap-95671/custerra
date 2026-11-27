@@ -26,7 +26,7 @@ test('registration, session navigation and logout clear private views and offlin
   await page.getByRole('button', { name: 'Sign out', exact: true }).click();
   await expect(page.getByText('Signed out. Local journey copies removed.', { exact: true })).toBeVisible();
   await page.goto('/routes');
-  await expect(page.getByRole('heading', { name: 'Keep your saved evidence private.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Sign in to continue' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('custerra.journey-copies.v1'))).toBeNull();
   await expect(page.getByRole('heading', { name: 'Saved journeys', exact: true })).toHaveCount(0);
   expect(writes).toEqual(['/api/v1/auth/register', '/api/v1/auth/login', '/api/v1/auth/logout']);

@@ -8,6 +8,9 @@ import com.nci.backend.hazard.service.GeoDistance;
 import com.nci.backend.hazard.model.HazardType;
 @Service
 public class HistoryService {
+    private static final int PAGE_SIZE = 20;
+    public record Summary(UUID id, HistoryQuery query, Instant fetchedAt, int eventCount, boolean truncated) {}
+    public record Page(List<Summary> snapshots, boolean hasNext) {}
     private final HistoricalProvider provider;
     private final HistoryRepository repository;
     private final GeoDistance distance;
@@ -42,5 +45,11 @@ public class HistoryService {
     }
     public HistorySnapshot get(UUID id) {
         return repository.find(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+    }
+
+    public Page recent(int page) {
+        if (page < 0 || page > 1000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        var snapshots = repository.recent(page * PAGE_SIZE, PAGE_SIZE + 1);
+        return new Page(snapshots.stream().limit(PAGE_SIZE).toList(), page < 1000 && snapshots.size() > PAGE_SIZE);
     }
 }

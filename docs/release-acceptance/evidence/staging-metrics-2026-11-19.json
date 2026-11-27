@@ -1,0 +1,161 @@
+{
+  "resourceId": "srv-dbjnfis9v7es73akgs50",
+  "timeRange": {
+    "start": "2026-11-19T00:23:00.502Z",
+    "end": "2026-11-19T00:38:00.502Z"
+  },
+  "metrics": [
+    {
+      "type": "cpu_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "instance",
+              "value": "srv-dbjnfis9v7es73akgs50-vtmdz"
+            },
+            {
+              "field": "service",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-11-19T00:36:00.502Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-11-19T00:37:00.502Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-11-19T00:38:00.502Z",
+              "value": 0.0074126166
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_usage",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "service",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "instance",
+              "value": "srv-dbjnfis9v7es73akgs50-vtmdz"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-11-19T00:35:00.502Z",
+              "value": 115163140
+            },
+            {
+              "timestamp": "2026-11-19T00:36:00.502Z",
+              "value": 227381250
+            },
+            {
+              "timestamp": "2026-11-19T00:37:00.502Z",
+              "value": 325885950
+            },
+            {
+              "timestamp": "2026-11-19T00:38:00.502Z",
+              "value": 338833400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "cpu_limit",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "instance",
+              "value": "srv-dbjnfis9v7es73akgs50-vtmdz"
+            },
+            {
+              "field": "service",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            }
+          ],
+          "unit": "cpu",
+          "values": [
+            {
+              "timestamp": "2026-11-19T00:36:00.502Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-11-19T00:37:00.502Z",
+              "value": 0.15
+            },
+            {
+              "timestamp": "2026-11-19T00:38:00.502Z",
+              "value": 0.15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "memory_limit",
+      "data": [
+        {
+          "labels": [
+            {
+              "field": "service",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "resource",
+              "value": "srv-dbjnfis9v7es73akgs50"
+            },
+            {
+              "field": "instance",
+              "value": "srv-dbjnfis9v7es73akgs50-vtmdz"
+            }
+          ],
+          "unit": "bytes",
+          "values": [
+            {
+              "timestamp": "2026-11-19T00:36:00.502Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-11-19T00:37:00.502Z",
+              "value": 536870900
+            },
+            {
+              "timestamp": "2026-11-19T00:38:00.502Z",
+              "value": 536870900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "http_request_count",
+      "data": []
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "firstObservation": [
+    {
+      "clipPath": "inset(0px 100% 0px 0px)",
+      "opacity": "0",
+      "text": "Computer Science Undergraduate"
+    },
+    {
+      "clipPath": "inset(0px 100% 0px 0px)",
+      "opacity": "0",
+      "text": "Building full-stack applications"
+    },
+    {
+      "clipPath": "inset(0px 100% 0px 0px)",
+      "opacity": "0",
+      "text": "Exploring AI and geospatial systems"
+    },
+    {
+      "clipPath": "inset(0px 100% 0px 0px)",
+      "opacity": "0",
+      "text": "Learning through research and experiments"
+    }
+  ],
+  "laterObservation": {
+    "phrases": [
+      {
+        "clipPath": "inset(0px 100% 0px 0px)",
+        "opacity": "0",
+        "text": "Computer Science Undergraduate"
+      },
+      {
+        "clipPath": "inset(0px 100% 0px 0px)",
+        "opacity": "0",
+        "text": "Building full-stack applications"
+      },
+      {
+        "clipPath": "inset(0px 97.0588% 0px 0px)",
+        "opacity": "1",
+        "text": "Exploring AI and geospatial systems"
+      },
+      {
+        "clipPath": "inset(0px 100% 0px 0px)",
+        "opacity": "0",
+        "text": "Learning through research and experiments"
+      }
+    ],
+    "reducedMotion": false
+  },
+  "method": "Read-only browser computed style on the same public SVG loaded by GitHub"
+}

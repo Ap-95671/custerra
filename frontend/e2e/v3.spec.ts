@@ -26,23 +26,23 @@ async function fixture(page:Page) {
 }
 test('public workflow chapters support keyboard and launch a real operational route',async({page})=>{
   await fixture(page);let providers=0;page.on('request',r=>{if(r.url().includes('/hazards/')||r.url().includes('/risk/'))providers++;});
-  await page.goto('/');await page.getByRole('tab',{name:/Discover/}).focus();await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('tab',{name:/Understand/})).toHaveAttribute('aria-selected','true');
-  await page.getByRole('tab',{name:/Plan/}).click();await expect(page.getByRole('link',{name:'Plan a route',exact:true})).toHaveAttribute('href','/routes');
-  await page.getByRole('tab',{name:/Monitor/}).click();
+  await page.goto('/');await page.getByRole('tab',{name:'Hazard map'}).focus();await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('tab',{name:'Source timeline'})).toHaveAttribute('aria-selected','true');
+  await page.getByRole('tab',{name:'Route planning'}).click();await expect(page.getByRole('link',{name:'Plan a route',exact:true})).toHaveAttribute('href','/routes');
+  await page.getByRole('tab',{name:'Saved journeys'}).click();
   await expect(page.getByRole('img',{name:/An active journey in Custerra/})).toBeVisible();
   await page.keyboard.press('End');
-  await expect(page.getByRole('tab',{name:/Review/})).toHaveAttribute('aria-selected','true');
-  expect(providers).toBe(0);await page.getByRole('link',{name:'Launch application',exact:true}).click();await expect(page).toHaveURL(/\/map$/);
+  await expect(page.getByRole('tab',{name:'Earthquake history'})).toHaveAttribute('aria-selected','true');
+  expect(providers).toBe(0);await page.getByRole('link',{name:'Open app',exact:true}).click();await expect(page).toHaveURL(/\/map$/);
 });
 test('in-memory explorer evidence, layer selection and camera survive client navigation without refetch',async({page})=>{
   await fixture(page);let providers=0;page.on('request',r=>{if(/\/(hazards|risk|weather)\//.test(r.url()))providers++;});
   await page.goto('/map');await page.getByRole('button',{name:'Manali',exact:true}).click();await page.getByRole('button',{name:event.title}).click();
   const queryRadius = page.locator('.map-canvas path[stroke="#b2c8ba"]');
   await expect(queryRadius).toHaveCount(1);
-  await page.getByLabel('Fire / Thermal Anomalies',{exact:true}).uncheck();
-  expect(providers).toBe(3);await page.getByRole('link',{name:'Routes',exact:true}).click();await page.getByRole('link',{name:'Explore',exact:true}).click();
-  await expect(page.getByRole('button',{name:event.title})).toBeVisible();await expect(page.getByLabel('Fire / Thermal Anomalies',{exact:true})).not.toBeChecked();expect(providers).toBe(3);
+  await page.getByLabel('Satellite thermal detections',{exact:true}).uncheck();
+  expect(providers).toBe(3);await page.getByRole('link',{name:'Routes',exact:true}).click();await page.getByRole('link',{name:'Map',exact:true}).click();
+  await expect(page.getByRole('button',{name:event.title})).toBeVisible();await expect(page.getByLabel('Satellite thermal detections',{exact:true})).not.toBeChecked();expect(providers).toBe(3);
   await expect(queryRadius).toHaveCount(1);
   await expect(page.getByRole('tabpanel',{name:'Selection'})).toContainText(event.title);
 });
@@ -52,6 +52,13 @@ test('mobile rail is keyboard-hidden while closed and Escape dismisses navigatio
   await page.getByRole('button',{name:'Open navigation'}).click();await expect(page.getByRole('link',{name:'Journeys',exact:true})).toBeVisible();
   await page.keyboard.press('Escape');await expect(page.getByRole('navigation',{name:'Explore Custerra'})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Open navigation'})).toBeFocused();
+  await page.goto('/');
+  const publicMenu = page.getByLabel('Public menu');
+  await publicMenu.click();
+  await expect(page.getByRole('navigation', { name: 'Mobile public navigation' }).getByRole('link', { name: 'Sign in' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(publicMenu).toBeFocused();
+  await expect(page.getByRole('navigation', { name: 'Mobile public navigation' })).toHaveCount(0);
 });
 test('desktop evidence inspection releases map space and restores keyboard focus',async({page})=>{
   await fixture(page);
@@ -76,9 +83,17 @@ test('developer key flow uses existing scopes/CSRF, one-time reveal and confirme
     return route.fulfill({json:active?[{id,name:'Test integration',suffix:'FIXTURE',createdAt:date,expiresAt:'2027-01-01T00:00:00Z',revokedAt:null,lastUsedAt:null,scopes:['nearby']}]:[]});
   });
   await page.goto('/developer');await page.getByLabel('Key name').fill('Test integration');await page.getByRole('button',{name:'Create key',exact:true}).click();
-  await expect(page.getByRole('region',{name:'One-time API key'})).toContainText(key);await page.getByRole('button',{name:'I have stored it - dismiss'}).click();
+  await expect(page.getByRole('region',{name:'One-time API key'})).toContainText(key);await page.getByRole('button',{name:'Done'}).click();
   await expect(page.getByText(key,{exact:true})).toHaveCount(0);expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain(key);
-  await page.getByRole('button',{name:'Revoke',exact:true}).click();expect(writes).toEqual(['POST']);await page.getByRole('button',{name:'Confirm revoke',exact:true}).click();await expect.poll(()=>writes).toEqual(['POST','DELETE']);
+  const revoke = page.getByRole('button', { name: 'Revoke', exact: true });
+  await revoke.click();
+  await expect(page.getByRole('heading', { name: 'Revoke this credential?' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(revoke).toBeFocused();
+  expect(writes).toEqual(['POST']);
+  await revoke.click();
+  await page.getByRole('button', { name: 'Confirm revoke', exact: true }).click();
+  await expect.poll(() => writes).toEqual(['POST','DELETE']);
 });
 for(const width of [1440,1280,1024,768,390,360])test(`visual layouts and no horizontal overflow at ${width}px`,async({page})=>{
   await fixture(page);await page.setViewportSize({width,height:900});mkdirSync('../tmp/v3/screenshots',{recursive:true});
@@ -95,12 +110,12 @@ for(const width of [1440,1280,1024,768,390,360])test(`visual layouts and no hori
 });
 test('light appearance, reduced motion, short viewport and zoom remain usable',async({page})=>{
   await fixture(page);await page.setViewportSize({width:1280,height:600});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/settings');
-  await page.getByRole('button',{name:'Light workspace',exact:true}).click();await expect(page.locator('.operational')).toHaveAttribute('data-theme','light');
-  await page.getByRole('link',{name:'Explore',exact:true}).click();await expect(page.locator('.operational')).toHaveAttribute('data-theme','light');
+  await page.getByRole('button',{name:'Light',exact:true}).click();await expect(page.locator('.operational')).toHaveAttribute('data-theme','light');
+  await page.getByRole('link',{name:'Map',exact:true}).click();await expect(page.locator('.operational')).toHaveAttribute('data-theme','light');
   await page.screenshot({path:'../tmp/v3/screenshots/explore-light-short.png',fullPage:true});
   await page.evaluate(()=>{document.documentElement.style.zoom='1.25';});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.screenshot({path:'../tmp/v3/screenshots/explore-light-zoom125.png',fullPage:true});
-  expect(await page.locator('.workspace-content > main').evaluate(el=>getComputedStyle(el).animationDuration)).toBe('1e-05s');
+  expect(await page.locator('.workspace-content > main').evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
 });
 test('bounded dense evidence renders a finite list and inspection does not query providers',async({page})=>{
   await fixture(page);const items=Array.from({length:1700},(_,i)=>({event:{...event,externalId:`dense-${i}`,title:`Development fixture ${i}`,latitude:32.24+i/100000,longitude:77.19+i/100000},distanceKm:i/100}));let reads=0;
@@ -113,7 +128,7 @@ test('bounded dense evidence renders a finite list and inspection does not query
 test('snapshot charts preserve incomplete evidence and original record counts',async({page})=>{
   await fixture(page);
   await page.route('**/api/v1/history/earthquakes**',route=>route.fulfill({json:{id,modelVersion:'fixture',query:{latitude:0,longitude:0,radiusKm:100,from:'2026-01-01T00:00:00Z',to:date,minMagnitude:4},fetchedAt:date,eventCount:2,exposureYears:.8,annualFrequency:null,truncated:true,events:[{...event,measurements:{magnitude:4.2}},{...event,externalId:'other',measurements:{magnitude:5.3}}],source,explanation:'Synthetic incomplete response, not a forecast.'}}));
-  await page.goto('/history');await page.getByLabel('Saved snapshot ID').fill(id);await page.getByRole('button',{name:'Load snapshot',exact:true}).click();
+  await page.goto('/history');await page.getByText('Open a snapshot by ID', { exact: true }).click();await page.getByLabel('Saved snapshot ID').fill(id);await page.getByRole('button',{name:'Load snapshot',exact:true}).click();
   await expect(page.getByRole('img',{name:/<4: 0; 4–<5: 1; 5–<6: 1/})).toBeVisible();await expect(page.getByText('Unavailable — incomplete catalog response')).toBeVisible();
   await page.getByRole('button', { name: 'Show event map' }).click();
   await expect(page.getByLabel('Map of earthquake catalog locations in the retrieved snapshot')).toBeVisible();
@@ -123,4 +138,51 @@ test('snapshot charts preserve incomplete evidence and original record counts',a
   await page.keyboard.press('Enter');
   await expect(buttons.first()).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('region',{name:'Historical result'}).screenshot({path:'../tmp/v3/screenshots/history-result.png'});
+});
+
+test('retired and unknown pages recover through Custerra navigation', async ({ page }) => {
+  await fixture(page);
+  for (const path of ['/disasters', '/missing-page']) {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(404);
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  }
+  await page.getByRole('link', { name: 'Open hazard map', exact: true }).click();
+  await expect(page).toHaveURL(/\/map$/);
+  await page.goto('/dashboard');
+  await expect(page.getByRole('heading', { name: 'Hazard map', exact: true })).toBeVisible();
+  await page.goto('/profile');
+  await expect(page).toHaveURL(/\/settings$/);
+});
+
+test('saved history replays only recorded observations in chronological order', async ({ page }) => {
+  await fixture(page);
+  await page.clock.install();
+  const query = { latitude: 0, longitude: 0, radiusKm: 100, from: '2026-01-01T00:00:00Z', to: date, minMagnitude: 4 };
+  const summary = { id, query, fetchedAt: date, eventCount: 2, truncated: false };
+  await page.route('**/api/v1/history/earthquakes?page=0', route => route.fulfill({ json: { snapshots: [summary], hasNext: false } }));
+  await page.route(`**/api/v1/history/earthquakes/${id}`, route => route.fulfill({ json: {
+    ...summary, modelVersion: 'fixture', exposureYears: .8, annualFrequency: 2.5, source, explanation: 'Synthetic replay fixture.',
+    events: [{ ...event, title: 'Later synthetic observation', externalId: 'later' },
+      { ...event, title: 'Earlier synthetic observation', externalId: 'earlier', startedAt: '2026-06-01T12:00:00Z' }],
+  } }));
+  await page.goto('/history');
+  await page.getByRole('button', { name: 'Browse saved history' }).click();
+  await page.getByRole('button', { name: /2 observations · saved/ }).click();
+  await page.getByText('Stored event evidence (2)', { exact: true }).click();
+  await page.getByRole('button', { name: 'Start replay' }).click();
+  await page.getByRole('button', { name: 'Pause replay' }).click();
+  await expect(page.getByText(/Observation 1 of 2/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Earlier synthetic observation' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Later synthetic observation' })).toHaveCount(0);
+  await page.clock.fastForward(1500);
+  await expect(page.getByText(/Observation 1 of 2/)).toBeVisible();
+  await page.getByLabel('Playback speed').selectOption('4');
+  await page.getByRole('button', { name: 'Resume replay' }).click();
+  await page.clock.runFor(300);
+  await expect(page.getByRole('link', { name: 'Later synthetic observation' })).toBeVisible();
+  await page.getByRole('button', { name: 'Previous observation' }).click();
+  await expect(page.getByRole('link', { name: 'Later synthetic observation' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show all observations' }).click();
+  await expect(page.getByRole('link', { name: 'Later synthetic observation' })).toBeVisible();
 });

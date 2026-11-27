@@ -1,0 +1,82 @@
+{
+  "recordedAt": "2026-11-01T15:38:22.115Z",
+  "repository": "Ap-95671/custerra",
+  "branch": "phase27/release-candidate",
+  "commit": "bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+  "tree": "28e907e23b1b375e9e0b1de055840e9f45b499ff",
+  "sourceRevision": "sha256:566abfa4b3884c9284b7d0ca0c314c7ca763b9a1d31c5fcdcaa177c0b0e6a077",
+  "codeFiles": 401,
+  "allCodeBlobsAndModesMatchRemote": true,
+  "previousCandidateCommit": "002f68f6ef5665ab3e5e2292e2b810625b5edcc3",
+  "main": "8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+  "mainChanged": false,
+  "existingRenderSource": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+  "existingRenderDeploy": "dep-dbiaeqbncjis73aq7rag",
+  "liveBackup": "DEFERRED_BY_USER",
+  "newAcceptanceReportsPublished": false,
+  "run": {
+    "id": 41314501249,
+    "url": "https://github.com/Ap-95671/custerra/actions/runs/41314501249",
+    "status": "completed",
+    "conclusion": "failure",
+    "headSha": "bff7a3cc1fe130f7646b8fbc41ba12b3eca6cf44",
+    "createdAt": "2026-11-01T14:06:23Z",
+    "updatedAt": "2026-11-01T14:14:01Z",
+    "jobs": [
+      {
+        "name": "backend",
+        "id": 124871579729,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (ml)",
+        "id": 124871579967,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "research",
+        "id": 124871579979,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "frontend",
+        "id": 124871580005,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (backend)",
+        "id": 124871580026,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-report / osv-scan",
+        "id": 124871580028,
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "name": "source-secrets",
+        "id": 124871580034,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (frontend)",
+        "id": 124871580045,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (demo)",
+        "id": 124871580069,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  }
+}

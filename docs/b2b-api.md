@@ -8,13 +8,15 @@ An ordinary signed-in account can manage its own developer clients at `/api/v1/d
 
 | Method/path | Behavior |
 | --- | --- |
-| `POST /api/v1/developer/clients` | JSON `{"name":"Integration"}`; 201 with `{id,apiKey,expiresAt}` |
+| `POST /api/v1/developer/clients` | JSON `{"name":"Integration","scopes":["nearby"]}`; 201 with `{id,apiKey,expiresAt}` |
 | `GET /api/v1/developer/clients` | Latest 100 owned client metadata records; no key or hash |
 | `DELETE /api/v1/developer/clients/{id}` | Revoke; 204; foreign IDs return 404 |
 | `POST /api/v1/developer/clients/{id}/rotate` | Atomically revoke old key and return a new credential |
 | `GET /api/v1/developer/usage` | Organization ID, plan, limits and admitted requests today |
 
 Keys are shown only at creation/rotation with `Cache-Control: no-store`. Each uses 32 cryptographically random bytes; only a SHA-256 hash and eight-character identification suffix are stored. Unlike passwords, these secrets have sufficient generated entropy for a fast hash. Keys expire after 90 days. At most five unexpired, unrevoked clients are active per account. Store credentials in a server-side secret manager; never embed them in a public browser bundle, URL or source repository.
+
+V11 adds explicit operation scopes: `nearby`, `location`, and `route`. Supply a nonempty subset when creating a key. Omitted scopes and pre-existing keys retain all three operations for compatibility. Client listings include granted scopes; rotation preserves them. Empty/unknown scopes return 400. Requests lacking the operation's scope return 403 before quota reservation/provider work. Unsupported B2B paths are rejected as out-of-scope without a quota charge. Keys cannot grant operations outside this fixed set. Revoke/recreate a key to change its permissions.
 
 ## External authentication
 
@@ -52,7 +54,7 @@ All successes use an envelope with `apiVersion`, `calculationVersion`, `scope`, 
 | DEVELOPMENT (default) | 100 | 20 |
 | STANDARD | 10,000 | 120 |
 
-All keys in an organization share these limits. PostgreSQL organization locks atomically reserve both windows before provider work; multiple keys/workers cannot spend the last slot twice. Authorized admitted requests count even when validation or a provider fails. Invalid/revoked/expired credentials and quota-rejected requests do not consume quota. Requests to unsupported B2B paths are admitted/charged before returning 404. Usage records store a fixed endpoint label, start time, status and duration; never coordinates, raw query strings or credentials. A crash or failed completion write can leave status/duration null; the reservation remains counted.
+All keys in an organization share these limits. PostgreSQL organization locks atomically reserve both windows before provider work; multiple keys/workers cannot spend the last slot twice. Authorized admitted requests count even when validation or a provider fails. Invalid/revoked/expired credentials, scope failures and quota-rejected requests do not consume quota. Usage records store a fixed endpoint label, start time, status and duration; never coordinates, raw query strings or credentials. A crash or failed completion write can leave status/duration null; the reservation remains counted.
 
 Successful admission returns `X-Request-ID` for correlation. Quota rejection returns 429 with `Retry-After` until the exhausted minute/day window resets. Limits are not billing. An operator can set an organization's plan via `PUT /api/internal/organizations/{organizationId}/plan` with JSON `{"plan":"STANDARD"}` and the separate operations token. Ordinary users and API clients cannot select their own plan.
 
@@ -65,3 +67,61 @@ Retain USGS source credit, evidence URLs, information type, retrieval times, mod
 Automated PostgreSQL tests cover key secrecy, ownership, credential boundaries, rotation/revocation/expiry, request validation, evidence response contracts, usage accounting and concurrent quota exhaustion. Hosting, load tests, backup recovery and a production API-client onboarding process remain deployment acceptance work.
 
 A machine-readable [OpenAPI 3.1 contract](b2b-openapi.yaml) describes the external endpoints, authentication, limits, envelope and errors. Detailed existing evidence payloads remain documented in the consumer API contracts rather than being inaccurately simplified into a generic risk score.
+
+## API explorer and client examples
+
+The signed-in Developer API workspace sends requests to the same-origin API relay. Configure the relay's existing `BACKEND_INTERNAL_URL` when running the web application locally. The explorer accepts a key for one request, uses the API's existing scopes and quota, and displays a bounded response preview. A direct integration can use the versioned endpoint from its own backend. Keep the secret in the calling application's environment.
+
+JavaScript on Node.js
+
+```js
+const url = new URL('/api/v1/b2b/hazards/nearby', process.env.CUSTERRA_API_ORIGIN);
+url.search = new URLSearchParams({ latitude: '37.77', longitude: '-122.42', days: '7', radiusKm: '100' });
+const response = await fetch(url, { headers: { Authorization: 'Bearer ' + process.env.CUSTERRA_API_KEY } });
+if (!response.ok) throw new Error('Custerra response ' + response.status);
+console.log(await response.json());
+```
+
+Python
+
+```python
+import json
+import os
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+origin = os.environ["CUSTERRA_API_ORIGIN"].rstrip("/")
+query = urlencode({"latitude": 37.77, "longitude": -122.42, "days": 7, "radiusKm": 100})
+request = Request(origin + "/api/v1/b2b/hazards/nearby?" + query,
+                  headers={"Authorization": "Bearer " + os.environ["CUSTERRA_API_KEY"]})
+with urlopen(request, timeout=15) as response:
+    print(json.load(response))
+```
+
+Java 21
+
+```java
+var url = java.net.URI.create(System.getenv("CUSTERRA_API_ORIGIN").replaceFirst("/$", "")
+        + "/api/v1/b2b/hazards/nearby?latitude=37.77&longitude=-122.42&days=7&radiusKm=100");
+var request = java.net.http.HttpRequest.newBuilder(url).timeout(java.time.Duration.ofSeconds(15))
+        .header("Authorization", "Bearer " + System.getenv("CUSTERRA_API_KEY")).GET().build();
+var response = java.net.http.HttpClient.newHttpClient()
+        .send(request, java.net.http.HttpResponse.BodyHandlers.ofString());
+if (response.statusCode() != 200) throw new IllegalStateException("Custerra response " + response.statusCode());
+System.out.println(response.body());
+```
+
+## Public embeds
+
+The public widget uses the installation’s same-origin API relay and existing read limits. It sends no session cookies or API keys. The iframe is available to HTTPS sites and does not load personal records.
+
+```html
+<iframe title="Maryland official weather alerts"
+  src="https://YOUR_CUSTERRA_ORIGIN/hazard-widget.html?view=warnings&amp;area=MD&amp;theme=light"
+  width="420" height="360" loading="lazy"></iframe>
+<iframe title="Area earthquake observations"
+  src="https://YOUR_CUSTERRA_ORIGIN/hazard-widget.html?view=earthquakes&amp;latitude=37.77&amp;longitude=-122.42&amp;radiusKm=100"
+  width="420" height="360" loading="lazy"></iframe>
+```
+
+Set the U.S. area code for NWS, or set public coordinates and a 1–1,000 km search radius for USGS observations over the prior seven days. The widget shows up to five linked records, labels source coverage and drops stale or expired warnings from display. The host controls frame dimensions. Use only public coordinates in an embed URL.

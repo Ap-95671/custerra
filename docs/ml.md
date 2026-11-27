@@ -1,3 +1,5 @@
+V2 scientific audit and freshly reproduced results: [methodology](../research/methodology.md), [evaluation](../research/evaluation-report.md), [error analysis](../research/error-analysis.md), and [model cards](../research/model-card.md). Operational release remains RESEARCH_ONLY.
+
 # Experimental research — Milestone 18
 
 This is a reproducible retrospective environmental-classification study, not a wildfire forecast, susceptibility map or production risk model. It asks whether four contemporaneous weather variables classify the supplied historical fire/not-fire label. No LLM is used. Live location assessments and journey notifications do not consume the model.
@@ -39,3 +41,5 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 Requests outside the two named regions or historical date scope are rejected. Inputs outside the fitted feature envelope produce `OUT_OF_DOMAIN` with a null score. Accepted outputs include model/version, input/date, prediction timestamp, source hash, scope, UNKNOWN confidence, limitations and feature contributions. Contributions explain the fitted logit, not causes. Scores estimate a research dataset label, not ignition probability or danger. The separately run Python API remains private; no Spring endpoint or notification silently enables it.
 
 Tests verify checksum and quarantining, geographic/time split isolation, deterministic reproduction, exported inference equivalence to scikit-learn, request bounds, historical scope and out-of-domain abstention. API tests run in-process; live deployment remains separate. Method reference: [scikit-learn probability calibration](https://scikit-learn.org/stable/modules/calibration.html).
+
+V3 adds a two-direction regional diagnostic audit and paired seven-day block-bootstrap intervals. Both Brier-difference intervals include zero; no reliable baseline improvement or operational release is established. See [the evaluation extension](../research/evaluation-report.md) and [machine-readable results](../research/results-v3.json).

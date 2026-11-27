@@ -1,0 +1,64 @@
+{
+  "custerra": {
+    "description": "Geospatial natural-hazard evidence, route exposure and monitored journeys. Experimental; release acceptance in progress.",
+    "homepage": null,
+    "topics": [
+      "geospatial",
+      "hazard-monitoring",
+      "leaflet",
+      "natural-hazards",
+      "nextjs",
+      "postgresql",
+      "route-analysis",
+      "spring-boot",
+      "typescript"
+    ],
+    "visibility": "private",
+    "default_branch": "main"
+  },
+  "abhiai-backend": {
+    "description": "Java/Spring Boot backend for AbhiAI: authenticated AI chat, provider routing, conversations and social APIs.",
+    "homepage": null,
+    "topics": [
+      "ai-assistant",
+      "backend",
+      "flyway",
+      "java",
+      "model-routing",
+      "postgresql",
+      "rest-api",
+      "spring-boot"
+    ],
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "abhiai-frontend": {
+    "description": "Next.js and TypeScript web client for AbhiAI: streaming chat, model selection and social workflows.",
+    "homepage": "https://abhiai-frontend.vercel.app",
+    "topics": [
+      "ai-assistant",
+      "frontend",
+      "nextjs",
+      "react",
+      "social-platform",
+      "streaming",
+      "typescript"
+    ],
+    "visibility": "public",
+    "default_branch": "main"
+  },
+  "atomic-model": {
+    "description": "Educational Python/Pygame atomic visualizer with introductory hydrogen Bohr-model calculations.",
+    "homepage": null,
+    "topics": [
+      "bohr-model",
+      "education",
+      "physics",
+      "pygame",
+      "python",
+      "visualization"
+    ],
+    "visibility": "public",
+    "default_branch": "main"
+  }
+}

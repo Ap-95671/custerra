@@ -1,0 +1,310 @@
+{
+  "date": "2026-11-19",
+  "repository": "Ap-95671/custerra",
+  "repositoryPublic": true,
+  "branch": "acceptance/dependency-refresh-2026-11-19",
+  "baseCommit": "9d044676b7abda01b68024ba9b12aadc9e323596",
+  "commit": "a3a296936aa0f3fe13d7801fea01751344deaae0",
+  "tree": "5785a90956b83491775193bf9bda11e3b0e8a296",
+  "exactChangedFiles": [
+    {
+      "path": "backend/src/main/java/com/nci/backend/monitoring/repository/MonitoredTripRepository.java",
+      "gitBlobSha": "27a55da2bded000dfcd2ebe95163bbe185baa577",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/src/test/java/com/nci/backend/journey/JourneyPersistenceTests.java",
+      "gitBlobSha": "40f0a6a6d4e09528049662f7e15ab1363693452d",
+      "mode": "100644"
+    },
+    {
+      "path": "backend/src/test/resources/application.properties",
+      "gitBlobSha": "ea164145fe51d50c998bb62af9a58d76f6e921d1",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "gitBlobSha": "fabd5db6c1115ac60a56449ae4c13fb39ab1fe6b",
+      "mode": "100644"
+    },
+    {
+      "path": "frontend/package.json",
+      "gitBlobSha": "7e8028db9aeaedd7f22874ca219409117489c448",
+      "mode": "100644"
+    },
+    {
+      "path": "ml-service/requirements.txt",
+      "gitBlobSha": "e84f02841b17d4f3a951fe9b2620d69cbc1222dd",
+      "mode": "100644"
+    }
+  ],
+  "finalRun": 44431694418,
+  "finalRunUrl": "https://github.com/Ap-95671/custerra/actions/runs/44431694418",
+  "finalRunStatus": "completed",
+  "mainAtInspection": "ce714ce6dc10392f2e6820ab021b36ecb19c75a5",
+  "mainUpdated": false,
+  "productionDeployed": false,
+  "stagingDeployed": false,
+  "liveBackup": "DEFERRED_BY_USER",
+  "newInternalReportsUploaded": false,
+  "unrelatedLocalChanges": "PRESERVED_NOT_PUBLISHED; local workspace contains later feature work and V12/V13 migrations, outside this bounded V1-V11 acceptance refresh",
+  "dependencyVersionDiff": [
+    {
+      "path": "node_modules/@isaacs/nonrecursive-glob-match",
+      "now": "1.1.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@next/env",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-darwin-arm64",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-darwin-x64",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-linux-arm64-gnu",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-linux-arm64-musl",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-linux-x64-gnu",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-linux-x64-musl",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-win32-arm64-msvc",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@next/swc-win32-x64-msvc",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/@typescript-eslint/eslint-plugin",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/eslint-plugin/node_modules/ignore",
+      "was": "7.0.12",
+      "now": "7.0.16",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/parser",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/project-service",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/scope-manager",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/tsconfig-utils",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/type-utils",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/types",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/brace-expansion",
+      "was": "5.0.12",
+      "now": "5.0.13",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch",
+      "was": "10.2.6",
+      "now": "11.0.9",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver",
+      "was": "7.8.5",
+      "now": "7.8.6",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/utils",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/@typescript-eslint/visitor-keys",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    },
+    {
+      "path": "node_modules/next",
+      "was": "16.4.3",
+      "now": "16.4.6",
+      "dev": false
+    },
+    {
+      "path": "node_modules/typescript-eslint",
+      "was": "8.71.1",
+      "now": "8.73.0",
+      "dev": true
+    }
+  ],
+  "onlySixFilesChangedAndNoneDeleted": true,
+  "supersededRuns": [
+    {
+      "id": 44429894530,
+      "commit": "a48180f829ac28d7cece209bdf08b096cd228ce1",
+      "outcome": "Migration test could not connect because cached test pools reached the fixture database limit; overall run cancelled on fix."
+    },
+    {
+      "id": 44430517314,
+      "commit": "1f1b8fa23f1ced39375633acbeecd665335b4f65",
+      "outcome": "Small pool exposed nested checkpoint-query connection starvation in the concurrent journey test; overall run cancelled on fix."
+    },
+    {
+      "id": 44431294071,
+      "commit": "3612030ae0ff59896568e18e147639a6ef2fe1cb",
+      "outcome": "Backend 209 discovered / 206 passed / 3 skipped after repository fix; superseded by supported OpenTelemetry patch."
+    }
+  ],
+  "completedReviewDate": "2026-11-20",
+  "finalRunConclusion": "failure",
+  "finalRunAttempt": 2,
+  "finalJobs": [
+    {
+      "name": "containers (demo)",
+      "id": 136445630533,
+      "status": "completed",
+      "conclusion": "failure",
+      "runAttempt": 2
+    },
+    {
+      "name": "research",
+      "id": 136445632276,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "name": "containers (frontend)",
+      "id": 136445633275,
+      "status": "completed",
+      "conclusion": "failure",
+      "runAttempt": 2
+    },
+    {
+      "name": "containers (ml)",
+      "id": 136445633395,
+      "status": "completed",
+      "conclusion": "failure",
+      "runAttempt": 2
+    },
+    {
+      "name": "backend",
+      "id": 136445684628,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "name": "dependency-report / osv-scan",
+      "id": 136445689106,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "name": "frontend",
+      "id": 136445697965,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "name": "containers (backend)",
+      "id": 136445714411,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    },
+    {
+      "name": "source-secrets",
+      "id": 136445726276,
+      "status": "completed",
+      "conclusion": "success",
+      "runAttempt": 2
+    }
+  ],
+  "mainAtFinalInspection": "ce714ce6dc10392f2e6820ab021b36ecb19c75a5",
+  "mainUnchanged": true,
+  "allSixLocalFileBlobsMatchCandidate": true,
+  "imageGateFailures": [
+    "frontend",
+    "ml",
+    "demo"
+  ],
+  "applicationAndDependencyChecks": "PASS",
+  "combinedRuntime": "PASS",
+  "targetedDemoRetry": {
+    "jobId": 136445630533,
+    "attempt": 2,
+    "initialFailure": "Maven Central HTTP 429 before image build completed",
+    "finalFailure": "HIGH/CRITICAL image gate; build and runtime checks passed"
+  }
+}

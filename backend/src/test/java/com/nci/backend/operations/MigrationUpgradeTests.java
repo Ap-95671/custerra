@@ -16,6 +16,10 @@ class MigrationUpgradeTests {
             Flyway.configure().dataSource(url,user,password).target("4").cleanDisabled(true).load().migrate();
             statement.executeUpdate("insert into monitored_journey(id,name,status,route,created_at) values ('11111111-1111-4111-8111-111111111111','Legacy fixture','ACTIVE','{}',now())");
             statement.executeUpdate("insert into history_snapshot(id,fetched_at,payload) values ('22222222-2222-4222-8222-222222222222',now(),'{}')");
+            Flyway.configure().dataSource(url,user,password).target("13").cleanDisabled(true).load().migrate();
+            statement.executeUpdate("insert into user_account(id,username,password_hash) values ('33333333-3333-4333-8333-333333333333','upgrade_fixture','unusable')");
+            statement.executeUpdate("insert into journey_notice(id,journey_id,created_at,source,external_id,payload) values ('44444444-4444-4444-8444-444444444444','11111111-1111-4111-8111-111111111111',now(),'fixture','existing','{}')");
+            statement.executeUpdate("insert into notification_item(id,owner_id,journey_id,created_at,payload) values ('44444444-4444-4444-8444-444444444444','33333333-3333-4333-8333-333333333333','11111111-1111-4111-8111-111111111111',now(),'{}')");
             var flyway=Flyway.configure().dataSource(url,user,password).cleanDisabled(true).load();
             flyway.migrate(); flyway.validate();
             try(var result=statement.executeQuery("select status,owner_id,route from monitored_journey")) {
@@ -24,6 +28,14 @@ class MigrationUpgradeTests {
             }
             try(var result=statement.executeQuery("select payload,owner_id from history_snapshot")) {
                 assertThat(result.next()).isTrue();assertThat(result.getString(1)).isEqualTo("{}");assertThat(result.getObject(2)).isNull();
+            }
+            try(var result=statement.executeQuery("select id=journey_notice_id,location_id,payload from notification_item")) {
+                assertThat(result.next()).isTrue(); assertThat(result.getBoolean(1)).isTrue();
+                assertThat(result.getObject(2)).isNull(); assertThat(result.getString(3)).isEqualTo("{}");
+            }
+            statement.executeUpdate("delete from journey_notice where id='44444444-4444-4444-8444-444444444444'");
+            try(var result=statement.executeQuery("select count(*) from notification_item")) {
+                assertThat(result.next()).isTrue(); assertThat(result.getInt(1)).isZero();
             }
             assertThat(flyway.migrate().migrationsExecuted).isZero();
             var invalid=java.nio.file.Files.createTempDirectory("custerra-invalid-migration-");

@@ -1,0 +1,29 @@
+{
+  "checksPassed": [
+    "archive integrity",
+    "transactional restore",
+    "all table contents identical",
+    "source unchanged",
+    "populated destination refused unchanged",
+    "corruption refused",
+    "remote destination refused",
+    "failed backup has no acceptance manifest"
+  ],
+  "archiveDirectory": "/var/folders/jt/9tm3rf050zq0gscw4py7gnk40000gn/T/custerra-recovery-drill-93z93i_l/backup",
+  "restoreDatabase": "custerra_restore_6da408e0d0ef",
+  "productionDataUsed": false,
+  "restoreSeconds": 0.397,
+  "drillSeconds": 1.731,
+  "observedRowLoss": 0,
+  "applicationAcceptance": "PASS_SYNTHETIC_ONLY",
+  "applicationChecks": {
+    "passed": 26,
+    "failed": 0,
+    "skipped": 1,
+    "scope": "AUTHENTICATION_OWNERSHIP_CSRF_PRIVATE_DIAGNOSTICS_NOTIFICATION_RECOVERY",
+    "livePushSent": false
+  },
+  "liveDatabasePreservation": "PENDING_AUTHORIZATION_AND_INDEPENDENT_ENCRYPTED_STORAGE",
+  "postApplicationAllTableDigestsUnchanged": true,
+  "archiveSha256": "41ea842ee047f72ac511fc23afdd65f8d22d7172a57ec020584db049387d8cf4"
+}

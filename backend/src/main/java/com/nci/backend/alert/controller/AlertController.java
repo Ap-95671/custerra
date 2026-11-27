@@ -24,7 +24,10 @@ public class AlertController {
             @org.springframework.beans.factory.annotation.Value("${custerra.notifications.enabled:false}") boolean dispatcherEnabled) {
         this.alerts=alerts;this.subscriptions=subscriptions;this.push=push;this.current=current;this.clock=clock;this.dispatcherEnabled=dispatcherEnabled;
     }
-    @GetMapping public List<AlertResponse> list(@RequestParam(defaultValue="0") @Min(0) @Max(10000) int page) { return alerts.list(current.id(),page*50); }
+    @GetMapping public List<AlertResponse> list(@RequestParam(defaultValue="0") @Min(0) @Max(10000) int page,
+            @RequestParam(defaultValue="false") boolean includePlaces) {
+        return alerts.list(current.id(), page * 50, includePlaces);
+    }
     @GetMapping("/{id}") public AlertResponse get(@PathVariable UUID id) { return alerts.find(current.id(),id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND)); }
     @PostMapping("/{id}/read") @ResponseStatus(HttpStatus.NO_CONTENT) public void read(@PathVariable UUID id) {
         if(!alerts.markRead(current.id(),id,clock.instant())) throw new ResponseStatusException(HttpStatus.NOT_FOUND);

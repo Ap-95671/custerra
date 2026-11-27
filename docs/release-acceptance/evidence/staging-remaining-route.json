@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "ACTUAL_HTTPS_STAGING_SYNTHETIC_PROGRESS_ON_REAL_GENERATED_PUBLIC_ROUTE",
+  "originalVertices": 900,
+  "assessedRemainingVertices": 452,
+  "matchedOriginalSegment": 448,
+  "completedFraction": 0.23970251230686093,
+  "fullMatchedSegmentRetained": true,
+  "coverageStatus": "PARTIAL",
+  "noRealLocationTracked": true,
+  "realPushSent": false,
+  "productionDataAccessed": false
+}

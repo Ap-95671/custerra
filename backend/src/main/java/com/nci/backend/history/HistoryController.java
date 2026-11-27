@@ -10,5 +10,6 @@ public class HistoryController {
     public HistoryController(HistoryService service) { this.service = service; }
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
     public HistorySnapshot create(@Valid @RequestBody HistoryQuery query) { return service.create(query); }
+    @GetMapping public HistoryService.Page recent(@RequestParam(defaultValue="0") int page) { return service.recent(page); }
     @GetMapping("/{id}") public HistorySnapshot get(@PathVariable UUID id) { return service.get(id); }
 }

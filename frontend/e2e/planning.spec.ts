@@ -33,7 +33,7 @@ test('origin and destination selections produce a road route, evidence and provi
   await page.getByRole('button', { name: 'Analyze route', exact: true }).click();
   expect((await request).postDataJSON()).toMatchObject({ origin: { latitude: 0, longitude: 0 }, destination: { latitude: 0, longitude: 1 }, mode: 'DRIVING' });
   await expect(page.getByRole('heading', { name: '112.0 km driving route' })).toBeVisible();
-  await expect(page.getByText('Route exposure · UNKNOWN')).toBeVisible();
+  await expect(page.getByText('Earthquake reports near the route')).toBeVisible();
   await expect(page.locator('.route-map .leaflet-interactive')).toHaveCount(3);
   await expect(page.getByRole('link', { name: 'Fix the map' })).toBeVisible();
   await page.getByLabel('From', { exact: true }).fill('Changed place');
@@ -61,7 +61,7 @@ test('route draft survives workspace navigation and clears on session expiry', a
 test('routing failure has a retryable message and does not produce a fabricated route', async ({ page }) => {
   await setup(page, true); await page.setViewportSize({ width: 390, height: 844 }); await page.goto('/routes'); await choose(page);
   await page.getByRole('button', { name: 'Analyze route', exact: true }).click();
-  await expect(page.getByRole('region', { name: 'Driving route planner' }).getByRole('alert')).toContainText('Request failed (502)');
+  await expect(page.getByRole('region', { name: 'Driving route planner' }).getByRole('alert')).toContainText('Could not complete the request.');
   await expect(page.getByRole('region', { name: 'Driving route result' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Analyze route', exact: true })).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -99,17 +99,17 @@ for (const width of [1280, 390]) test(`generated journey save, progress privacy 
   await page.goto('/routes');await choose(page);await page.getByRole('button',{name:'Analyze route',exact:true}).click();
   await page.getByRole('button',{name:'Save Journey',exact:true}).click();
   const selected=page.getByRole('region',{name:'Selected journey'});
-  await expect(selected).toContainText('PLANNED');expect(positions).toHaveLength(0);
+  await expect(selected).toContainText('Planned');expect(positions).toHaveLength(0);
   await page.getByRole('region',{name:'Driving route result'}).screenshot({path:`../tmp/v3/screenshots/route-result-${width}.png`});
   await selected.getByRole('button',{name:'Start Journey',exact:true}).click();
   await selected.getByRole('button',{name:'Share current location once',exact:true}).click();
   await expect(selected.getByRole('alert')).toContainText('Location permission was denied');expect(positions).toHaveLength(0);
   await selected.getByText('Enter current position manually',{exact:true}).click();
-  await selected.getByLabel('Current latitude',{exact:true}).fill('0');await selected.getByLabel('Current longitude',{exact:true}).fill('0.5');await selected.getByLabel('Position accuracy · meters').fill('10');
+  await selected.getByLabel('Current latitude',{exact:true}).fill('0');await selected.getByLabel('Current longitude',{exact:true}).fill('0.5');await selected.getByLabel('Position accuracy (meters)').fill('10');
   await selected.getByRole('button',{name:'Share entered position once'}).click();
   await expect(selected).toContainText('Remaining-route monitoring starts at segment 1');expect(positions).toHaveLength(1);
   await selected.getByRole('button',{name:'Clear shared position'}).click();await expect(selected).toContainText('Full-route monitoring:');
-  await selected.getByRole('button',{name:'Complete Journey',exact:true}).click();await expect(selected).toContainText('COMPLETED');
+  await selected.getByRole('button',{name:'Complete Journey',exact:true}).click();await expect(selected).toContainText('Completed');
   await expect(selected.getByRole('button',{name:'Share current location once',exact:true})).toBeDisabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
@@ -141,6 +141,69 @@ test('late source-area evidence cannot overwrite a different provider route',asy
  await expect(page.getByRole('heading',{name:'270.0 km driving route'})).toBeVisible();await expect(page.getByText(areas.items[0].event.title,{exact:true})).toHaveCount(0);
 });
 
+test('official-area comparison orders returned evidence without switching the selected route', async ({ page }) => {
+  await setup(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const alternate = { ...planned, geometry: '??_c`|@_c`|@~b`|@_c`|@', distanceKm: 270, segmentCount: 2 };
+  const seen: string[] = [];
+  await page.route('**/api/v1/routes/alternatives', route => route.fulfill({
+    json: { routes: [planned, alternate], retrievedAt: time, limitations: [] },
+  }));
+  await page.route('**/api/v1/intelligence/route', route => {
+    const geometry = route.request().postDataJSON().geometry as string;
+    seen.push(geometry);
+    return route.fulfill({ json: geometry === planned.geometry ? areas : { ...areas, items: [] } });
+  });
+  await page.goto('/routes');
+  await choose(page);
+  await page.getByRole('button', { name: 'Compare provider routes' }).click();
+  const alternatives = page.getByRole('region', { name: 'Provider route alternatives' });
+  const comparison = alternatives.getByRole('button', { name: 'Compare official alert areas' });
+  expect(seen).toHaveLength(0);
+  await comparison.click();
+  await expect(alternatives.getByRole('status')).toContainText('Ordered by fewer intersecting official alert areas first');
+  expect(seen.sort()).toEqual([planned.geometry, alternate.geometry].sort());
+  const choices = alternatives.getByRole('button', { name: /^Route [12] ·/ });
+  await expect(choices.first()).toHaveText(/Route 2.*0 current official alert areas/);
+  await expect(choices.last()).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: '112.0 km driving route' })).toBeVisible();
+  const exposure = page.getByRole('region', { name: 'Source area exposure' });
+  await expect(exposure.getByRole('heading', { name: areas.items[0].event.title })).toBeVisible();
+  await choices.first().click();
+  await expect(exposure.getByRole('heading', { name: areas.items[0].event.title })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: '270.0 km driving route' })).toBeVisible();
+  expect(seen).toHaveLength(2);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('missing or differently timed official-area evidence leaves alternatives in provider order', async ({ page }) => {
+  await setup(page);
+  const alternate = { ...planned, geometry: '??_c`|@_c`|@~b`|@_c`|@', distanceKm: 270, segmentCount: 2 };
+  let failure = false;
+  await page.route('**/api/v1/routes/alternatives', route => route.fulfill({
+    json: { routes: [planned, alternate], retrievedAt: time, limitations: [] },
+  }));
+  await page.route('**/api/v1/intelligence/route', route => {
+    if (route.request().postDataJSON().geometry === planned.geometry) return route.fulfill({ json: areas });
+    if (failure) return route.fulfill({ status: 502, json: {} });
+    return route.fulfill({ json: { ...areas, assessedAt: '2026-11-04T01:00:01Z', items: [],
+      sources: [{ ...areas.sources[0], retrievedAt: '2026-11-04T01:00:01Z' }] } });
+  });
+  await page.goto('/routes');
+  await choose(page);
+  await page.getByRole('button', { name: 'Compare provider routes' }).click();
+  const alternatives = page.getByRole('region', { name: 'Provider route alternatives' });
+  await alternatives.getByRole('button', { name: 'Compare official alert areas' }).click();
+  await expect(alternatives.getByRole('status')).toContainText('Showing provider order');
+  const choices = alternatives.getByRole('button', { name: /^Route [12] ·/ });
+  await expect(choices.first()).toHaveText(/Route 1.*1 current official alert area/);
+  await expect(choices.last()).toHaveText(/Route 2.*0 current official alert areas/);
+  failure = true;
+  await alternatives.getByRole('button', { name: 'Compare official alert areas' }).click();
+  await expect(choices.last()).toHaveText(/Route 2.*Official alert evidence unavailable/);
+  await expect(choices.first()).toHaveAttribute('aria-pressed', 'true');
+});
+
 test('closure checking is explicit, attributed, and keeps source proximity distinct from a closed route', async ({ page }) => {
   await setup(page);
   const sourceUrl = 'https://quickmap.dot.ca.gov/';
@@ -166,7 +229,7 @@ test('closure checking is explicit, attributed, and keeps source proximity disti
   expect(providerReads).toBe(0);
   const action = panel.getByRole('button', { name: 'Check Caltrans closure reports' });
   await action.click();
-  await expect(panel.getByRole('link', { name: 'Open Caltrans QuickMap ↗' })).toHaveAttribute('href', sourceUrl);
+  await expect(panel.getByRole('link', { name: 'Open Caltrans QuickMap' })).toHaveAttribute('href', sourceUrl);
   await expect(panel.getByText('120 m from route segment 1', { exact: false })).toBeVisible();
   await expect(panel.getByText('Reported started', { exact: false })).toBeVisible();
   await panel.getByRole('button', { name: 'Focus near US-101 on map' }).click();

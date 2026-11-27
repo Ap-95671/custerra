@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-02",
+  "documentationBranchRuns": [
+    {
+      "id": 41335370439,
+      "name": "Verify Custerra",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "head_sha": "9d044676b7abda01b68024ba9b12aadc9e323596",
+      "event": "push"
+    }
+  ],
+  "githubPlan": "GitHub Free",
+  "billingObservedInBrowser": {
+    "billableActionsUsd": 0,
+    "grossUsageUsd": 1.57,
+    "includedDiscountUsd": 1.57,
+    "includedComputeUsd": 12,
+    "storageUsedGb": 0,
+    "storageIncludedGb": 0.5
+  },
+  "billingSettingsChanged": false,
+  "subscriptionsAdded": false,
+  "publicProfileCommitEmail": "GitHub noreply"
+}

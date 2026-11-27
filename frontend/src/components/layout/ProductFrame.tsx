@@ -8,7 +8,7 @@ import Icon, { type IconName } from '../common/Icon';
 import { NavigationDrafts } from './NavigationDrafts';
 
 const navigation: { href: string; label: string; icon: IconName }[] = [
-  { href: '/map', label: 'Explore', icon: 'explore' }, { href: '/routes', label: 'Routes', icon: 'route' },
+  { href: '/map', label: 'Map', icon: 'explore' }, { href: '/routes', label: 'Routes', icon: 'route' },
   { href: '/journeys', label: 'Journeys', icon: 'journey' }, { href: '/alerts', label: 'Alerts', icon: 'bell' },
   { href: '/history', label: 'History', icon: 'history' }, { href: '/insights', label: 'Insights', icon: 'globe' }, { href: '/locations', label: 'Places', icon: 'search' }, { href: '/developer', label: 'Developer', icon: 'code' },
 ];
@@ -41,7 +41,8 @@ export default function ProductFrame({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', close);
   }, [menu, mobile]);
   const publicPage = path === '/' || path === '/login' || path === '/register';
-  const active = navigation.find(item => item.href === path || (item.href === '/map' && path === '/dashboard'));
+  const active = navigation.find(item => item.href === path || path.startsWith(item.href + '/')
+    || (item.href === '/map' && path === '/dashboard') || (item.href === '/insights' && path === '/satellite'));
   return <Appearance.Provider value={{ theme, setTheme }}><div className={publicPage ? 'public-root' : 'operational'} data-theme={theme}>
     <a className="skip-link" href="#main-content">Skip to content</a>
     {publicPage ? children : <>
@@ -52,13 +53,13 @@ export default function ProductFrame({ children }: { children: ReactNode }) {
       </aside>
       {menu && mobile && <div className="nav-scrim" aria-hidden="true" onPointerDown={dismissMenu}/>}
       <div className="application-body">
-        <header className="workspace-header"><div className="workspace-identity"><button ref={menuButton} className="icon-button mobile-menu" onClick={() => setMenu(!menu)} aria-controls="workspace-navigation" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'}/></button><span className="workspace-wordmark">Custerra<span className="brand-period">.</span></span><span className="header-divider"/><span>{active?.label ?? 'Settings'}</span></div>
-          <div className="workspace-account"><span className="workspace-scope">Evidence workspace</span><button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`} aria-label={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18}/></button><Link href="/alerts" className="icon-button" aria-label="Notifications"><Icon name="bell" size={18}/></Link><Link className="account-link" aria-label={session.user ? `Account: ${session.user.username}` : 'Sign in'} href={session.user ? '/settings' : '/login'}><span className="account-avatar" aria-hidden="true"><Icon name="user" size={15}/></span><span>{session.user?.username ?? 'Sign in'}</span></Link></div>
+        <header className="workspace-header"><div className="workspace-identity"><button ref={menuButton} className="icon-button mobile-menu" onClick={() => setMenu(!menu)} aria-controls="workspace-navigation" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'}/></button><span className="workspace-wordmark">Custerra<span className="brand-period">.</span></span>{(active || path === '/settings') && <><span className="header-divider"/><span className="workspace-section">{active?.label ?? 'Settings'}</span></>}</div>
+          <div className="workspace-account"><Link href="/safety" className="workspace-emergency" aria-current={path === '/safety' ? 'page' : undefined} onClick={() => setMenu(false)}>Emergency</Link><button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`} aria-label={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18}/></button><Link href="/alerts" className="icon-button" aria-label="Notifications"><Icon name="bell" size={18}/></Link><Link className="account-link" aria-label={session.user ? `Account: ${session.user.username}` : 'Sign in'} href={session.user ? '/settings' : '/login'}><span className="account-avatar" aria-hidden="true"><Icon name="user" size={15}/></span><span>{session.user?.username ?? 'Sign in'}</span></Link></div>
         </header>
         <div className="workspace-content" id="main-content" tabIndex={-1}>
           <NavigationDrafts owner={session.user?.id ?? null}>{children}</NavigationDrafts>
         </div>
-        <div className="workspace-footnote"><Icon name="info" size={13}/><span>Evidence has limits. Overall risk remains UNKNOWN. Follow official local guidance.</span><span className="workspace-version">V3 / PREVIEW</span></div>
+        <footer className="workspace-footnote"><Icon name="info" size={13}/><span>For safety decisions, follow local emergency guidance.</span></footer>
       </div>
     </>}
   </div></Appearance.Provider>;

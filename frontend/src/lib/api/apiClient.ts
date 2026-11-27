@@ -11,11 +11,11 @@ export async function request<T>(path: string, query: Query | { latitude: number
   try { response = await fetch(`${base}/api/v1/${path}?${params}`, { signal: AbortSignal.any([signal, timeout]), headers: { Accept: 'application/json' }, cache: 'no-store' }); }
   catch (error) {
     if (signal.aborted) throw error;
-    throw new Error(timeout.aborted ? 'The request timed out. Please try again.' : 'Cannot reach Custerra API. Check the backend connection and try again.');
+    throw new Error(timeout.aborted ? 'The request timed out. Please try again.' : 'Could not connect to Custerra. Check your connection and retry.');
   }
-  if (!response.ok) throw new Error(response.status === 504 ? `The ${provider} provider timed out. Please try again.` : response.status === 502 ? `The ${provider} provider is unavailable. Please try again.` : `The API could not complete this request (${response.status}).`);
+  if (!response.ok) throw new Error(response.status === 504 ? `The ${provider} provider timed out. Please try again.` : response.status === 502 ? `The ${provider} provider is unavailable. Please try again.` : `Could not load the ${provider} data. Try again.`);
   try { return schema.parse(await response.json()); }
-  catch { throw new Error('The API returned an unexpected response. Please try again.'); }
+  catch { throw new Error('The service returned an unexpected response. Try again.'); }
 }
 export const getNearby = (query: Query, signal: AbortSignal) => request('hazards/nearby', query, nearbySchema, signal);
 export const getRisk = (query: Query, signal: AbortSignal) => request('risk/multi-hazard', query, riskSchema, signal);

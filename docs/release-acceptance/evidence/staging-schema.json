@@ -1,0 +1,7 @@
+{
+  "schemaSource": "https://render.com/schema/render.yaml.json",
+  "schemaSha256": "8a3fb8da6b4f55fe686fbefa790e011d3dd7895f013f355953c572a21ab6494a",
+  "status": "VERIFIED WITH LIMITATIONS",
+  "scope": "STRUCTURE_ONLY_NOT_PROVISIONING_PLAN_ELIGIBILITY_OR_DEPLOYMENT",
+  "errors": []
+}

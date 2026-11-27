@@ -28,6 +28,28 @@ public class SpatialGeometry {
         if(result.isEmpty() || !new IsValidOp(result).isValid())throw new IllegalArgumentException("Invalid geometry topology");
         return result;
     }
+
+    Geometry nwsBoundary(IntelligenceEvent.Shape shape) {
+        if (!"MultiPolygon".equals(shape.type())) return read(shape);
+        var coordinates = shape.coordinates();
+        if (!coordinates.isArray() || coordinates.isEmpty() || coordinates.size()>200)
+            throw new IllegalArgumentException("Zone geometry bound");
+        int[] count = {0};
+        var polygons = new ArrayList<Polygon>();
+        for (var part : coordinates) {
+            var geometry = polygon(part,count);
+            if (!new IsValidOp(geometry).isValid()) throw new IllegalArgumentException("Invalid zone member");
+            polygons.add(geometry);
+        }
+        var multi = factory.createMultiPolygon(polygons.toArray(Polygon[]::new));
+        if (new IsValidOp(multi).isValid()) return multi;
+        // NWS can publish adjacent or overlapping polygons in a GeometryCollection.
+        // Dissolve those members as a set union. Original warning polygons use strict validation.
+        var dissolved = org.locationtech.jts.operation.union.UnaryUnionOp.union(polygons);
+        if (dissolved == null || dissolved.isEmpty() || dissolved.getDimension()!=2 || !new IsValidOp(dissolved).isValid())
+            throw new IllegalArgumentException("Invalid zone union");
+        return dissolved;
+    }
     private Coordinate coordinate(JsonNode n,int[] count) {
         if(n==null || !n.isArray() || n.size()<2 || n.size()>3 || !n.get(0).isNumber() || !n.get(1).isNumber() || ++count[0]>20000)throw new IllegalArgumentException("Invalid coordinates");
         double lon=n.get(0).asDouble(),lat=n.get(1).asDouble();
@@ -53,10 +75,22 @@ public class SpatialGeometry {
         double shift=360*Math.rint((longitude-geometry.getEnvelopeInternal().centre().x)/360);
         return shift==0?geometry:AffineTransformation.translationInstance(shift,0).transform(geometry);
     }
+    boolean overlap(IntelligenceEvent.Shape first, IntelligenceEvent.Shape second) {
+        if (first == null || second == null) return false;
+        var area = read(first);
+        var other = read(second);
+        if ((long) area.getNumPoints() * other.getNumPoints() > 1_000_000) return false;
+        if (area.getEnvelopeInternal().isNull() || other.getEnvelopeInternal().isNull()) return false;
+        try { return area.intersects(aligned(other, area.getEnvelopeInternal().centre().x)); }
+        catch (TopologyException invalid) { return false; }
+    }
     public record LocationMatch(Boolean intersects,Double distanceKm,String method) {}
     public LocationMatch location(IntelligenceEvent.Shape shape,double lat,double lon) {
         if(shape==null)return new LocationMatch(null,null,"NO_SOURCE_GEOMETRY");
-        var geometry=aligned(read(shape),lon);
+        return locationGeometry(read(shape),lat,lon);
+    }
+    LocationMatch locationGeometry(Geometry source,double lat,double lon) {
+        var geometry=aligned(source,lon);
         if(Math.abs(lat)>85 || Arrays.stream(geometry.getCoordinates()).anyMatch(c->Math.abs(c.y)>85))return new LocationMatch(null,null,"POLAR_GEOMETRY_NOT_ASSESSED");
         var point=factory.createPoint(new Coordinate(lon,lat));boolean intersects=geometry.intersects(point);
         var near=DistanceOp.nearestPoints(point,geometry);double km=intersects?0:distance.kilometers(near[0].y,wrap(near[0].x),near[1].y,wrap(near[1].x));

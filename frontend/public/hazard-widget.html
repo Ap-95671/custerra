@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custerra public hazard widget</title>
+  <link rel="stylesheet" href="/hazard-widget.css">
+  <script type="module" src="/hazard-widget.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1 id="title">Custerra evidence</h1><button type="button" id="refresh" disabled>Refresh</button></header>
+    <p id="status" role="status">Checking public source coverage…</p>
+    <ul id="reports" aria-label="Source reports"></ul>
+    <footer><a id="source" href="https://www.weather.gov/" target="_blank" rel="noreferrer noopener">Official source</a>
+      <a href="/map" target="_blank" rel="noreferrer noopener">Explore Custerra</a></footer>
+  </main>
+</body>
+</html>

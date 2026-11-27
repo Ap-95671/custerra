@@ -8,6 +8,7 @@ import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 import com.nci.backend.provider.*;
 import com.nci.backend.provider.model.*;
+import com.nci.backend.intelligence.IntelligenceFeed;
 import com.nci.backend.weather.dto.WeatherResponse;
 @Aspect @Component
 public class ProviderTelemetry {
@@ -27,8 +28,42 @@ public class ProviderTelemetry {
         meters.timer("custerra.provider.latency","provider",source,"state",state).record(nanos,java.util.concurrent.TimeUnit.NANOSECONDS);
         if(!state.equals("HEALTHY")) meters.counter("custerra.provider.degraded","provider",source,"state",state).increment();
     }
+    @Around("execution(* com.nci.backend.intelligence.IntelligenceFeed.fetch(String)) && args(source)")
+    public Object intelligence(ProceedingJoinPoint call, String source) throws Throwable {
+        long start = System.nanoTime();
+        String state = "UNAVAILABLE";
+        try {
+            var snapshot = (IntelligenceFeed.Snapshot) call.proceed();
+            state = intelligenceState(snapshot);
+            return snapshot;
+        } finally {
+            if (Set.of("NWS", "EONET").contains(source)) record(source, state, System.nanoTime() - start);
+        }
+    }
+    @Around("execution(* com.nci.backend.intelligence.SachetWarnings.fetch())")
+    public Object sachet(ProceedingJoinPoint call) throws Throwable {
+        return trackedSnapshot(call,"SACHET");
+    }
+    @Around("execution(* com.nci.backend.intelligence.IntelligenceFeed.fetchNwsArea(String))")
+    public Object regional(ProceedingJoinPoint call) throws Throwable {
+        return trackedSnapshot(call,"NWS_REGIONAL");
+    }
+    private Object trackedSnapshot(ProceedingJoinPoint call,String source) throws Throwable {
+        long began = System.nanoTime();
+        String state = "UNAVAILABLE";
+        try {
+            var snapshot = (IntelligenceFeed.Snapshot) call.proceed();
+            state = intelligenceState(snapshot);
+            return snapshot;
+        } finally { record(source,state,System.nanoTime()-began); }
+    }
+    private static String intelligenceState(IntelligenceFeed.Snapshot snapshot) {
+        if (snapshot.retrievedAt()==null) return "UNAVAILABLE";
+        return snapshot.limitations().stream().anyMatch(note -> note.equals("PAGE_LIMIT_OR_PAGINATION: true")
+                || note.startsWith("REJECTED_ITEMS: ") && !note.equals("REJECTED_ITEMS: 0")) ? "DEGRADED" : "HEALTHY";
+    }
     public List<State> snapshot() {
-        return List.of("USGS","FIRMS","GDACS","OPEN_METEO_WEATHER","OPEN_METEO_GEOCODING","OSRM").stream().map(source->{
+        return List.of("USGS","FIRMS","GDACS","OPEN_METEO_WEATHER","OPEN_METEO_GEOCODING","OSRM","NWS","NWS_REGIONAL","EONET","SACHET").stream().map(source->{
             State s=states.getOrDefault(source,new State(source,"NOT_CHECKED",null));
             return s.checkedAt()!=null&&s.checkedAt().isBefore(clock.instant().minusSeconds(900))?new State(source,"STALE",s.checkedAt()):s;
         }).toList();

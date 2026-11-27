@@ -1,0 +1,81 @@
+{
+  "recordedAt": "2026-11-01T13:57:09.794Z",
+  "repository": "Ap-95671/custerra",
+  "branch": "phase27/release-candidate",
+  "commit": "002f68f6ef5665ab3e5e2292e2b810625b5edcc3",
+  "tree": "17c36c7e4ad6a77075e626077ad74e338042265c",
+  "sourceRevision": "sha256:326d6b7a6a899e6c7eb12c49d2d0de39c059594ddb5b2ff2b0865cfe917f7e92",
+  "codeFiles": 400,
+  "allCodeBlobsAndModesMatchRemote": true,
+  "main": "8c62f9361ab51de7ca84f07e97dbbe9bd8c0a1be",
+  "mainChanged": false,
+  "existingRenderSource": "88bfc649e5038e172e25d02da3db3daebbc4dcd1",
+  "existingRenderDeploy": "dep-dbiaeqbncjis73aq7rag",
+  "liveBackup": "DEFERRED_BY_USER",
+  "newAcceptanceReportsPublished": false,
+  "run": {
+    "id": 41312561830,
+    "url": "https://github.com/Ap-95671/custerra/actions/runs/41312561830",
+    "status": "completed",
+    "conclusion": "failure",
+    "headSha": "002f68f6ef5665ab3e5e2292e2b810625b5edcc3",
+    "createdAt": "2026-11-01T13:42:35Z",
+    "updatedAt": "2026-11-01T13:52:04Z",
+    "jobs": [
+      {
+        "name": "frontend",
+        "id": 124865815477,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (frontend)",
+        "id": 124865815629,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "research",
+        "id": 124865815659,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (ml)",
+        "id": 124865815673,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (backend)",
+        "id": 124865815682,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "backend",
+        "id": 124865815711,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "containers (demo)",
+        "id": 124865815740,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "source-secrets",
+        "id": 124865815755,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-report / osv-scan",
+        "id": 124865815786,
+        "status": "completed",
+        "conclusion": "failure"
+      }
+    ]
+  }
+}

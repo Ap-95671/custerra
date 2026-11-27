@@ -17,4 +17,17 @@ public class HistoryRepository {
         return jdbc.query("select payload from history_snapshot where id = ? and owner_id = ?",
                 (rs, row) -> json.readValue(rs.getString(1), HistorySnapshot.class), id, current.id()).stream().findFirst();
     }
+
+    public List<HistoryService.Summary> recent(int offset, int limit) {
+        return jdbc.query("""
+                SELECT id, fetched_at, data->'query' AS query,
+                       (data->>'eventCount')::integer AS event_count, (data->>'truncated')::boolean AS truncated
+                FROM (
+                    SELECT id, fetched_at, payload::jsonb AS data FROM history_snapshot
+                    WHERE owner_id = ? ORDER BY fetched_at DESC, id LIMIT ? OFFSET ?
+                ) AS recent ORDER BY fetched_at DESC, id
+                """, (rs, row) -> new HistoryService.Summary(rs.getObject("id", UUID.class),
+                json.readValue(rs.getString("query"), HistoryQuery.class), rs.getTimestamp("fetched_at").toInstant(),
+                rs.getInt("event_count"), rs.getBoolean("truncated")), current.id(), limit, offset);
+    }
 }

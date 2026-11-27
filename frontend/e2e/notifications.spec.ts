@@ -24,15 +24,15 @@ test('notification inbox preserves source evidence, uncertain delivery, preferen
     await expect(inbox.getByText('No notifications on this page.',{exact:false})).toHaveCount(0);
     await inbox.getByRole('status').screenshot({path:'../tmp/v3/screenshots/notification-loading-390.png'});
   } finally { finishInbox(); }
-  await expect(inbox.getByText('WEB_PUSH: UNCERTAIN',{exact:false})).toBeVisible();
+  await expect(inbox.getByText('Browser push: Delivery unconfirmed',{exact:false})).toBeVisible();
   await expect(inbox.getByRole('link',{name:'Fixture flood advisory'})).toHaveAttribute('href','https://www.gdacs.org/');
   await page.getByText('Notification preferences & browser delivery',{exact:true}).click();
   await expect(page.getByRole('button',{name:'Enable this browser'})).toBeDisabled();
-  await page.getByLabel('Include evidence with UNKNOWN severity').uncheck();
+  await page.getByLabel('Include reports without a source severity').uncheck();
   await page.getByRole('button',{name:'Save preferences'}).click();
   await expect(page.getByText('Notification preferences saved.',{exact:false})).toBeVisible();expect(preference.includeUnknown).toBe(false);
   await inbox.getByRole('button',{name:'Mark read'}).click();
-  await expect(inbox.getByText('READ · UPDATED_MATCHING_EVIDENCE',{exact:false})).toBeVisible();
+  await expect(inbox.getByText('Read · Matching report updated',{exact:false})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 test('push link loads its specific owned notice and explains unavailable setup',async({page})=>{
@@ -46,18 +46,40 @@ test('push link loads its specific owned notice and explains unavailable setup',
   await expect(page.getByText('Web push is unavailable',{exact:false})).toBeVisible();
   await expect(page.getByRole('region',{name:'Notification inbox'}).getByText('No notifications on this page.',{exact:false})).toBeVisible();
 });
-test('service worker requests display once and keeps persistent identity deduplication',async({page,context})=>{
+test('the inbox requests and displays saved-place alerts alongside journey notices', async ({ page }) => {
+  const locationNotice = { locationId: id, locationName: 'Fixture saved place', createdAt: time, change: 'NEW_EVIDENCE',
+    hazardType: 'FLOOD', severity: 'HIGH', sourceSeverity: 'Severe', source: 'NWS', title: 'Synthetic flood alert',
+    sourceUrl: 'https://api.weather.gov/alerts/fixture', issuedAt: time, expiresAt: '2026-10-11T17:00:00Z' };
+  await page.route('**/api/v1/**', route => {
+    const auth = authFixture(route);
+    if (auth) return auth;
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith('/preferences')) return route.fulfill({ json: { enabled: true, pushEnabled: false, hazardTypes: ['FLOOD'], minimumSeverity: 'UNKNOWN', includeUnknown: true } });
+    if (url.pathname.endsWith('/push')) return route.fulfill({ json: { configured: false, dispatcherEnabled: false, publicKey: null } });
+    expect(url.searchParams.get('includePlaces')).toBe('true');
+    return route.fulfill({ json: [item, { id: 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', locationNotice, deliveries: [], readAt: null }] });
+  });
+  await page.goto('/alerts');
+  const inbox = page.getByRole('region', { name: 'Notification inbox' });
+  await expect(inbox.getByRole('heading', { name: 'Fixture journey' })).toBeVisible();
+  await expect(inbox.getByRole('heading', { name: 'Fixture saved place' })).toBeVisible();
+  await expect(inbox.getByRole('link', { name: 'Synthetic flood alert' })).toHaveAttribute('href', locationNotice.sourceUrl);
+  await inbox.getByLabel('Provider severity filter').selectOption('LOW');
+  await expect(inbox.getByText(/No notices match these filters/)).toBeVisible();
+});
+test('service worker requests display once and keeps persistent identity deduplication',async({page,context,baseURL})=>{
   await context.grantPermissions(['notifications']);
   const cdp=await context.newCDPSession(page);
+  const origin = new URL(baseURL!).origin;
   let registrationId='';
   cdp.on('ServiceWorker.workerRegistrationUpdated',event=>{
-    const registration=event.registrations.find((r:{scopeURL:string;isDeleted:boolean})=>r.scopeURL==='http://127.0.0.1:3000/'&&!r.isDeleted);
+    const registration=event.registrations.find((r:{scopeURL:string;isDeleted:boolean})=>r.scopeURL===origin+'/'&&!r.isDeleted);
     if(registration)registrationId=registration.registrationId;
   });
   await cdp.send('ServiceWorker.enable');await page.goto('/offline.html');
   await page.evaluate(async()=>{await navigator.serviceWorker.register('/journey-sw.js');await navigator.serviceWorker.ready;});
   await expect.poll(()=>registrationId).not.toBe('');
-  const send=(messageId:string)=>cdp.send('ServiceWorker.deliverPushMessage',{origin:'http://127.0.0.1:3000',registrationId,data:JSON.stringify({id:messageId,title:'Fixture Custerra notice',body:'Test evidence only',url:'https://untrusted.example/'})});
+  const send=(messageId:string,expiresAt?:string)=>cdp.send('ServiceWorker.deliverPushMessage',{origin,registrationId,data:JSON.stringify({id:messageId,title:'Fixture Custerra notice',body:'Test evidence only',url:'https://untrusted.example/',expiresAt})});
   // This headless build reports notification permission denied inside workers even with an override.
   // Stub only the native display boundary; exercise real push events and IndexedDB deduplication.
   const worker=context.serviceWorkers()[0];
@@ -68,6 +90,9 @@ test('service worker requests display once and keeps persistent identity dedupli
   const shown=()=>worker.evaluate(()=>(globalThis as unknown as {displayed:string[]}).displayed);
   await send(id);await expect.poll(shown).toEqual([id]);
   await worker.evaluate(()=>{(globalThis as unknown as {displayed:string[]}).displayed=[];});
-  await send(id);const second='cccccccc-cccc-4ccc-8ccc-cccccccccccc';await send(second);
+  await send(id);
+  await send('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '2026-01-01T00:00:00Z');
+  const second='cccccccc-cccc-4ccc-8ccc-cccccccccccc';
+  await send(second, new Date(Date.now() + 60000).toISOString());
   await expect.poll(shown).toEqual([second]);
 });

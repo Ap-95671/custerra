@@ -1,0 +1,34 @@
+[
+  {
+    "name": "abhiai-backend",
+    "private": false,
+    "updated_at": "2026-11-01T18:03:24Z",
+    "language": "Java",
+    "description": "Java/Spring Boot backend for AbhiAI: authenticated AI chat, provider routing, conversations and social APIs.",
+    "html_url": "https://github.com/Ap-95671/abhiai-backend"
+  },
+  {
+    "name": "abhiai-frontend",
+    "private": false,
+    "updated_at": "2026-11-01T18:03:27Z",
+    "language": "TypeScript",
+    "description": "Next.js and TypeScript web client for AbhiAI: streaming chat, model selection and social workflows.",
+    "html_url": "https://github.com/Ap-95671/abhiai-frontend"
+  },
+  {
+    "name": "Ap-95671",
+    "private": false,
+    "updated_at": "2026-11-02T01:05:45Z",
+    "language": null,
+    "description": "Computer science undergraduate building backend, AI and geospatial applications.",
+    "html_url": "https://github.com/Ap-95671/Ap-95671"
+  },
+  {
+    "name": "atomic-model",
+    "private": false,
+    "updated_at": "2026-11-01T18:03:30Z",
+    "language": "Python",
+    "description": "Educational Python/Pygame atomic visualizer with introductory hydrogen Bohr-model calculations.",
+    "html_url": "https://github.com/Ap-95671/atomic-model"
+  }
+]

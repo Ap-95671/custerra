@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-19",
+  "scope": "BOUNDED_PUBLIC_SYNTHETIC_LOCATION_NO_CREDENTIALS",
+  "retries": 0,
+  "results": [
+    {
+      "name": "readiness",
+      "path": "/health",
+      "timeoutSeconds": 55,
+      "errorType": "TimeoutError",
+      "elapsedSeconds": 55.102
+    },
+    {
+      "name": "weather",
+      "path": "/api/v1/weather/location?latitude=52.52&longitude=13.405",
+      "timeoutSeconds": 25,
+      "errorType": "TimeoutError",
+      "elapsedSeconds": 25.038
+    },
+    {
+      "name": "readiness_after_initial_warmup",
+      "path": "/health",
+      "timeoutSeconds": 30,
+      "scope": "ONE_FINAL_BOUNDED_PROBE_NO_PROVIDER_CALL",
+      "httpStatus": 200,
+      "status": "UP",
+      "elapsedSeconds": 0.833
+    },
+    {
+      "name": "weather_after_readiness_up",
+      "path": "/api/v1/weather/location?latitude=52.52&longitude=13.405",
+      "timeoutSeconds": 25,
+      "scope": "ONE_PUBLIC_BERLIN_QUERY_AFTER_CONFIRMED_READINESS",
+      "httpStatus": 200,
+      "summary": {
+        "informationType": "MODELED_WEATHER",
+        "source": {
+          "id": "OPEN_METEO",
+          "attribution": "Open-Meteo",
+          "documentationUrl": "https://open-meteo.com/en/docs",
+          "licensingUrl": "https://open-meteo.com/en/terms",
+          "refreshPolicy": "On demand; model update schedules vary."
+        },
+        "stale": false,
+        "partial": false,
+        "fetchedAt": "2026-11-19T00:39:13.179989640Z",
+        "validAt": "2026-11-19T00:30:00Z"
+      },
+      "elapsedSeconds": 3.388
+    }
+  ],
+  "weatherRequestAttempts": 2
+}

@@ -1,0 +1,16 @@
+{
+  "run": 41373102245,
+  "checks": [
+    {
+      "job": "generate",
+      "conclusion": "success",
+      "possibleUnredactedCredentialPattern": false
+    },
+    {
+      "job": "publish",
+      "conclusion": "success",
+      "possibleUnredactedCredentialPattern": false
+    }
+  ],
+  "scope": "Pattern review of actual generate/publish logs; no full credential value printed or persisted"
+}

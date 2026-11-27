@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from 'react';
+import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { api } from '../../lib/api/journeyApi';
 import { placesSchema, type Place } from '../../types/planning';
 import { safeSourceUrl } from '../../types/hazard';
@@ -34,7 +35,7 @@ export default function PlaceSearch({ label, onSelect, draft, onDraftChange }: P
     <button type="button" disabled={busy || text.trim().length < 2} onClick={() => void search()}>Search {label.toLowerCase()}</button>
     {busy && <p role="status">Searching places…</p>}{error && <p role="alert">{error}</p>}
     {!result && selected && <p className="place-credit">Selected {label.toLowerCase()} · {[selected.name, selected.region, selected.country].filter(Boolean).join(', ')}</p>}
-    {result && <><p className="place-credit">Places: <a href={safeSourceUrl(result.source.documentationUrl)}>{result.source.attribution}</a> · retrieved {result.retrievedAt}</p>
+    {result && <><p className="place-credit">Places: <a href={safeSourceUrl(result.source.documentationUrl)}>{result.source.attribution}</a> · retrieved {formatTimestamp(result.retrievedAt)}</p>
       {result.candidates.length === 0 ? <p>No matching places. Try a nearby town or a country qualifier.</p> : <fieldset><legend>Choose {label.toLowerCase()}</legend>{result.candidates.map(place => <label key={place.id} className="place-choice"><input type="radio" name={`place-${label}`} checked={selected?.id === place.id} onChange={() => update({ text, place })} /><span>{[place.name, place.region, place.country].filter(Boolean).join(', ')}<small>{place.location.latitude.toFixed(4)}, {place.location.longitude.toFixed(4)}</small></span></label>)}</fieldset>}</>}
   </div>;
 }

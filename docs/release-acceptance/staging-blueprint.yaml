@@ -1,0 +1,53 @@
+# PREPARATION ONLY. Do not apply without a separately authorized staging database.
+# Existing Render free-database capacity must not be assumed to permit a second DB.
+# No database is created or shared with production by this Blueprint.
+services:
+  - type: web
+    name: custerra-v2-staging
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: acceptance/security-and-operations
+    autoDeployTrigger: 'off'
+    dockerfilePath: ./infrastructure/Dockerfile.demo
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: SESSION_COOKIE_SECURE
+        value: 'true'
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUMIDLE
+        value: '0'
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE
+        value: '3'
+      - key: SPRING_DATASOURCE_HIKARI_IDLETIMEOUT
+        value: '60000'
+      - key: OPS_TOKEN
+        generateValue: true
+      - key: DB_HOST
+        sync: false
+      - key: DB_SSL_MODE
+        value: verify-full
+      - key: DB_PORT
+        value: '5432'
+      - key: DB_NAME
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MONITORING_ENABLED
+        value: 'false'
+      - key: NOTIFICATIONS_ENABLED
+        value: 'false'
+      - key: FIRMS_MAP_KEY
+        value: ''
+      - key: VAPID_PUBLIC_KEY
+        value: ''
+      - key: VAPID_PRIVATE_KEY
+        value: ''
+      - key: VAPID_SUBJECT
+        value: ''
+      - key: PORT
+        value: '10000'

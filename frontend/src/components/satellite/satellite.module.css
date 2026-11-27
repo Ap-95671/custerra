@@ -1,0 +1,37 @@
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, .8fr)) repeat(2, minmax(160px, 1fr)) max-content;
+  align-items: end;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+.filters > :is(label, div), .controls label { min-width: 0; }
+.filters :is(input, select), .filters button { width: 100%; min-height: var(--control-size); }
+:global(.operational[data-theme='dark']) .filters :is(input, select) { color-scheme: dark; }
+.error { grid-column: 1 / -1; margin: 0; }
+.figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.stage { position: relative; isolation: isolate; }
+.map, .pending { height: clamp(340px, 58vh, 680px); background: var(--surface); }
+.pending { display: grid; place-items: center; }
+.divider { position: absolute; inset: 0 auto 0 var(--split); width: 2px; background: #fff; box-shadow: 0 0 2px #172f41; z-index: 500; pointer-events: none; }
+.metadata, .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.metadata { padding: var(--space-3); background: var(--surface); }
+.dateStatus { display: flex; flex-wrap: wrap; align-content: start; gap: var(--space-1) var(--space-3); line-height: 1.45; }
+.dateStatus span { flex-basis: 100%; color: var(--muted); font-size: var(--text-meta); }
+.controls { margin: var(--space-4) 0; }
+.controls input[type='range'] { height: var(--control-size); margin: 0; padding: 0; border: 0; background: transparent; accent-color: var(--accent); }
+.notes { border-top: 1px solid var(--line); color: var(--muted); }
+.notes p { max-width: 85ch; }
+.sources { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.sources a { color: var(--ink); }
+
+@media (max-width: 980px) {
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters button { width: fit-content; }
+}
+
+@media (max-width: 580px) {
+  .controls { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .filters select { text-overflow: ellipsis; }
+  .map, .pending { height: 360px; }
+}

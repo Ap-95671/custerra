@@ -37,11 +37,15 @@ public class WebPushGateway implements PushGateway {
     public boolean configured() { return push!=null; }
     public String publicKey() { return configured()?publicKey:null; }
     public Result send(Subscription subscription,String payload,String topic) {
+        return send(subscription,payload,topic,3600);
+    }
+    public Result send(Subscription subscription,String payload,String topic,int ttlSeconds) {
         if(!configured()) return new Result("FAILED","PUSH_NOT_CONFIGURED");
         try {
             PushSubscriptionValidator.validateEndpoint(subscription.endpoint());
             if(payload.getBytes(StandardCharsets.UTF_8).length>3000) return new Result("FAILED","PAYLOAD_TOO_LARGE");
-            var prepared=prepare(subscription,payload,topic);
+            if(ttlSeconds<1 || ttlSeconds>3600) return new Result("FAILED","PUSH_REQUEST_INVALID");
+            var prepared=prepare(subscription,payload,topic,ttlSeconds);
             var request=java.net.http.HttpRequest.newBuilder(URI.create(prepared.getUrl())).timeout(Duration.ofSeconds(10));
             prepared.getHeaders().forEach(request::header);
             var response=http.send(request.POST(java.net.http.HttpRequest.BodyPublishers.ofByteArray(prepared.getBody())).build(),HttpResponse.BodyHandlers.discarding());
@@ -55,8 +59,11 @@ public class WebPushGateway implements PushGateway {
         catch(Exception invalid) { return new Result("FAILED","PUSH_REQUEST_INVALID"); }
     }
     nl.martijndwars.webpush.HttpRequest prepare(Subscription subscription,String payload,String topic) throws Exception {
+        return prepare(subscription,payload,topic,3600);
+    }
+    nl.martijndwars.webpush.HttpRequest prepare(Subscription subscription,String payload,String topic,int ttlSeconds) throws Exception {
         var notification=Notification.builder().endpoint(subscription.endpoint()).userPublicKey(subscription.p256dh())
-                .userAuth(subscription.auth()).payload(payload).ttl(3600).topic(topic).urgency(Urgency.NORMAL).build();
+                .userAuth(subscription.auth()).payload(payload).ttl(ttlSeconds).topic(topic).urgency(Urgency.NORMAL).build();
         return push.prepare(notification);
     }
     private static class PreparedPush extends AbstractPushService<PreparedPush> {

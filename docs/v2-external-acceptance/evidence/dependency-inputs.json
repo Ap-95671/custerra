@@ -1,0 +1,5 @@
+{
+  "frontend/package-lock.json": "0c2e0ba69766d847d2daf9dc15b5749bdd473124d83a10efbe22bb02b70a96b2",
+  "backend/pom.xml": "47d6f00e468aedc6efbe81cc58393012fa6ae81a05a387b3be814622f91ce975",
+  "ml-service/requirements.txt": "9bb5739be089a40495cf0cdd87e51996789cc9b11e70fb3e3b1b567b19b295d5"
+}

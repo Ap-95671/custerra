@@ -1,0 +1,21 @@
+{
+  "reviewDate": "2026-11-01",
+  "sources": [
+    "https://registry.npmjs.org/eslint",
+    "https://registry.npmjs.org/minimatch",
+    "https://registry.npmjs.org/eslint-plugin-jsx-a11y",
+    "https://registry.npmjs.org/typescript-eslint",
+    "https://github.com/isaacs/minimatch/security/advisories/GHSA-g3hv-75wg-m249",
+    "https://security-tracker.debian.org/tracker/CVE-2023-45853"
+  ],
+  "latestObserved": {
+    "eslint": "10.14.0",
+    "minimatch": "11.0.3",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "typescript-eslint": "8.72.1"
+  },
+  "compatibilityBlocker": "ESLint latest still depends on minimatch ^10.2.6. JSX-a11y latest supports ESLint through 9 and depends on minimatch ^3.1.2. No newer 3.x or 10.x release was listed. Do not force incompatible major overrides or suppress the strict gate.",
+  "runtimeRemediation": "Remove unused npm/Yarn and pip/setuptools/wheel from final runtime filesystems; build stages/development requirements remain unchanged. Verify apps inside read-only no-network disposable CI containers.",
+  "zlibTriage": "Debian notes CVE-2023-45853 concerns contrib/minizip, which bookworm src:zlib did not build. This distribution-specific note is recorded for independent review; scanner entry remains visible and no ignore policy was added.",
+  "liveBackup": "DEFERRED_BY_USER"
+}

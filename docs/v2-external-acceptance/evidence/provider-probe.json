@@ -1,0 +1,64 @@
+{
+  "scope": "BOUNDED_PUBLIC_PROVIDER_REQUESTS_USING_CURRENT_CANDIDATE_JAVA_ADAPTERS",
+  "retries": 0,
+  "results": {
+    "USGS": {
+      "normalizedRows": 0,
+      "limitations": [],
+      "coverage": "COMPLETE",
+      "truncated": false,
+      "nonemptyRowParsingVerified": false,
+      "coordinateTimestampIdentityContract": true,
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "elapsedMs": 942.04925
+    },
+    "GDACS": {
+      "normalizedRows": 0,
+      "limitations": [
+        "RECENT_FEED_ONLY: This is not a complete catalog for the requested time window.",
+        "MAJOR_REPORTED_EVENTS_ONLY: advisories describe potential humanitarian impact, not local emergency orders.",
+        "POINT_PROXIMITY_ONLY: Source map extents do not establish affected-area intersection.",
+        "REJECTED_OR_UNSUPPORTED_ITEMS: 252"
+      ],
+      "coverage": "PARTIAL",
+      "truncated": false,
+      "nonemptyRowParsingVerified": false,
+      "coordinateTimestampIdentityContract": true,
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "elapsedMs": 3969.90525
+    },
+    "OPEN_METEO_WEATHER": {
+      "unitsValidatedByMapper": true,
+      "validAt": "2026-11-01T13:15:00Z",
+      "stale": false,
+      "informationType": "MODELED_WEATHER",
+      "partial": false,
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "elapsedMs": 810.924084
+    },
+    "OPEN_METEO_GEOCODING": {
+      "nonemptyParsingVerified": true,
+      "source": "OPEN_METEO_GEOCODING",
+      "candidates": 5,
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "elapsedMs": 759.109708
+    },
+    "FOSSGIS_ROUTING": {
+      "fullGeometryDecoded": true,
+      "precision": 6,
+      "vertices": 191,
+      "source": "OSRM",
+      "distanceKm": 3.5794,
+      "durationSeconds": 367.4,
+      "status": "VERIFIED_WITH_LIMITATIONS",
+      "elapsedMs": 651.076042
+    },
+    "FIRMS": {
+      "reason": "No authorized MAP_KEY supplied; no request made",
+      "status": "PENDING"
+    }
+  },
+  "syntheticDisastersPublished": false,
+  "executedAt": "2026-11-01T13:22:45.192231Z",
+  "maxRequestsPerConfiguredProvider": 1
+}

@@ -13,11 +13,11 @@ export default function AccountForm({ register = false }: { register?: boolean }
     catch(e) { setError(e instanceof Error ? e.message : 'Account request failed.'); }
     finally { setBusy(false); }
   }
-  return <div className="account-page"><header className="account-header"><Brand/><Link href="/map">Continue exploring ↗</Link></header><main id="main-content" className="account-layout"><aside className="account-intro"><p className="eyebrow">YOUR OWN PERSPECTIVE</p><h2>A place for<br/><em>your journeys.</em></h2><p>Keep saved routes and source evidence together. Stay curious. Keep the unknowns in view.</p><span>Evidence before certainty.</span></aside><div className="account-form-column"><h1>{register ? 'Create your Custerra account' : 'Sign in to Custerra'}</h1><p>Save private journeys and historical evidence. Public hazard exploration remains available without an account.</p>
-    <form className="feature-card" onSubmit={submit}><fieldset disabled={busy}><legend>{register ? 'Account details' : 'Your account'}</legend>
+  return <div className="account-page"><header className="account-header"><Brand/><Link href="/map">Open hazard map</Link></header><main id="main-content" className="account-layout" tabIndex={-1}><div className="account-form-column"><h1>{register ? 'Create your Custerra account' : 'Sign in to Custerra'}</h1><p>{register ? 'Create an account to save journeys, places and earthquake searches.' : 'Access your saved journeys, places and earthquake searches.'}</p>
+    <form className="feature-card" onSubmit={submit}><fieldset disabled={busy}>
       <label>Username<input name="username" required minLength={3} maxLength={40} pattern="[a-zA-Z0-9_]+" autoComplete="username" autoCapitalize="none"/></label>
       <label>Password<input name="password" type="password" required minLength={register ? 12 : 1} maxLength={72} autoComplete={register ? 'new-password' : 'current-password'}/></label>
       {register && <p>Use 3–40 letters, digits or underscores for your username. Passwords need at least 12 characters and at most 72 UTF-8 bytes. Account recovery is not available yet; keep your password in a password manager.</p>}
-      <button>{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</button></fieldset></form>
+      <button className="primary">{busy ? 'Please wait…' : register ? 'Create account' : 'Sign in'}</button></fieldset></form>
     {error && <p role="alert">{error}</p>}<a href={register ? '/login' : '/register'}>{register ? 'Already have an account? Sign in' : 'Create an account'}</a></div></main></div>;
 }

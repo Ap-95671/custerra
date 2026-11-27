@@ -1,0 +1,14 @@
+# Custerra model and indicator cards
+
+| Component | Target / inputs / calculation | Scope and output | Validation and unsupported uses |
+| --- | --- | --- | --- |
+| Earthquake activity v1 | Recent USGS event magnitude × ordinal distance × age weights; maximum contribution | Queried recent window/region, experimental activity category; incomplete/empty evidence abstains | Deterministic boundary tests only, no calibrated probability or future earthquake prediction; ignores ground motion/vulnerability |
+| Thermal proximity v1 | FIRMS nominal/high detection confidence, ordinal distance × recency; maximum contribution | Single-product thermal proximity; weather only explanatory context | Unvalidated heuristic, not confirmed wildfire/spread/ignition/travel danger; low/unknown-confidence or incomplete evidence withholds score |
+| Overall multi-hazard v2 | Source-specific evidence and independent indicators; no numerical averaging | Overall risk UNKNOWN, source coverage/limits preserved | No scientifically defensible aggregate risk model implemented; absent categories are not LOW |
+| Historical earthquake exposure | Bounded catalog count divided by observed window years when complete | Retrospective observed frequency for chosen bounds/magnitude | Catalog completeness/station coverage/revisions matter; not recurrence probability, shaking, forecast or guarantee |
+| Route proximity / progress | Spherical distance to original segments, conservative segment bounds and recent opt-in position | Observation proximity and relevant evidence notices; UNKNOWN overall risk | Geometry equivalence/concurrency tests; no validated affected-area intersection, predicted travel-time exposure or safer-route ranking |
+| Historical fire-label logistic research-v1 | Standardized four-feature logistic plus sigmoid calibration, fixed historical splits | Research dataset-label score only, historical-region/date and feature-envelope abstention | Reproduced baselines/calibration/error audit; RESEARCH_ONLY. No advance wildfire forecast, global applicability, causal attribution or live warnings |
+
+Model source and exact heuristic thresholds remain in `docs/risk-model.md` and `docs/history-and-journeys.md`; experiment provenance is in [methodology.md](methodology.md). Engineering reproducibility is separate from scientific validation. No numerical confidence or accuracy is invented from tests passing. LOW/UNKNOWN heuristic confidence labels are qualitative limitations, not statistical confidence intervals.
+
+Operational release gates are all pending: independently audited incident provenance; prespecified target/horizon and decision costs; multiple region/season blocked evaluations; calibration and uncertainty review; acceptable false-positive/negative tradeoffs; prospective monitoring; independent scientific/security review; explicit release authorization. Research inference remains private and disconnected from operational hazard notifications.

@@ -64,12 +64,49 @@ class IntelligenceTests {
     }
     @Test void cachedFeedPreservesTimestampAndAvoidsLocationOrRepeatedUpstreamRequests(){
         var builder=RestClient.builder();var server=MockRestServiceServer.bindTo(builder).build();
-        server.expect(requestTo("https://api.weather.gov/alerts/active?status=actual&area=CA")).andExpect(header("User-Agent","Custerra/0.1 (+https://github.com/Ap-95671/custerra)")).andRespond(withSuccess(nws("","null"),MediaType.APPLICATION_JSON));
+        server.expect(requestTo(IntelligenceFeed.NWS_ACTIVE)).andExpect(header("User-Agent","Custerra/0.1 (+https://github.com/Ap-95671/custerra)")).andRespond(withSuccess(nws("","null"),MediaType.APPLICATION_JSON));
         var feed=new IntelligenceFeed(json,clock,spatial,builder.build(),true,true);var first=feed.fetch("NWS");assertThat(feed.fetch("NWS")).isSameAs(first);server.verify();
     }
     @Test void providerFailureHasBackoffAndDoesNotReturnOldEvidenceAsFresh(){
         var builder=RestClient.builder();var server=MockRestServiceServer.bindTo(builder).build();server.expect(anything()).andRespond(withServerError());var feed=new IntelligenceFeed(json,clock,spatial,builder.build(),true,true);
         assertThatThrownBy(()->feed.fetch("NWS")).isInstanceOf(ProviderException.class);assertThatThrownBy(()->feed.fetch("NWS")).isInstanceOf(ProviderException.class);server.verify();
+    }
+    @Test void warningRevisionsAffectOnlyEarlierMessagesFromSameAuthority() {
+        var original = json.readTree(nws("", "null")).get("features").get(0);
+        var originalId = original.path("properties").path("id").asText();
+        var update = json.readTree(nws("", "null"));
+        var features = (tools.jackson.databind.node.ArrayNode) update.get("features");
+        var properties = (tools.jackson.databind.node.ObjectNode) features.get(0).get("properties");
+        properties.put("id", "https://api.weather.gov/alerts/update");
+        properties.put("messageType", "Update");
+        properties.put("sent", "2026-11-04T11:00:00Z");
+        properties.putArray("references").addObject().put("identifier", originalId);
+        features.add(original);
+        assertThat(parser().parseNws(update, NOW).items()).filteredOn(e -> e.id().equals(originalId))
+                .singleElement().satisfies(e -> assertThat(e.stateAt(NOW)).isEqualTo("SUPERSEDED"));
+        properties.put("messageType", "Cancel");
+        assertThat(parser().parseNws(update, NOW).items()).allSatisfy(e -> assertThat(e.stateAt(NOW)).isEqualTo("CANCELLED"));
+        properties.put("senderName", "Different fixture office");
+        assertThat(parser().parseNws(update, NOW).items()).filteredOn(e -> e.id().equals(originalId))
+                .singleElement().satisfies(e -> assertThat(e.stateAt(NOW)).isEqualTo("CURRENT"));
+    }
+
+    @Test void emergencyBulletinPreservesCurrentInstructionsAndSignalsUnavailableData() {
+        var feed = org.mockito.Mockito.mock(IntelligenceFeed.class);
+        var active = parser().parseNws(json.readTree(nws(",\"instruction\":\"Synthetic source instructions.\"", "null")), NOW).items().getFirst();
+        org.mockito.Mockito.when(feed.fetchNwsArea("CA")).thenReturn(new IntelligenceFeed.Snapshot("NWS", NOW, "PARTIAL",
+                List.of(active.withStatus("SUPERSEDED")), List.of()), new IntelligenceFeed.Snapshot("NWS", NOW, "PARTIAL", List.of(active), List.of()))
+                .thenThrow(new ProviderException(false));
+        var controller = new OfficialWarningController(new IntelligenceService(feed, spatial, clock), clock);
+        assertThat(controller.california().getBody().warnings()).isEmpty();
+        var response = controller.california();
+        assertThat(response.getHeaders().getCacheControl()).isEqualTo("no-store");
+        assertThat(response.getBody().warnings()).singleElement().satisfies(warning -> {
+            assertThat(warning.instruction()).isEqualTo("Synthetic source instructions.");
+            assertThat(warning.area()).isEqualTo("Fixture area");
+            assertThat(warning.expiresAt()).isAfter(NOW);
+        });
+        assertThat(controller.california().getBody().coverage()).isEqualTo("UNAVAILABLE");
     }
     @Test void explanationsReferenceEvidenceWithoutAIOrForecast(){var e=parser().parseNws(json.readTree(nws("","null")),NOW).items().getFirst();var explanation=IntelligenceService.explain(e,"CURRENT");assertThat(explanation.mode()).isEqualTo("DETERMINISTIC_SOURCE_SUMMARY");assertThat(explanation.text()).contains("Overall risk is UNKNOWN",e.issuedAt().toString(),"Severe");assertThat(explanation.sources()).hasSize(1);assertThat(IntelligenceService.correlate(List.of(e))).isEmpty();}
     @Test void currentNwsUrnIdentityUsesCanonicalApiLinkAndOffsetTimestamps(){

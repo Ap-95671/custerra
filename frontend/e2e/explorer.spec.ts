@@ -10,15 +10,21 @@ const risk = { modelVersion: 'test-experimental', assessedAt: timestamp, overall
 async function intercept(page: Page, failRisk = false, empty = false) {
   await page.route('**/api/v1/**', route => route.fulfill({ status: route.request().url().includes('/risk/') && failRisk ? 502 : 200, contentType: 'application/json', body: JSON.stringify(route.request().url().includes('/weather/') ? weather : route.request().url().includes('/risk/') ? risk : empty ? { ...nearby, items: [] } : nearby) }));
 }
-test('location selection, map details, layer toggle and unknown score', async ({ page }) => {
+test('location selection shows reports and explains missing scores and source fields', async ({ page }) => {
   await intercept(page); await page.goto('/map');
   await expect(page.getByText('Select a point to begin')).toBeVisible();
+  const overview = page.getByRole('region', { name: 'Risk summary' });
+  await expect(overview.getByText('Choose a point on the map or search for a place to see reports nearby.')).toBeVisible();
+  await expect(overview.locator('.score')).toHaveCount(0);
   await page.getByRole('button', { name: 'Manali' }).click();
   await expect(page.getByRole('button', { name: event.title })).toBeVisible();
-  await expect(page.locator('.score > strong')).toHaveText('—');
-  await expect(page.locator('.overall strong')).toHaveText('UNKNOWN');
+  await expect(overview.getByText('1 nearby report')).toBeVisible();
+  await expect(overview.getByText('There isn’t enough usable data to calculate this indicator.')).toBeVisible();
+  await expect(overview.locator('.score')).toHaveCount(0);
   await page.getByRole('button', { name: event.title }).click();
   await expect(page.locator('.leaflet-popup')).toBeVisible();
+  await expect(page.locator('.leaflet-popup')).not.toContainText('Severity:');
+  await expect(page.getByRole('tabpanel', { name: 'Selection' }).getByText('Not specified by source')).toHaveCount(2);
   await page.getByLabel('Earthquake observations', { exact: true }).uncheck();
   await expect(page.locator('.leaflet-popup')).toHaveCount(0);
   await expect(page.getByRole('button', { name: event.title })).toBeVisible();
@@ -27,12 +33,28 @@ test('independent risk failure preserves observations and exposes retry', async 
   await intercept(page, true); await page.goto('/map');
   await page.getByRole('button', { name: 'Manali' }).click();
   await expect(page.getByRole('button', { name: event.title })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Retry assessment' })).toBeVisible();
-  await expect(page.getByText('The hazard provider is unavailable. Please try again.')).toBeVisible();
+  const retry = page.getByRole('button', { name: 'Retry assessment' });
+  await expect(retry).toBeVisible();
+  await expect(page.getByText(/The hazard provider is unavailable/)).toBeVisible();
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('/api/v1/')) requests.push(new URL(request.url()).pathname);
+  });
+  await page.route('**/api/v1/risk/multi-hazard**', route => route.fulfill({ json: risk }));
+  await retry.click();
+  await expect(page.getByRole('button', { name: event.title })).toBeVisible();
+  await expect(retry).toHaveCount(0);
+  expect(requests).toEqual(['/api/v1/risk/multi-hazard']);
 });
 test('empty is not safe; mobile has no horizontal overflow', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 }); await intercept(page, false, true); await page.goto('/map');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await intercept(page, false, true);
+  await page.route('**/api/v1/risk/multi-hazard**', route => route.fulfill({ json: {
+    ...risk, hazards: [{ ...risk.hazards[0], limitations: ['NO_SCORABLE_OBSERVATIONS'] }],
+  } }));
+  await page.goto('/map');
   await page.getByRole('button', { name: 'Manali' }).click();
+  await expect(page.getByText(/No eligible observations in this area and time window/)).toBeVisible();
   await expect(page.getByText('No matching hazards in the retrieved evidence.')).toBeVisible();
   await expect(page.getByText('This does not establish safety or rule out other hazards.')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -54,16 +76,21 @@ test('new selection cannot be overwritten by delayed prior request', async ({ pa
 test('loading state precedes numeric activity and truncation warnings', async ({ page }) => {
   let release!: () => void;
   const pending = new Promise<void>(resolve => { release = resolve; });
+  const requests: string[] = [];
   await page.route('**/api/v1/**', async route => {
+    requests.push(new URL(route.request().url()).pathname);
     await pending;
     await route.fulfill({ contentType: 'application/json', body: JSON.stringify(route.request().url().includes('/weather/') ? weather : route.request().url().includes('/risk/') ? { ...risk, hazards: [{ ...risk.hazards[0], riskLevel: 'MODERATE', score: 34, confidence: 'LOW' }] } : { ...nearby, truncated: true }) });
   });
   await page.goto('/map'); await page.getByRole('button', { name: 'Manali' }).click();
   await expect(page.getByText('Assessing recent activity…')).toBeVisible();
   await expect(page.getByText('Retrieving hazard evidence…')).toBeVisible();
+  await expect.poll(() => requests).toContain('/api/v1/hazards/nearby');
+  await expect.poll(() => requests).toContain('/api/v1/weather/location');
+  expect(requests).not.toContain('/api/v1/risk/multi-hazard');
   release();
   await expect(page.locator('.score > strong')).toHaveText('34/100');
-  await expect(page.locator('.overall strong')).toHaveText('UNKNOWN');
+  await expect(page.getByRole('region', { name: 'Risk summary' }).getByText(/doesn’t rate overall travel safety/)).toHaveCount(1);
   await expect(page.getByText(/Source results were truncated/)).toBeVisible();
 });
 test('clicking map chooses a location; clicking an event does not refetch', async ({ page }) => {
@@ -72,7 +99,7 @@ test('clicking map chooses a location; clicking an event does not refetch', asyn
   await page.goto('/map');
   await page.locator('.map-canvas').click({ position: { x: 430, y: 180 } });
   await expect(page.getByRole('button', { name: event.title })).toBeVisible();
-  expect(requests).toBe(4);
+  await expect.poll(() => requests).toBe(4);
   await page.getByRole('button', { name: event.title }).click();
   await expect(page.locator('.leaflet-popup')).toBeVisible();
   await page.locator('.hazard-marker.selected').click();
@@ -87,10 +114,11 @@ test('weather displays interval units and missing/stale values explicitly', asyn
   const panel = page.getByRole('region', { name: 'Weather context' });
   await expect(panel.getByText('12.5 °C')).toBeVisible();
   await expect(panel.getByText('Unavailable', { exact: true })).toBeVisible();
-  await expect(panel.getByText('Rain · preceding 15 min', { exact: true })).toBeVisible();
+  await expect(panel.getByText('Rain in previous 15 min', { exact: true })).toBeVisible();
   await expect(panel.getByText(/more than two hours old/)).toBeVisible();
   await expect(panel.getByText(/missing values are not zero/)).toBeVisible();
-  await expect(page.locator('.overall strong')).toHaveText('UNKNOWN');
+  await page.getByRole('tab', { name: 'Context', exact: true }).click();
+  await expect(page.getByRole('region', { name: 'Risk summary' }).getByText(/doesn’t rate overall travel safety/)).toHaveCount(1);
 });
 test('weather failure preserves hazard data and weather retry recovers', async ({ page }) => {
   await intercept(page);
@@ -113,17 +141,17 @@ test('multi-hazard layers preserve evidence, distinguish advisories and show par
     items: [{ event: thermal, distanceKm: 5 }, { event: flood, distanceKm: 7 }],
   }) }));
   await page.goto('/map'); await page.getByRole('button', { name: 'Manali' }).click();
-  await expect(page.getByText('USGS: UNAVAILABLE')).toBeVisible();
-  await expect(page.getByText('Selected source coverage: PARTIAL')).toBeVisible();
+  await expect(page.getByText('USGS: Unavailable')).toBeVisible();
+  await expect(page.getByText('Selected source coverage: Partial')).toBeVisible();
   await page.getByRole('button', { name: thermal.title }).click();
   await expect(page.locator('.leaflet-popup')).toContainText('not a confirmed wildfire');
-  await expect(page.locator('.leaflet-popup')).toContainText('Confidence: MEDIUM');
-  await page.getByLabel('Fire / Thermal Anomalies', { exact: true }).uncheck();
+  await expect(page.locator('.leaflet-popup')).toContainText('Confidence: Medium');
+  await page.getByLabel('Satellite thermal detections', { exact: true }).uncheck();
   await expect(page.locator('.leaflet-popup')).toHaveCount(0);
   await expect(page.getByRole('button', { name: thermal.title })).toBeVisible();
   await page.getByRole('button', { name: flood.title }).click();
   await expect(page.locator('.leaflet-popup')).toContainText('advisory');
-  await page.getByLabel('Global Disaster Events', { exact: true }).uncheck();
+  await page.getByLabel('GDACS advisories', { exact: true }).uncheck();
   await expect(page.locator('.leaflet-popup')).toHaveCount(0);
   await expect(page.getByRole('button', { name: flood.title })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
@@ -135,6 +163,7 @@ test('all sources unavailable is never displayed as an empty successful search',
   await page.route('**/api/v1/hazards/nearby**', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...nearby, items: [], coverageStatus: 'UNAVAILABLE', providerStatuses: [{ provider: 'FIRMS', coverageStatus: 'UNAVAILABLE', retrievedAt: null, limitations: ['NOT_CONFIGURED'] }] }) }));
   await page.goto('/map'); await page.getByRole('button', { name: 'Manali' }).click();
   await expect(page.getByText('Hazard data is unavailable. No assessment of hazard absence can be made.')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Risk summary' }).getByText('No matching reports')).toHaveCount(0);
   await expect(page.getByText('No matching hazards in the retrieved evidence.')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Retry observations' })).toBeVisible();
 });
@@ -145,6 +174,6 @@ test('multi-hazard assessment presents thermal context without converting overal
   await page.goto('/map'); await page.getByRole('button', { name: 'Manali' }).click();
   await expect(page.getByText('Thermal detection proximity', { exact: true })).toBeVisible();
   await expect(page.locator('.hazard-score')).toContainText('60/100');
-  await expect(page.locator('.overall strong')).toHaveText('UNKNOWN');
+  await expect(page.getByRole('region', { name: 'Risk summary' }).getByText(/doesn’t rate overall travel safety/)).toHaveCount(1);
   await expect(page.getByText(/no score change or spread inference/)).toBeVisible();
 });

@@ -1,0 +1,122 @@
+[
+  {
+    "key": "security",
+    "title": "Resolve strict dependency and container release gates",
+    "number": 2,
+    "url": "https://github.com/Ap-95671/custerra/issues/2",
+    "labels": [
+      "security",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "staging",
+    "title": "Complete remaining acceptance checks on isolated HTTPS staging",
+    "number": 3,
+    "url": "https://github.com/Ap-95671/custerra/issues/3",
+    "labels": [
+      "testing",
+      "acceptance",
+      "priority: high"
+    ]
+  },
+  {
+    "key": "push",
+    "title": "Verify native Web Push receipt and display on supported test devices",
+    "number": 4,
+    "url": "https://github.com/Ap-95671/custerra/issues/4",
+    "labels": [
+      "testing",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "firms",
+    "title": "Complete bounded live NASA FIRMS verification with an authorized MAP_KEY",
+    "number": 5,
+    "url": "https://github.com/Ap-95671/custerra/issues/5",
+    "labels": [
+      "data-integration",
+      "testing",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "operations",
+    "title": "Establish operational alerts and compatible recovery acceptance",
+    "number": 6,
+    "url": "https://github.com/Ap-95671/custerra/issues/6",
+    "labels": [
+      "infrastructure",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "review",
+    "title": "Obtain independent security, privacy and publication-rights decisions",
+    "number": 7,
+    "url": "https://github.com/Ap-95671/custerra/issues/7",
+    "labels": [
+      "security",
+      "documentation",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "release",
+    "title": "Gate a controlled production rollout on completed acceptance and explicit approval",
+    "number": 8,
+    "url": "https://github.com/Ap-95671/custerra/issues/8",
+    "labels": [
+      "infrastructure",
+      "acceptance",
+      "priority: high",
+      "blocked"
+    ]
+  },
+  {
+    "key": "weather",
+    "title": "Investigate Open-Meteo 502 responses observed on staging",
+    "number": 9,
+    "url": "https://github.com/Ap-95671/custerra/issues/9",
+    "labels": [
+      "bug",
+      "data-integration",
+      "testing",
+      "priority: high"
+    ]
+  },
+  {
+    "key": "rate",
+    "title": "Design shared provider-rate budgets before multi-instance deployment",
+    "number": 10,
+    "url": "https://github.com/Ap-95671/custerra/issues/10",
+    "labels": [
+      "enhancement",
+      "data-integration",
+      "infrastructure",
+      "priority: normal"
+    ]
+  },
+  {
+    "key": "science",
+    "title": "Plan external validation before expanding research scores to live decisions",
+    "number": 11,
+    "url": "https://github.com/Ap-95671/custerra/issues/11",
+    "labels": [
+      "research",
+      "testing",
+      "priority: normal"
+    ]
+  }
+]

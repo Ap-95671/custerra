@@ -1,3 +1,5 @@
+V2 active-journey dispatch checks, queued-message cancellation and durable worker diagnostics: [Milestone 25](milestone-25.md).
+
 # Notifications — Milestone 17
 
 The notification center is implemented at `/alerts`, alongside existing per-journey informational notices. It preserves journey name, change type, hazard/information type, source evidence link, timestamp, distance/segment and explanation. Notifications describe retrieved evidence; they are not emergency orders, confirmed wildfire reports or validated risk changes.
@@ -9,6 +11,16 @@ A separate `JourneyNoticeService` persists a new notice and invokes `Notificatio
 Account preferences control future notification creation, allowed hazard families, minimum **provider severity**, inclusion of UNKNOWN severity and push opt-in. Defaults enable in-app items for all families, include UNKNOWN and disable push. UNKNOWN is evaluated by its own checkbox; it is never converted into LOW. Preferences do not erase existing items or backfill old notices. Journey notices remain available even when notification eligibility suppresses an inbox item.
 
 Notification list/detail/read/preferences/subscription APIs require the authenticated owner and CSRF on writes. Unknown or foreign notification IDs return 404. The list is paginated, 50 items per page. Read state is independent of outbound delivery. A notification click loads the specific owned item; expired sessions require sign-in.
+
+## Saved-place browser delivery
+
+A saved place starts with browser delivery off. Browser alerts require an enabled monitor, the place’s inbox and browser options, eligible account settings, and an active subscribed browser. The first usable check establishes a baseline. Later checks can create an owned inbox item for new or changed, currently effective NWS or configured SACHET official alerts with a spatial match and fresh source retrieval. EONET reports remain informational. No channel backfills earlier notices.
+
+Quiet hours apply to browser delivery in the saved IANA time zone. Overnight ranges are supported. The start is inclusive and the end is exclusive. The local schedule follows daylight-saving changes in that zone. A muted alert stays in the inbox. Muted pushes are never queued for later playback. The optional extreme-alert override applies only to source severity `Extreme` and keeps every consent, spatial, freshness, and hazard filter in force.
+
+Each delivery uses the existing transactional outbox. The worker checks current account and place preferences, quiet hours, the saved watch area, and the latest explicit cancellation or other non-current state recorded for the same source event. An absent record is insufficient to establish cancellation. Browser pushes stop at the earlier of source expiry or 15 minutes after Custerra created the inbox item. The push preview omits the place name, coordinates, and source report details. The signed-in inbox retains those details and the source link.
+
+`PATCH /api/v1/locations/{id}` accepts optional `pushPreferences` with `enabled`, `quietHours`, and `allowCriticalDuringQuietHours`. A quiet-hours window contains `start` and `end` in `HH:mm` format and `zoneId`. Use `quietHours: null` to remove the window. Older clients can omit `pushPreferences` to keep the saved policy. Flyway V16 adds the policy and a watch-area revision so a queued delivery can be cancelled when its monitoring radius or lookback changes.
 
 ## Web push setup
 
@@ -43,7 +55,7 @@ An opt-in scheduler checks every 30 seconds and claims at most ten pending deliv
 
 HTTP 429/5xx rejections retry after one minute and then five minutes, at most three attempts. No automatic retry follows an ambiguous transport outcome or expired worker lease: this avoids knowingly re-sending a potentially accepted message. A crash after claim but before send may consequently lose an outbound message. In-app evidence remains available. 404/410 responses revoke the expired subscription while preserving delivery/attempt audit rows. Disabling preferences is rechecked before dispatch. A request already in flight cannot always be cancelled.
 
-Push payload TTL is one hour. A stable push topic/browser tag and a bounded, seven-day IndexedDB identity store suppress repeated visible messages, including after the first notification was closed. Browser storage eviction can weaken this protection. This is best-effort delivery with explicit uncertainty, **not a claim of universal exactly-once delivery or emergency reliability**. DELIVERED is not reported because browser push services do not provide that receipt here.
+Journey push payload TTL is one hour. Saved-place TTL is bounded by the shorter delivery window above. A stable push topic/browser tag and a bounded, seven-day IndexedDB identity store suppress repeated visible messages, including after the first notification was closed. Browser storage eviction can weaken this protection. Delivery is best effort with explicit uncertainty. Browser push services do not provide a device delivery receipt here.
 
 ## API
 

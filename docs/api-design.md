@@ -216,8 +216,9 @@ These additive APIs preserve the older point-observation contracts. New source r
 
 | Endpoint | Contract and limits |
 | --- | --- |
-| `GET /intelligence/nearby` | Latitude/longitude, radius 1–1,000 km, days 1–30. Source-geometry intersection/distance. NWS California only; area-text-only products cannot be localized. EONET geometry is approximate context. |
-| `GET /intelligence/timeline` | At most 700 available-feed records. NWS active California snapshot; EONET one 30-day page of at most 200 events. This is not a complete global archive. |
+| `GET /intelligence/nearby` | Latitude/longitude, radius 1–1,000 km, days 1–30. Source-geometry intersection/distance. U.S. NWS active coverage. Published zone boundaries can be used when installed; area-text-only products without a corresponding polygon remain unassessed. EONET geometry is approximate context. |
+| `GET /intelligence/timeline` | At most 700 available-feed records. U.S. NWS active snapshot; EONET one 30-day page of at most 200 events. This is not a complete global archive. |
+| `GET /intelligence/warnings/california` | Public, `no-store` bulletin with up to 30 current, timed NWS notices ordered by source severity and issue time. Returns source, retrieval time, original instructions and descriptive coverage. An unavailable feed returns `UNAVAILABLE` and an empty list. |
 | `POST /intelligence/route` | Exactly one of full `geometry` (polyline6) or `points` (2–20,000). Route 0.001–900 km; at most 60 candidate geometries and 8 million coordinate-work units. Returns original segment indices, nullable intersection/length, method and explicit truncation. |
 | `POST /intelligence/compare` | Two or three named destinations, identical radius/day filters. Separate USGS observations and source-geometry evidence; no safety ranking. |
 | `GET /intelligence/elevation` | Valid latitude/longitude. Open-Meteo/Copernicus GLO-90 elevation, source, time and limitations. One request/second process throttle; exact-location cache up to 24 hours/200 entries. Context is not susceptibility. |
@@ -226,11 +227,17 @@ These additive APIs preserve the older point-observation contracts. New source r
 | `GET/POST /locations` | Authenticated private list/create, at most 20 locations. Name, coordinates, radius and days are required. Monitoring starts off. |
 | `GET/DELETE /locations/{id}` | Owner-only; foreign IDs return 404. Delete cascades check history. |
 | `PATCH /locations/{id}/monitoring` | Required boolean `enabled`; explicit per-location opt-in. Does not turn on the server scheduler. |
-| `POST /locations/{id}/check`, `GET /locations/{id}/history` | Manual source check; at most 30 retained checks, independent source baselines and NEW/UPDATED changes. Failed/partial sources cannot establish disappearance. Baselines retain at most 1,000 identities/source. In-app history only. |
+| `POST /locations/{id}/check`, `GET /locations/{id}/history` | Manual source check; at most 30 retained checks, independent source baselines and NEW/UPDATED changes. Failed/partial sources cannot establish disappearance. Baselines retain at most 1,000 identities/source. In-app history and optional eligible place notifications. |
 | `GET /locations/configuration` | Actual scheduler state and supported in-app history channel. Optional scheduler: ten due locations per cycle, ten-minute eligibility, globally disabled by default. |
 | `GET/POST /journeys/{id}/areas` | Owner-only saved source-area assessment. Active journeys use recent reliable progress, otherwise full route. Remaps to original segment indices. Complete source failure retains earlier evidence/time with an error and new attempt time. |
 
-All paths above are relative to `/api/v1`. Unsafe methods retain CSRF checks; public intelligence reads retain process-local throttling. Source text is rendered as text. HTTPS source URLs are checked; upstream URLs are fixed. NWS/EONET snapshots have 60-second cache/backoff and a 2 MB body limit; user coordinates are not sent to these global/regional feeds. NWS severity is its own source classification, not the older normalized severity enum. Explicit source update references can be grouped only within the same source/authority; original records remain separate.
+All paths above are relative to `/api/v1`. Unsafe methods retain CSRF checks. Public intelligence reads retain process-local throttling. Source text is rendered as text. HTTPS source URLs are checked and upstream URLs are fixed. NWS and EONET snapshots use a 60-second cache, exponential retry delays capped at 15 minutes, and a 2 MB base response limit, extended to 12 MB for the U.S. national NWS snapshot. Source fetches exclude user coordinates. Source classifications are preserved. Explicit NWS update and cancellation references can change the status of earlier records from the same authority when both records are present.
+
+| Account API | Contract |
+| --- | --- |
+| `GET /history/earthquakes?page=0` | Up to 20 owned summaries with query, count, truncation and retrieval time plus `hasNext`. Pages from 0–1,000. Existing snapshot reads by ID remain available. |
+| `PATCH /locations/{id}` | CSRF-protected update of name, radius, lookback and per-place inbox filters. An empty hazard list accepts all alert types. A radius or lookback change resets the matching baseline. |
+| `GET /notifications?includePlaces=true` | Returns journey notices and owned saved-place notices. The default result continues to contain journey notices only. Place alerts have a `locationNotice` with original source severity, issue time and expiry. |
 
 Geometry uses JTS 1.20.0 for bounded planar topology with longitude unwrapping and spherical lengths. Polygon holes, boundaries and date-line crossings are supported; polar geometry beyond ±85° and work-limit cases are unassessed. Geometry intersection is not actual impact, a verified flood perimeter or a road closure. No down migrations were added. V12 adds private saved locations/checks; V13 adds saved journey-area evidence.
 
@@ -246,3 +253,19 @@ Geometry uses JTS 1.20.0 for bounded planar topology with longitude unwrapping a
 `POST /api/v1/intelligence/road-closures` accepts one polyline6 `geometry` or `points` array, using the existing 2–20,000-point and 0.001–900 km route limits. This is an on-demand read for Route Planning and Saved Journeys. The backend fetches a fixed Caltrans District 4 JSON URL with a five-minute cache, a one-minute retry window and a bounded payload. It does not send the trip coordinates to Caltrans or store the result. Routes outside a conservative Bay Area envelope skip the upstream request.
 
 The endpoint displays reported closure start or end points up to 500 m from an original route segment. It retains source road, facility, direction, reported closure type, start status, schedule, and source/retrieval times. A started closure requires the source start flag. Ended and canceled revisions are excluded. A source snapshot older than 30 minutes suppresses matching and reports `STALE`. Missing source data reports `UNAVAILABLE`. The check returns at most 30 results and explicitly flags work/item truncation. It does not establish that a route uses the reported road, direction or ramp or that unlisted roads are clear. The Caltrans portal publishes the data for applications and states its update schedule. [Feed](https://cwwp2.dot.ca.gov/lane-closure.html) · [Field definitions](https://cwwp2.dot.ca.gov/documentation/lcs/lcs-field-description.html).
+
+## Expansion continuation
+
+All paths are relative to `/api/v1`.
+
+| Path | Contract |
+| --- | --- |
+| `GET /intelligence/warnings/nws/{area}` | Bounded active bulletin for a valid U.S. state or served territory code. The California alias remains available. National active products supply the main intelligence feed. A regional read can report unavailable during a source outage or local provider backoff. |
+| `GET /intelligence/warnings/india` | NDMA SACHET CAP bulletin, unavailable until `SACHET_REPUBLICATION_APPROVED` is enabled. Preserves the original warning text and source time. A 304 reuses its corresponding cached source data rather than inserting a duplicate. |
+| `GET /intelligence/emergency/facilities` | Public fixed-category USGS or FEMA directory lookup. User-selected location is represented by 0.1-degree cells. USGS points are inventory records. Current shelter availability is time-sensitive and displayed only while fresh. |
+| `GET /intelligence/exposure/facilities?alertId=…&category=HOSPITAL` | Public lookup of USGS inventory points covered by a current NWS source polygon. Categories include hospital, fire/EMS and police. A missing warning, unsupported boundary or unavailable inventory returns no count. A limited inventory returns a partial count. |
+| `GET /history/events?from=YYYY-MM-DD&through=YYYY-MM-DD` | Session-authenticated, inclusive UTC date window of up to 90 days. Returns bounded EONET evidence and overlapping NWS history from approximately the last seven days, with per-source coverage. Public-source snapshot cache is bracketed by date window and has a bounded record count. |
+| `POST /intelligence/cascades` | CSRF-protected retrieval of source-backed mechanisms for a known server report. Results may include bounded source reports with overlapping times and geometry. This API has no connection to emergency alert generation. |
+| `GET /intelligence/climate?latitude=…&longitude=…` | On-demand, no-store ERA5 climatology at a 0.25-degree grid cell for UTC 1991–2020. Returns annual summaries, monthly normals, descriptive trends and missing-day counts. Off by default. Where authorized, `CUSTERRA_CLIMATE_ARCHIVE_ENABLED=true` enables the fixed Open-Meteo endpoint under a per-instance daily request budget and a bounded 30-day cache. |
+
+See the [NWS warning-zone guide](nws-zone-boundaries.md) for configuration and match semantics, and [place notifications](notifications.md) for quiet hours and delivery policy.

@@ -1,0 +1,121 @@
+{
+  "deviconCommit": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+  "license": "MIT",
+  "modification": "Original vector placed on a neutral contrast tile; marks remain their owners\u2019 property.",
+  "icons": [
+    {
+      "name": "java",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/java/java-original.svg",
+      "upstreamSha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d",
+      "localSha256": "ac0e5915edc0c023624f80ee0f7f8ab48521b0d162d8e0d7862549f1b50d5141"
+    },
+    {
+      "name": "python",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg",
+      "upstreamSha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2",
+      "localSha256": "27e4ec13b11f3e15394dae523e1b0f81b8e7b64b6d525414f0fbab13122d11d8"
+    },
+    {
+      "name": "javascript",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/javascript/javascript-original.svg",
+      "upstreamSha256": "0656ff65fc8eeacda5c78d7f9ffe91ec1eb919db64f56e0b7dcd460af4bbd36c",
+      "localSha256": "f6a60b038dd5a1dd820dea9b43d32f0f26bad4739c1b78e0d4ea6d15bed45b4e"
+    },
+    {
+      "name": "typescript",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg",
+      "upstreamSha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0",
+      "localSha256": "1e36ea931b90078466ad8ad00a389265760f5ab2497aa8d5d5d65cc0dcce045a"
+    },
+    {
+      "name": "html",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/html5/html5-original.svg",
+      "upstreamSha256": "34826e5b3315daadf4fa15f723a3c1d5ba4a89277bfd94e22ac4d7d3d54338c5",
+      "localSha256": "f18a4af71fc07eeaf75c2da686e53cc2b8ed0d708ab584b6127f466a6c854ad8"
+    },
+    {
+      "name": "css",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/css3/css3-original.svg",
+      "upstreamSha256": "36b7d94b657d571d3f94042acbf6a4c86a5301a222f83f4b4583ad2acf6e297d",
+      "localSha256": "9a3dc6dd7dadc7c465a9ae35ded2614670273fcad384fb4542512f0857901690"
+    },
+    {
+      "name": "spring",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/spring/spring-original.svg",
+      "upstreamSha256": "4bae92720d27acb7d8cde3bed758a26aed07cd81c353f59ab379b8dd651ff973",
+      "localSha256": "8a81243a1f857174f41cbb6d7dcb78bbc2f5d7aca340983f637215256c212bfe"
+    },
+    {
+      "name": "maven",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/maven/maven-original.svg",
+      "upstreamSha256": "eb546e1cfd7c0df769193160d2a03e1ec5243ae68eef48c70934a24ece6bbe31",
+      "localSha256": "ca80387020b276656af6be30ba18051d944160b33ff48ab31368c1282b8103af"
+    },
+    {
+      "name": "fastapi",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/fastapi/fastapi-original.svg",
+      "upstreamSha256": "7ef41f6a363b00ff595e6d0b933c025c92cbfae29dc1df24b2f6eb8b476ee486",
+      "localSha256": "15cb2a5b233a30c0566ada46647046c8ab852c8d12ed309b4d5c46f60c88024e"
+    },
+    {
+      "name": "react",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg",
+      "upstreamSha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f",
+      "localSha256": "489f075414c2f64247161f03711cbc65d76b8e66088e02c18e7d1c7a93b2eaee"
+    },
+    {
+      "name": "nextjs",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg",
+      "upstreamSha256": "d9435c4ede7133b376c0173a80226bb3856729366707cd96e9a66e39448d0288",
+      "localSha256": "88cadf0d6b6d545a69eec15253cefb3b873dc9dc962f29e27ff2ef730c60738d"
+    },
+    {
+      "name": "tailwind",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/tailwindcss/tailwindcss-original.svg",
+      "upstreamSha256": "f8cec54589553807eb603bcaf4e056aa090196211698b056542e3cc62a2f3448",
+      "localSha256": "8143fe0ac6fe95a45fc80aa88421d1408cb8783173176c402f9e132f0e52a76f"
+    },
+    {
+      "name": "postgresql",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postgresql/postgresql-original.svg",
+      "upstreamSha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443",
+      "localSha256": "52c56025594062f401f1c430ce4fac4503b6d5c5021063ff9fc39f0e28c08537"
+    },
+    {
+      "name": "docker",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg",
+      "upstreamSha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1",
+      "localSha256": "79f0bcfd433e5d6d1ddac698e9f75ae4535f4ca396f01182e6ef6108ffb26694"
+    },
+    {
+      "name": "git",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/git/git-original.svg",
+      "upstreamSha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983",
+      "localSha256": "cff1e928801abed537df8cf32dd46c30e7dc61c26e8fb5c752da05b9ec7b3242"
+    },
+    {
+      "name": "github",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/github/github-original.svg",
+      "upstreamSha256": "45262793de6292206a895ed63593cdb1eaed82074173f7f4b5bdb3e427ca805a",
+      "localSha256": "da21fbeb40e93d8bde134ccde62faab85db97fdba0c6268b5366e5d6873e5c6a"
+    },
+    {
+      "name": "githubactions",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/githubactions/githubactions-original.svg",
+      "upstreamSha256": "3a2524052ccf301d1a239f20cfef98d655e060c51cc29c5e94c867913899a47e",
+      "localSha256": "271a702d0a9aed41e6c1660bf3e62306e0d385f0820718f5035c5cfd07297bf7"
+    },
+    {
+      "name": "numpy",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/numpy/numpy-original.svg",
+      "upstreamSha256": "efd53b9bf8637500d43ece39fe7ac43c972066f7166e408c5fd13e7cb73d7a05",
+      "localSha256": "ab59b052dcbfe303e49984b304cb3648fdd57b592cd67bd6385dbd9340b17130"
+    },
+    {
+      "name": "scikitlearn",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/scikitlearn/scikitlearn-original.svg",
+      "upstreamSha256": "d60362a1c43c5571876ebaab923f7783f6f7d3bd64bd78cca765a451dc5e92e2",
+      "localSha256": "c90f799d6c5a48037f95762a8e211e1d5c3c0aee15313603dbf70fcbcec8c4a4"
+    }
+  ]
+}
