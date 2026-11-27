@@ -2,38 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { z } from 'zod';
+import { climateSchema, type ClimateProfile } from '../../types/climate';
 import { api } from '../../lib/api/journeyApi';
 import { formatTimestamp } from '../../lib/utils/dateUtils';
 
-const climateSchema = z.object({
-  referenceStart: z.literal('1991-01-01'),
-  referenceEnd: z.literal('2020-12-31'),
-  years: z.array(z.object({ year: z.number().int().min(1991).max(2020), meanTemperatureC: z.number().nullable(), precipitationMm: z.number().nonnegative().nullable() })).length(30),
-  monthlyNormals: z.array(z.object({ month: z.number().int().min(1).max(12), normalTemperatureC: z.number().nullable(), normalPrecipitationMm: z.number().nonnegative().nullable() })).length(12),
-  temperatureChangePerDecadeC: z.number().nullable(),
-  precipitationChangePerDecadeMm: z.number().nullable(),
-  missingTemperatureDays: z.number().int().nonnegative(),
-  missingPrecipitationDays: z.number().int().nonnegative(),
-  gridLatitude: z.number().min(-90).max(90),
-  gridLongitude: z.number().min(-180).max(180),
-  resolutionDegrees: z.literal(0.25),
-  retrievedAt: z.string().datetime({ offset: true }),
-  source: z.string(),
-  sourceUrl: z.literal('https://open-meteo.com/en/docs/historical-weather-api'),
-}).superRefine((value, context) => {
-  if (value.years.some((row, index) => row.year !== 1991 + index) || value.monthlyNormals.some((row, index) => row.month !== index + 1)) {
-    context.addIssue({ code: 'custom', message: 'Climate data contains duplicate or unordered periods' });
-  }
-});
-
-type Profile = z.infer<typeof climateSchema>;
 const months = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' });
 const number = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 const signed = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1, signDisplay: 'exceptZero' });
 const formatted = (value: number | null, unit: string, trend = false) => value === null ? 'Unavailable' : `${(trend ? signed : number).format(value)} ${unit}`;
 
-function ClimateResults({ profile }: { profile: Profile }) {
+function ClimateResults({ profile }: { profile: ClimateProfile }) {
   return <section className="feature-card" aria-labelledby="climate-baseline">
     <h2 id="climate-baseline">1991–2020 climate profile</h2>
     <p>ERA5 grid center {profile.gridLatitude.toFixed(2)}°, {profile.gridLongitude.toFixed(2)}° · {profile.resolutionDegrees}° grid · retrieved {formatTimestamp(profile.retrievedAt)}</p>
@@ -42,16 +20,21 @@ function ClimateResults({ profile }: { profile: Profile }) {
     <h3>Monthly normals</h3>
     <p>Each month averages the 30 matching calendar months. Precipitation is the average monthly total, including rain and snow water equivalent.</p>
     <div role="region" aria-label="Monthly climate normals table">
-      <table className="data-table" style={{ minWidth: 0 }}><thead><tr><th scope="col">Month</th><th scope="col">Mean temperature</th><th scope="col">Total precipitation</th></tr></thead>
+      <table className="data-table" style={{ minWidth: 0 }}><thead><tr><th scope="col">Month</th><th scope="col">Mean temperature</th><th scope="col">Total precipitation</th><th scope="col">Year-to-year precipitation variation</th></tr></thead>
         <tbody>{profile.monthlyNormals.map(month => <tr key={month.month}>
           <th scope="row">{months.format(new Date(Date.UTC(2000, month.month - 1, 1)))}</th>
-          <td>{formatted(month.normalTemperatureC, '°C')}</td><td>{formatted(month.normalPrecipitationMm, 'mm')}</td>
+          <td>{formatted(month.normalTemperatureC, '°C')}</td><td>{formatted(month.normalPrecipitationMm, 'mm')}</td><td>{formatted(month.precipitationStdDevMm ?? null, 'mm SD')}</td>
         </tr>)}</tbody>
       </table>
     </div>
     <details>
       <summary>Annual readings and fitted changes</summary>
-      <p>Over this historical period, fitted temperature change was {formatted(profile.temperatureChangePerDecadeC, '°C per decade', true)} and fitted annual precipitation change was {formatted(profile.precipitationChangePerDecadeMm, 'mm per decade', true)}. These linear fits describe the selected grid record and do not indicate statistical significance or future conditions.</p>
+      <p>Over this historical period, fitted temperature change was {formatted(profile.temperatureChangePerDecadeC, '°C per decade', true)} and fitted annual precipitation change was {formatted(profile.precipitationChangePerDecadeMm, 'mm per decade', true)}. These linear fits describe the selected historical grid record.</p>
+      {(profile.temperatureFit || profile.precipitationFit) && <>
+        <p>Approximate 95% fit intervals account for residual correlation across up to three years. They describe uncertainty in the historical linear slope. They exclude reanalysis measurement uncertainty and future climate uncertainty.</p>
+        <ul>{profile.temperatureFit && <li>Temperature {formatted(profile.temperatureFit.lower95, '°C', true)} to {formatted(profile.temperatureFit.upper95, '°C per decade', true)}</li>}
+          {profile.precipitationFit && <li>Precipitation {formatted(profile.precipitationFit.lower95, 'mm', true)} to {formatted(profile.precipitationFit.upper95, 'mm per decade', true)}</li>}</ul>
+      </>}
       <div role="region" aria-label="Annual climate profile table">
         <table className="data-table" style={{ minWidth: 0 }}><thead><tr><th scope="col">Year</th><th scope="col">Mean temperature</th><th scope="col">Total precipitation</th></tr></thead>
           <tbody>{profile.years.map(year => <tr key={year.year}>
@@ -65,7 +48,7 @@ function ClimateResults({ profile }: { profile: Profile }) {
 
 export default function ClimateWorkspace() {
   const inFlight = useRef<AbortController | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [profile, setProfile] = useState<ClimateProfile | null>(null);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => () => inFlight.current?.abort(), []);

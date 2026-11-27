@@ -30,6 +30,12 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 @SpringBootTest @AutoConfigureMockMvc
 @EnabledIfEnvironmentVariable(named="CUSTERRA_LOAD_TESTS",matches="true")
 class LocalLoadTests {
+    @Autowired org.springframework.security.core.userdetails.UserDetailsService users;
+
+    private org.springframework.test.web.servlet.request.RequestPostProcessor accountUser(String username) {
+        return user(users.loadUserByUsername(username));
+    }
+
     @Autowired MockMvc mvc;@Autowired JdbcTemplate jdbc;@Autowired AccountRepository accounts;
     @Autowired PasswordEncoder passwords;@Autowired ApiClientService clients;@Autowired ObjectMapper json;
     @MockitoBean NearbyHazardService nearby;
@@ -56,8 +62,8 @@ class LocalLoadTests {
                         case "route"->post("/api/v1/routes/assessment").with(csrf()).contentType("application/json").content(route);
                         case "risk"->get("/api/v1/risk/location?latitude=0&longitude=0");
                         case "authentication"->post("/api/v1/auth/login").with(csrf()).param("username",username).param("password","Local-fixture-password-2026");
-                        case "saved_journeys"->post("/api/v1/journeys").with(user(username)).with(csrf()).contentType("application/json").content("{\"name\":\"Load fixture\",\"route\":"+route+"}");
-                        case "notifications"->get("/api/v1/notifications").with(user(username));
+                        case "saved_journeys"->post("/api/v1/journeys").with(accountUser(username)).with(csrf()).contentType("application/json").content("{\"name\":\"Load fixture\",\"route\":"+route+"}");
+                        case "notifications"->get("/api/v1/notifications").with(accountUser(username));
                         default->get("/api/v1/b2b/hazards/nearby?latitude=0&longitude=0").header("Authorization","Bearer "+issued.apiKey());
                     };
                     long start=System.nanoTime();var response=mvc.perform(request).andReturn().getResponse();

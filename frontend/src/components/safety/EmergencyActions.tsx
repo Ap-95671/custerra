@@ -1,10 +1,13 @@
 'use client';
+import { useLocale } from '../../lib/i18n/locale';
 
 import { useState } from 'react';
 import { prepareOfflineReader } from '../../offline/cacheManager';
 import NearbyFacilities from './NearbyFacilities';
 
 export default function EmergencyActions() {
+  const { t } = useLocale();
+
   const [position, setPosition] = useState<GeolocationCoordinates | null>(null);
   const location = position ? position.latitude.toFixed(5) + ', ' + position.longitude.toFixed(5)
     + ' (device accuracy about ' + Math.ceil(position.accuracy) + ' m)' : '';
@@ -72,31 +75,31 @@ export default function EmergencyActions() {
 
   return <>
     <section className="feature-card" aria-labelledby="emergency-location">
-      <h2 id="emergency-location">Your location</h2>
+      <h2 id="emergency-location">{t("Your location")}</h2>
       <p>Display coordinates to read to a dispatcher or copy to a message. Showing coordinates keeps them on this screen. Facility searches and sharing are separate actions.</p>
       <div className="emergency-actions">
-        <button type="button" onClick={locate} disabled={locating}>Show my location</button>
-        {location && <><button type="button" onClick={copy}>Copy location</button><button type="button" onClick={() => { setPosition(null); setIncludeLocation(false); setLocationStatus('Location cleared.'); }}>Clear location</button></>}
+        <button type="button" onClick={locate} disabled={locating}>{t("Show my location")}</button>
+        {location && <><button type="button" onClick={copy}>{t("Copy location")}</button><button type="button" onClick={() => { setPosition(null); setIncludeLocation(false); setLocationStatus('Location cleared.'); }}>{t("Clear location")}</button></>}
       </div>
       {location && <p className="emergency-coordinate">{location}</p>}
-      <p role="status">{locationStatus}</p>
+      <p role="status">{t(locationStatus)}</p>
     </section>
     <NearbyFacilities key={position ? position.latitude + ',' + position.longitude : 'unset'} position={position}/>
     <section className="feature-card" aria-labelledby="emergency-check-in">
-      <h2 id="emergency-check-in">Check in with someone you trust</h2>
+      <h2 id="emergency-check-in">{t("Check in with someone you trust")}</h2>
       <p>Prepare a message and choose the recipient in your messaging app.</p>
       {location && <label className="check-inline"><input type="checkbox" checked={includeLocation} onChange={event => setIncludeLocation(event.target.checked)}/> Include my displayed coordinates</label>}
-      <div className="emergency-actions"><button type="button" onClick={shareCheckIn}>Share a check-in</button></div>
-      <p role="status">{checkInStatus}</p>
+      <div className="emergency-actions"><button type="button" onClick={shareCheckIn}>{t("Share a check-in")}</button></div>
+      <p role="status">{t(checkInStatus)}</p>
     </section>
     <section className="feature-card" aria-labelledby="emergency-offline">
-      <h2 id="emergency-offline">Low-data and offline access</h2>
+      <h2 id="emergency-offline">{t("Low-data and offline access")}</h2>
       <p>The text-only reference contains emergency numbers and basic guidance. Live warnings and directories need a connection.</p>
       <div className="emergency-actions">
-        <a className="button" href="/emergency-offline.html">Open text-only reference</a>
-        <button type="button" onClick={saveOffline} disabled={saving}>Save emergency reference</button>
+        <a className="button" href="/emergency-offline.html">{t("Open text-only reference")}</a>
+        <button type="button" onClick={saveOffline} disabled={saving}>{t("Save emergency reference")}</button>
       </div>
-      <p role="status">{offlineStatus}</p>
+      <p role="status">{t(offlineStatus)}</p>
     </section>
   </>;
 }

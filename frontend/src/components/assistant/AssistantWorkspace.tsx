@@ -9,14 +9,15 @@ import { getNearby } from '../../lib/api/apiClient';
 import { getOfficialBulletin, officialAreas } from '../../lib/api/officialWarningApi';
 import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { querySchema, safeSourceUrl } from '../../types/hazard';
+import { climateSchema } from '../../types/climate';
 import { archiveSchema } from '../../types/history';
 import { savedAreasSchema } from '../../types/intelligence';
 import { journeySchema, type Journey } from '../../types/journey';
-import { historyBriefing, interpretQuestion, knowledgeBriefing, nearbyBriefing, travelBriefing, warningBriefing,
+import { climateBriefing, historyBriefing, interpretQuestion, knowledgeBriefing, nearbyBriefing, travelBriefing, warningBriefing,
   warningInstructionVisible, type Briefing, type Citation, type Intent } from '../../lib/briefing';
 
 const examples = ['Show current hazards', 'Find official flood alerts', 'Look up historical cyclones',
-  'Review my saved journey', 'How should I prepare for a wildfire?', 'Show satellite observations', 'Can you predict earthquakes?'];
+  'Review my saved journey', 'How should I prepare for a wildfire?', 'Show satellite observations', 'Show a climate profile', 'Explain population exposure', 'How does flood simulation work?', 'Can you predict earthquakes?'];
 
 function Source({ source }: { source: Citation }) {
   const href = source.url === '/map' ? source.url : safeSourceUrl(source.url);
@@ -79,6 +80,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
   const archive = intent.topic === 'history';
   const official = intent.topic === 'official';
   const satellite = intent.topic === 'satellite';
+  const climate = intent.topic === 'climate';
 
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => {
@@ -122,7 +124,11 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
       } else if (official) {
         const area = String(values.get('area'));
         const result = await getOfficialBulletin(area, controller.signal);
-        answer = warningBriefing(result, area, Date.now(), intent.hazard);
+        answer = warningBriefing(result, area, Date.now(), intent.hazard, intent.hazards);
+      } else if (climate) {
+        const coordinates = new URLSearchParams({ latitude: String(values.get('latitude')), longitude: String(values.get('longitude')) });
+        const profile = await api('intelligence/climate?' + coordinates, climateSchema, 'GET', undefined, controller.signal);
+        answer = climateBriefing(profile);
       } else {
         const query = querySchema.safeParse({ latitude: Number(values.get('latitude')), longitude: Number(values.get('longitude')),
           radiusKm: Number(values.get('radius')), days: satellite ? 3 : 7 });
@@ -131,7 +137,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
       }
       if (!controller.signal.aborted) onAnswer(answer);
     } catch (failure) {
-      if (!controller.signal.aborted) setError(failure instanceof z.ZodError ? 'The source returned an unexpected response.'
+      if (!controller.signal.aborted) setError(climate ? 'A licensed climate archive could not return a complete profile for this request.' : failure instanceof z.ZodError ? 'The source returned an unexpected response.'
         : failure instanceof Error ? failure.message : 'Evidence could not be retrieved.');
     } finally {
       pending.current = null;
@@ -141,7 +147,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
 
   return <form className="feature-card" onSubmit={retrieve}>
     <h2>{travel ? 'Review a saved journey' : archive ? 'Choose historical dates' : official ? 'Choose a warning area'
-      : satellite ? 'Look up recent thermal detections' : 'Choose a location'}</h2>
+      : satellite ? 'Look up recent thermal detections' : climate ? 'Choose a climate grid location' : 'Choose a location'}</h2>
     {travel ? ownedJourneys ? <JourneyChoice journeys={ownedJourneys} choice={choice} setChoice={setChoice}/>
       : listError === owner ? <p role="alert">Saved journeys are unavailable. <Link href="/journeys">Open saved journeys</Link></p>
         : <p role="status">Loading saved journeys…</p> : archive ? <>
@@ -156,9 +162,9 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
       <div className="feature-fields">
         <label>Latitude<input name="latitude" type="number" min="-90" max="90" step="any" required/></label>
         <label>Longitude<input name="longitude" type="number" min="-180" max="180" step="any" required/></label>
-        <label>Radius (km)<input name="radius" type="number" min="1" max="1000" defaultValue="100" required/></label>
+        {!climate && <label>Radius (km)<input name="radius" type="number" min="1" max="1000" defaultValue="100" required/></label>}
       </div>
-      <p>{satellite ? 'Search potential thermal detections from the last three days. ' : 'Search source records from the last seven days. '}
+      <p>{satellite ? 'Search potential thermal detections from the last three days. ' : climate ? 'Retrieve the 1991–2020 historical ERA5 reference profile.' : 'Search source records from the last seven days. '}
         {satellite && <Link href="/satellite">Compare dated satellite imagery</Link>}
       </p>
     </>}

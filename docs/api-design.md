@@ -218,6 +218,8 @@ These additive APIs preserve the older point-observation contracts. New source r
 | --- | --- |
 | `GET /intelligence/nearby` | Latitude/longitude, radius 1–1,000 km, days 1–30. Source-geometry intersection/distance. U.S. NWS active coverage. Published zone boundaries can be used when installed; area-text-only products without a corresponding polygon remain unassessed. EONET geometry is approximate context. |
 | `GET /intelligence/timeline` | At most 700 available-feed records. U.S. NWS active snapshot; EONET one 30-day page of at most 200 events. This is not a complete global archive. |
+| `GET /intelligence/wildfire-perimeters` | Public NIFC WFIGS snapshot ordered by publisher update time, with up to 100 validated wildfire polygons. Returns separate mapping, source update and retrieval dates plus the number of rejected records, explicit truncation and coverage. Prescribed fires are excluded. |
+| `POST /intelligence/wildfire-perimeters/route` | Public route evidence read with CSRF. Accepts one `geometry` polyline6 or `points` array of up to 20,000 vertices, up to 900 km. Returns up to 30 matching incident records with the original intersecting segment indices and approximate length within each perimeter. The national provider request contains no route coordinates. |
 | `GET /intelligence/warnings/california` | Public, `no-store` bulletin with up to 30 current, timed NWS notices ordered by source severity and issue time. Returns source, retrieval time, original instructions and descriptive coverage. An unavailable feed returns `UNAVAILABLE` and an empty list. |
 | `POST /intelligence/route` | Exactly one of full `geometry` (polyline6) or `points` (2–20,000). Route 0.001–900 km; at most 60 candidate geometries and 8 million coordinate-work units. Returns original segment indices, nullable intersection/length, method and explicit truncation. |
 | `POST /intelligence/compare` | Two or three named destinations, identical radius/day filters. Separate USGS observations and source-geometry evidence; no safety ranking. |
@@ -269,3 +271,18 @@ All paths are relative to `/api/v1`.
 | `GET /intelligence/climate?latitude=…&longitude=…` | On-demand, no-store ERA5 climatology at a 0.25-degree grid cell for UTC 1991–2020. Returns annual summaries, monthly normals, descriptive trends and missing-day counts. Off by default. Where authorized, `CUSTERRA_CLIMATE_ARCHIVE_ENABLED=true` enables the fixed Open-Meteo endpoint under a per-instance daily request budget and a bounded 30-day cache. |
 
 See the [NWS warning-zone guide](nws-zone-boundaries.md) for configuration and match semantics, and [place notifications](notifications.md) for quiet hours and delivery policy.
+
+The wildfire snapshot uses a fixed query with `maxAllowableOffset=0.0002` in geographic output units. Results omit unsupported geometries. The instance refreshes after five minutes, can serve a previously retrieved snapshot marked `STALE` for up to one hour, and waits 45 seconds after a failed attempt. Route matching uses the same validated snapshot geometry as the maps and skips work beyond eight million coordinate/route parts. A no-match result is limited to checked perimeters. WFIGS polygons are mapping products and can differ from the active fire front and evacuation areas. [NIFC WFIGS source](https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824)
+
+## Third-cycle workspaces
+
+All account, family, community, and organization subresources require the Spring session. Mutating requests use the existing CSRF token. Private responses are served without browser caching.
+
+| API | Behavior |
+| --- | --- |
+| `GET /api/v1/auth/account/export` | Streams JSON format version 1 from an account-consistent snapshot. It excludes authentication credentials, reusable keys, and other users' private share content. |
+| `DELETE /api/v1/auth/account/location-history`, `POST /api/v1/auth/account/delete` | Clears retained journey positions, place checks and outgoing family location grants. Account deletion requires the current password, discards owned data, and invalidates old account IDs across sessions. Transfer owned organizations first if their data must remain available. |
+| `/api/v1/family/contacts` and `/api/v1/family/shares` | Username invitations, acceptance and revocation, separately authorized grants, explicit open and access logging, and acknowledgements. Location grants last at most 60 minutes, with at most one active location per contact and sender. Other grant types last at most 24 hours. Audit history is bounded to 90 days. |
+| `/api/v1/community/reports`, `/api/v1/community/moderation`, and `/api/v1/community/observations` | Owner reports and versioned edits, moderator queue, decisions, review history, flags, and a sanitized verified-observation projection. Photos are private re-encoded PNGs. Assign moderation to a reviewed account UUID through `community_moderator`; the application has no self-grant path. |
+| `/api/v1/organizations` | Tenant-scoped membership, invitations, ownership transfer, asset inventory and evidence, audit, and export. Existing personal developer plans and scoped API keys retain their current behavior. |
+| `GET /api/v1/intelligence/exposure/population`, `POST /api/v1/intelligence/exposure/population` | Metadata and bounded center-of-cell WGS84 Polygon or MultiPolygon screening against a versioned Nepal WorldPop raster. The API reports coverage and potential population overlap. |

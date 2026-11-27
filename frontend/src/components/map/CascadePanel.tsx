@@ -18,6 +18,7 @@ const resultSchema = z.object({
 
 export default function CascadePanel({ item }: { item: IntelligenceItem }) {
   const [result, setResult] = useState<z.infer<typeof resultSchema> | null>(null);
+  const [selected, setSelected] = useState(0);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const active = useRef<AbortController | null>(null);
@@ -30,7 +31,7 @@ export default function CascadePanel({ item }: { item: IntelligenceItem }) {
     setBusy(true); setError('');
     try {
       const data = await api('intelligence/cascades', resultSchema, 'POST', { source: item.event.source, id: item.event.id }, controller.signal);
-      if (!controller.signal.aborted) setResult(data);
+      if (!controller.signal.aborted) { setResult(data); setSelected(0); }
     } catch {
       if (!controller.signal.aborted) setError('The source report or cascade context could not be retrieved.');
     } finally {
@@ -38,6 +39,7 @@ export default function CascadePanel({ item }: { item: IntelligenceItem }) {
     }
   }
 
+  const mechanism = result?.mechanisms[selected];
   return <details>
     <summary>Secondary hazard context</summary>
     <p>Review related physical mechanisms and overlapping reports. Use official notices for warnings.</p>
@@ -47,14 +49,22 @@ export default function CascadePanel({ item }: { item: IntelligenceItem }) {
     {result && <>
       <p className="timestamp">Checked {formatTimestamp(result.assessedAt)}</p>
       {result.mechanisms.length === 0 && <p>No mechanism matched the available source evidence.</p>}
-      {result.mechanisms.map(rule => <section key={rule.title}>
-        <h3>{rule.title}</h3>
-        <p>{rule.mechanism} <a href={safeSourceUrl(rule.reference)}>Scientific source</a></p>
-        <p>{rule.assessment === 'OVERLAPPING_REPORTS' ? 'Reports overlap in source geometry and time. Causation is unverified.' : 'Physical mechanism only. Local occurrence is unverified.'}</p>
-        {rule.related.length > 0 && <ul>{rule.related.map(report => <li key={report.url + report.issuedAt}>
-          <a href={safeSourceUrl(report.url)}>{report.title}</a> · {report.source} · {formatTimestamp(report.issuedAt)}
-        </li>)}</ul>}
-      </section>)}
+      {mechanism && <div className="cascade-graph" aria-label="Source report and related hazard mechanisms">
+        <p className="cascade-origin"><strong>{item.event.title}</strong><br /><small>{item.event.source} · {formatTimestamp(item.event.issuedAt)}</small></p>
+        <ul className="cascade-branches">{result.mechanisms.map((rule,index) => <li key={rule.title}>
+          <button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)}>
+            {rule.title}<small>{rule.assessment === 'OVERLAPPING_REPORTS' ? `${rule.related.length} overlapping source reports` : 'Documented mechanism'}</small>
+          </button>
+        </li>)}</ul>
+        <section aria-live="polite">
+          <h3>{mechanism.title}</h3>
+          <p>{mechanism.mechanism} <a href={safeSourceUrl(mechanism.reference)}>Scientific source</a></p>
+          <p>{mechanism.assessment === 'OVERLAPPING_REPORTS' ? 'Reports overlap in source geometry and time. Causation is unverified.' : 'Physical mechanism only. Local occurrence is unverified.'}</p>
+          {mechanism.related.length > 0 && <ul>{mechanism.related.map(report => <li key={report.url + report.issuedAt}>
+            <a href={safeSourceUrl(report.url)}>{report.title}</a> · {report.source} · {formatTimestamp(report.issuedAt)}
+          </li>)}</ul>}
+        </section>
+      </div>}
     </>}
   </details>;
 }

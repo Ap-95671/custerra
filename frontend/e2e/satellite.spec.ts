@@ -66,3 +66,26 @@ test('applies new dates and an attributed radar layer while preserving an archiv
   await opacity.press('ArrowLeft');
   await expect(opacity).toHaveAttribute('aria-valuetext', '74%');
 });
+
+test('wildfire reference remains visible across the imagery divider and has a separate mapping date', async ({ page }) => {
+  await fixture(page);
+  const now = '2026-11-27T11:00:00Z';
+  await page.route('**/api/v1/intelligence/wildfire-perimeters', route => route.fulfill({ json: {
+    coverage: 'PARTIAL', retrievedAt: now, sourceUrl: 'https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824',
+    rejected: 0, truncated: false,
+    items: [{ latitude: 30, longitude: -99.1,
+      incident: { id: 1, name: 'Synthetic reference fire', mappedAt: '2026-11-26T11:00:00Z', sourceUpdatedAt: now, sourceAcres: 300 },
+      geometry: { type: 'Polygon', coordinates: [[[-99.15,29.95],[-99.05,29.95],[-99.05,30.05],[-99.15,30.05],[-99.15,29.95]]] },
+    }],
+  } }));
+  await page.goto('/satellite?latitude=30&longitude=-99.1');
+  await page.getByRole('button', { name: 'Load wildfire perimeter reference' }).click();
+  const outline = page.locator('.leaflet-overlay-pane .satellite-wildfire');
+  await expect(outline).toBeVisible();
+  await page.getByRole('slider', { name: 'Comparison slider' }).press('Home');
+  await expect(outline).toBeVisible();
+  await page.getByText('View incident mapping dates', { exact: true }).click();
+  await expect(page.getByText(/Synthetic reference fire · Mapped .*source updated/)).toBeVisible();
+  await page.getByRole('button', { name: 'Hide wildfire perimeter reference' }).click();
+  await expect(outline).toHaveCount(0);
+});

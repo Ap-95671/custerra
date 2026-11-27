@@ -122,6 +122,29 @@ test('selecting an exposed segment focuses the existing geometry without another
   await expect(page.locator('.selected-route-segment')).toHaveCount(1);expect(requests).toBe(1);
 });
 
+test('published wildfire perimeter shows mapping date and selects the intersecting route segment', async ({ page }) => {
+  await setup(page);
+  let requests = 0;
+  await page.route('**/api/v1/intelligence/wildfire-perimeters/route', route => {
+    requests++;
+    expect(route.request().postDataJSON()).toEqual({ geometry: planned.geometry });
+    return route.fulfill({ json: { coverage: 'PARTIAL', retrievedAt: time,
+      sourceUrl: 'https://www.arcgis.com/home/item.html?id=d1c32af3212341869b3c810f1a215824', rejected: 1, truncated: false,
+      items: [{ incident: { id: 1, name: 'Synthetic wildfire', mappedAt: '2026-10-07T12:00:00Z', sourceUpdatedAt: time, sourceAcres: 400 },
+        spatial: { intersects: true, lengthWithinKm: 1.25, segmentIndices: [0], method: 'FIXTURE' } }],
+    } });
+  });
+  await page.goto('/routes');
+  await choose(page);
+  await page.getByRole('button', { name: 'Analyze route', exact: true }).click();
+  await page.getByRole('button', { name: 'Check wildfire perimeters' }).click();
+  await expect(page.getByText(/1.25 km of route inside the mapped perimeter/)).toBeVisible();
+  await expect(page.getByText(/Mapped .*source updated/)).toBeVisible();
+  await page.getByRole('button', { name: 'Inspect first matching segment 1' }).click();
+  await expect(page.locator('.selected-route-segment')).toHaveCount(1);
+  expect(requests).toBe(1);
+});
+
  test('provider alternatives retain geometry and source-area selection uses original segments',async({page})=>{
   await setup(page);let plans=0;
   await page.route('**/api/v1/routes/alternatives',r=>{plans++;return r.fulfill({json:{routes:[planned,{...planned,geometry:'??_c`|@_c`|@~b`|@_c`|@',distanceKm:270,durationSeconds:9000,segmentCount:2}],retrievedAt:time,limitations:['Synthetic fixture, no safety ranking.']}});});

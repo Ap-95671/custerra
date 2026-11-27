@@ -6,7 +6,9 @@ import dynamic from 'next/dynamic';
 import PlaceSearch from './PlaceSearch';
 import AreaExposurePanel from './AreaExposurePanel';
 import RouteAlternatives, { type AlternativeEvidence } from './RouteAlternatives';
+import RouteTimingPanel from './RouteTimingPanel';
 import RoadClosuresPanel from './RoadClosuresPanel';
+import WildfirePerimetersPanel from './WildfirePerimetersPanel';
 import type { RouteExposure } from '../../types/intelligence';
 import { useSession } from '../auth/SessionProvider';
 import { useRouteDraft } from '../layout/NavigationDrafts';
@@ -93,7 +95,9 @@ export default function RoutePlanner({ onSaved }: { onSaved?: (journey: Journey)
       {saved && <p role="status">Journey saved. You can start it in Saved journeys. Location sharing is optional.</p>}
       <AreaExposurePanel key={`areas:${result.geometry}`} geometry={result.geometry} comparedArea={comparedArea}
         onChange={setAreaExposure} onSelectSegment={setSelectedSegment}/>
+      {selectedArea && <RouteTimingPanel exposure={selectedArea} duration={result.durationSeconds} />}
       <RoadClosuresPanel key={`closures:${result.geometry}`} route={{ geometry: result.geometry }} onSelectSegment={setSelectedSegment}/>
+      <WildfirePerimetersPanel key={`wildfire:${result.geometry}`} route={{ geometry: result.geometry }} onSelectSegment={setSelectedSegment}/>
       <ul>{result.limitations.map(note => <li key={note}>{displayLabel(note)}</li>)}</ul>
     </section>}
   </div></section>;

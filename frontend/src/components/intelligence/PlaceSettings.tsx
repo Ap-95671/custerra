@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useLocale } from '../../lib/i18n/locale';
 import Link from 'next/link';
 import type { z } from 'zod';
 import { displayLabel } from '../../lib/utils/displayLabels';
@@ -9,6 +10,8 @@ export type PlaceSettingsInput = Pick<Place, 'name' | 'radiusKm' | 'days' | 'not
 const severityLabels = { UNKNOWN: 'Any severity', LOW: 'Minor or higher', MODERATE: 'Moderate or higher', HIGH: 'Severe or higher', CRITICAL: 'Extreme only' };
 
 export default function PlaceSettings({ place, busy, onSave }: { place: Place; busy: boolean; onSave: (input: PlaceSettingsInput) => void }) {
+  const { t } = useLocale();
+
   const [pushEnabled, setPushEnabled] = useState(place.pushPreferences.enabled);
   const [quietHoursEnabled, setQuietHoursEnabled] = useState(place.pushPreferences.quietHours !== null);
   const [scheduleError, setScheduleError] = useState('');
@@ -48,7 +51,7 @@ export default function PlaceSettings({ place, busy, onSave }: { place: Place; b
       </div>
       <label className="check-inline"><input type="checkbox" name="notifications" defaultChecked={place.notificationsOptIn}/> Send matching official alert changes to the inbox</label>
       <fieldset>
-        <legend>Browser delivery</legend>
+        <legend>{t("Browser delivery")}</legend>
         <label className="check-inline"><input type="checkbox" checked={pushEnabled}
           onChange={event => setPushEnabled(event.target.checked)}/> Send browser alerts for this place</label>
         <p>Browser alerts require monitoring, inbox alerts and a subscribed browser. <Link href="/alerts">Manage browser delivery</Link>.</p>
@@ -67,7 +70,7 @@ export default function PlaceSettings({ place, busy, onSave }: { place: Place; b
         </>}
         {scheduleError && <p role="alert">{scheduleError}</p>}
       </fieldset>
-      <fieldset><legend>Hazards to include</legend>
+      <fieldset><legend>{t("Hazards to include")}</legend>
         <p>Leave all unchecked to include every hazard reported by the alert feed. Account notification preferences also apply.</p>
         <div className="feature-fields">{watchHazards.map(hazard => <label className="check-inline" key={hazard}>
           <input type="checkbox" name="hazards" value={hazard} defaultChecked={place.hazardTypes.includes(hazard)}/> {displayLabel(hazard)}

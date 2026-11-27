@@ -437,3 +437,29 @@ input:not([type=checkbox]):not([type=radio]), select, textarea { border-color: v
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+
+.coordinate-picker {
+  height: clamp(12rem, 30vh, 20rem);
+  margin-block: .8rem;
+  isolation: isolate;
+  z-index: 0;
+}
+.community-workspace article { margin-block: .8rem; }
+.community-observation { border-inline-start: 3px solid #b58360; }
+.community-photo { display: block; max-width: 100%; max-height: 32rem; margin-block: .75rem; }
+.feature-card textarea { width: 100%; min-width: 0; }
+
+.earth-canvas .maplibregl-ctrl-top-right { top: 8px; right: 4px; }
+.earth-canvas .maplibregl-ctrl-attrib { font-size: 11px; padding-inline: .4rem; }
+.explorer-page > .page-heading { flex-wrap: wrap; }
+.simulation-workspace > .feature-card { margin-block: 1rem; }
+.widget-preview { display: block; max-width: 100%; border: 1px solid var(--line); }
+
+.cascade-origin { margin-block-end: 0; padding: .5rem .75rem; background: var(--surface-raised); }
+.cascade-branches { margin-block: .5rem 1rem; padding-inline-start: 1rem; border-inline-start: 1px solid var(--line); list-style: none; }
+.cascade-branches li { margin-block: .4rem; }
+.cascade-branches button { width: 100%; text-align: start; overflow-wrap: anywhere; }
+.cascade-branches small { display: block; color: var(--muted); }
+.cascade-branches button[aria-pressed="true"] { border-color: var(--accent); }
+.operational:lang(hi), .public-root:lang(hi) { font-family: "Noto Sans Devanagari", "Kohinoor Devanagari", Mangal, system-ui, sans-serif; }
+.map-canvas.earth-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

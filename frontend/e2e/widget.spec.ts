@@ -53,3 +53,21 @@ test('an offline public widget never falls back to the private journey reader', 
   await expect(widget.goto('/hazard-widget.html?view=warnings&area=MD')).rejects.toThrow();
   await expect(widget.getByRole('heading',{name:'Offline journey copies'})).toHaveCount(0);
 });
+
+test('map widget operates on public earthquake locations and can focus a report', async ({page}) => {
+  await page.route('**/api/v1/**', route => {
+    expect(route.request().headers().cookie).toBeUndefined();
+    expect(route.request().url()).toContain('/hazards/nearby?');
+    return route.fulfill({ json: { coverageStatus: 'PARTIAL', fetchedAt: new Date().toISOString(), items: [
+      { distanceKm: 2, event: { title: 'Map fixture earthquake', startedAt: new Date().toISOString(),
+        latitude: 35.01, longitude: 139.99, sourceUrl: 'https://earthquake.usgs.gov/earthquakes/eventpage/fixture' } },
+    ] } });
+  });
+  await page.goto('/hazard-widget.html?view=map&latitude=35&longitude=140');
+  await expect(page.getByRole('region', { name: 'Earthquake location map' })).toBeVisible();
+  await page.getByRole('button', { name: 'Show on map: Map fixture earthquake' }).click();
+  await expect(page.getByText('Map fixture earthquake · 2.0 km from the search point')).toBeVisible();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Reset map' }).click();
+  await expect(page.locator('#map-selection')).toHaveText('');
+});

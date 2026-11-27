@@ -109,7 +109,7 @@ function InsightsContent(){
     }
   }
 
-  return <main className="feature-page"><div className="page-heading"><div><h1>Hazard reports and context</h1></div><div className="feature-actions"><Link className="button" href="/insights/assistant">Ask Custerra Intelligence</Link><Link className="button" href="/satellite">Satellite imagery</Link><Link className="button" href="/insights/climate">Climate profile</Link></div></div>
+  return <main className="feature-page"><div className="page-heading"><div><h1>Hazard reports and context</h1></div><div className="feature-actions"><Link className="button" href="/insights/assistant">Ask Custerra Intelligence</Link><Link className="button" href="/satellite">Satellite imagery</Link><Link className="button" href="/insights/climate">Climate profile</Link><Link className="button" href="/insights/simulation">Simulation laboratory</Link><Link className="button" href="/insights/exposure">Population exposure</Link></div></div>
     <div className="insights-tabs" role="tablist" aria-label="Intelligence views">
       {insightViews.map(([id, label], index) => <button key={id} role="tab" aria-selected={view === id} aria-controls={`insight-${id}`}
         id={`insight-tab-${id}`} tabIndex={view === id ? 0 : -1} onClick={() => switchView(id)}

@@ -2,14 +2,18 @@
 
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { archiveStart, baseProducts, isoDay, overlayProducts, type Imagery, type ImageryOverlay, type ImagerySelection, type Product } from '../../lib/maps/gibs';
+import { api } from '../../lib/api/journeyApi';
+import { formatTimestamp } from '../../lib/utils/dateUtils';
+import { wildfireCoverageMessage, wildfireMapSchema, wildfireSource, type WildfireMapReport } from '../../types/wildfire';
 import styles from './satellite.module.css';
 
 const SatelliteMap = dynamic(() => import('./SatelliteMap'), {
   ssr: false,
   loading: () => <div className={styles.pending} role="status">Loading satellite map…</div>,
 });
+const noWildfires: WildfireMapReport['items'] = [];
 
 function DateInput({ label, name, initial, today }: { label: string; name: string; initial: string; today: string }) {
   return <label>{label} (UTC)
@@ -30,8 +34,29 @@ export default function SatelliteWorkspace({ initial, latitude, longitude, zoom,
   const [split, setSplit] = useState(50);
   const [overlayOpacity, setOverlayOpacity] = useState(75);
   const [error, setError] = useState(invalidLinkedDates ? 'The linked dates are outside the archive or out of order. Choose new dates to compare.' : '');
+  const [perimeters, setPerimeters] = useState<WildfireMapReport | null>(null);
+  const [checkingPerimeters, setCheckingPerimeters] = useState(false);
+  const [perimetersFailed, setPerimetersFailed] = useState(false);
+  const fireRequest = useRef<AbortController | null>(null);
+  useEffect(() => () => fireRequest.current?.abort(), []);
   const imagery: Product = baseProducts[selection.imagery];
   const overlay: Product | undefined = selection.overlay ? overlayProducts[selection.overlay] : undefined;
+
+  async function loadPerimeters() {
+    const request = new AbortController();
+    fireRequest.current = request;
+    setCheckingPerimeters(true);
+    setPerimetersFailed(false);
+    setPerimeters(null);
+    try {
+      const report = await api('intelligence/wildfire-perimeters', wildfireMapSchema, 'GET', undefined, request.signal);
+      if (!request.signal.aborted) setPerimeters(report);
+    } catch {
+      if (!request.signal.aborted) setPerimetersFailed(true);
+    } finally {
+      if (!request.signal.aborted) setCheckingPerimeters(false);
+    }
+  }
 
   function apply(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,7 +102,8 @@ export default function SatelliteWorkspace({ initial, latitude, longitude, zoom,
       {error && <p role="alert" className={styles.error}>{error}</p>}
     </form>
 
-    <SatelliteMap selection={selection} latitude={latitude} longitude={longitude} zoom={zoom} split={split} overlayOpacity={overlayOpacity} />
+    <SatelliteMap selection={selection} latitude={latitude} longitude={longitude} zoom={zoom} split={split}
+      overlayOpacity={overlayOpacity} wildfires={perimeters?.items ?? noWildfires} />
 
     <div className={styles.controls}>
       <label>Comparison slider
@@ -89,6 +115,25 @@ export default function SatelliteWorkspace({ initial, latitude, longitude, zoom,
           onChange={event => setOverlayOpacity(Number(event.target.value))} />
       </label>}
     </div>
+
+    <section className={styles.notes} aria-label="Wildfire perimeter reference">
+      <div className="feature-actions">
+        <button type="button" disabled={checkingPerimeters} onClick={() => void loadPerimeters()}>Load wildfire perimeter reference</button>
+        {perimeters && <button type="button" onClick={() => setPerimeters(null)}>Hide wildfire perimeter reference</button>}
+      </div>
+      <p>The NIFC snapshot appears in orange across both dates. Each incident has its own mapping date.</p>
+      {checkingPerimeters && <p role="status">Checking wildfire perimeters…</p>}
+      {perimetersFailed && <p role="alert">The wildfire perimeter feed could not be checked.</p>}
+      {perimeters && <p role="status">{wildfireCoverageMessage[perimeters.coverage]} {perimeters.items.length} mapped perimeters in the snapshot.
+        {perimeters.retrievedAt && ` Retrieved ${formatTimestamp(perimeters.retrievedAt)}.`}
+        {(perimeters.rejected > 0 || perimeters.truncated) && ' Some source geometries were excluded.'}</p>}
+      {perimeters && perimeters.items.length > 0 && <details><summary>View incident mapping dates</summary>
+        <ul>{perimeters.items.map(({ incident }) => <li key={incident.id}>{incident.name} · {incident.mappedAt
+          ? `Mapped ${formatTimestamp(incident.mappedAt)}` : 'Mapping date unavailable'}
+          {incident.sourceUpdatedAt && ` · source updated ${formatTimestamp(incident.sourceUpdatedAt)}`}</li>)}</ul>
+      </details>}
+      <p><a href={wildfireSource}>NIFC perimeter source</a></p>
+    </section>
 
     <section className={styles.notes} aria-label="Imagery sources and coverage">
       <p>NASA GIBS dates identify daily mosaics. Acquisition times vary by location. Cloud cover, missing swaths and processing delays can leave gaps. The underlying map remains visible where tiles are unavailable.</p>

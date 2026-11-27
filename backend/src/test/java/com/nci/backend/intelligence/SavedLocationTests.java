@@ -30,6 +30,12 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 @SpringBootTest @AutoConfigureMockMvc @Transactional
 @EnabledIfEnvironmentVariable(named="CUSTERRA_DATABASE_TESTS",matches="true")
 class SavedLocationTests {
+    @Autowired org.springframework.security.core.userdetails.UserDetailsService users;
+
+    private org.springframework.test.web.servlet.request.RequestPostProcessor accountUser(String username) {
+        return user(users.loadUserByUsername(username));
+    }
+
     @Autowired MockMvc mvc;@Autowired AccountRepository accounts;@Autowired ObjectMapper json;@Autowired JdbcTemplate jdbc;
     @Autowired SavedLocationRepository locations;
     @Autowired NotificationService notifications;
@@ -42,14 +48,14 @@ class SavedLocationTests {
     @DynamicPropertySource static void database(DynamicPropertyRegistry p){p.add("spring.datasource.url",()->System.getenv("TEST_DB_URL"));p.add("spring.datasource.username",()->System.getenv("TEST_DB_USERNAME"));p.add("spring.datasource.password",()->System.getenv("TEST_DB_PASSWORD"));}
     String owner,other;
     @BeforeEach void users(){owner="place_"+UUID.randomUUID().toString().replace("-","").substring(0,12);other="other_"+UUID.randomUUID().toString().replace("-","").substring(0,12);accounts.create(owner,"fixture-not-used-for-login");accounts.create(other,"fixture-not-used-for-login");}
-    String create()throws Exception{return json.readTree(mvc.perform(post("/api/v1/locations").with(user(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Fixture destination\",\"latitude\":0,\"longitude\":0,\"radiusKm\":100,\"days\":7}")).andExpect(status().isCreated()).andExpect(jsonPath("$.monitoringOptIn").value(false)).andReturn().getResponse().getContentAsString()).get("id").asText();}
+    String create()throws Exception{return json.readTree(mvc.perform(post("/api/v1/locations").with(accountUser(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Fixture destination\",\"latitude\":0,\"longitude\":0,\"radiusKm\":100,\"days\":7}")).andExpect(status().isCreated()).andExpect(jsonPath("$.monitoringOptIn").value(false)).andReturn().getResponse().getContentAsString()).get("id").asText();}
     @Test void ownershipCsrfAndDeletionAreEnforced()throws Exception{
-        mvc.perform(get("/api/v1/locations")).andExpect(status().isUnauthorized());mvc.perform(post("/api/v1/locations").with(user(owner)).contentType("application/json").content("{}")).andExpect(status().isForbidden());String id=create();
-        for(String suffix:List.of("","/history"))mvc.perform(get("/api/v1/locations/"+id+suffix).with(user(other))).andExpect(status().isNotFound());
-        mvc.perform(post("/api/v1/locations/"+id+"/check").with(user(other)).with(csrf())).andExpect(status().isNotFound());
-        mvc.perform(delete("/api/v1/locations/"+id).with(user(other)).with(csrf())).andExpect(status().isNotFound());
-        mvc.perform(patch("/api/v1/locations/"+id+"/monitoring").with(user(owner)).with(csrf()).contentType("application/json").content("{\"enabled\":true}")).andExpect(status().isOk()).andExpect(jsonPath("$.monitoringOptIn").value(true));
-        mvc.perform(delete("/api/v1/locations/"+id).with(user(owner)).with(csrf())).andExpect(status().isNoContent());verifyNoInteractions(intelligence);
+        mvc.perform(get("/api/v1/locations")).andExpect(status().isUnauthorized());mvc.perform(post("/api/v1/locations").with(accountUser(owner)).contentType("application/json").content("{}")).andExpect(status().isForbidden());String id=create();
+        for(String suffix:List.of("","/history"))mvc.perform(get("/api/v1/locations/"+id+suffix).with(accountUser(other))).andExpect(status().isNotFound());
+        mvc.perform(post("/api/v1/locations/"+id+"/check").with(accountUser(other)).with(csrf())).andExpect(status().isNotFound());
+        mvc.perform(delete("/api/v1/locations/"+id).with(accountUser(other)).with(csrf())).andExpect(status().isNotFound());
+        mvc.perform(patch("/api/v1/locations/"+id+"/monitoring").with(accountUser(owner)).with(csrf()).contentType("application/json").content("{\"enabled\":true}")).andExpect(status().isOk()).andExpect(jsonPath("$.monitoringOptIn").value(true));
+        mvc.perform(delete("/api/v1/locations/"+id).with(accountUser(owner)).with(csrf())).andExpect(status().isNoContent());verifyNoInteractions(intelligence);
     }
     IntelligenceService.Response response(String severity){
         var fixture=new IntelligenceTests();var event=fixture.parser().parseNws(json.readTree(fixture.nws("","{\"type\":\"Point\",\"coordinates\":[0,0]}").replace("Severe",severity)),IntelligenceTests.NOW).items().getFirst();
@@ -57,18 +63,18 @@ class SavedLocationTests {
     }
     @Test void baselineRevisionsAndFailedSourcePreservationAreDurable()throws Exception{
         String id=create();when(intelligence.nearby(0,0,100,7)).thenReturn(response("Severe"));
-        mvc.perform(post("/api/v1/locations/"+id+"/check").with(user(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));
+        mvc.perform(post("/api/v1/locations/"+id+"/check").with(accountUser(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));
         when(intelligence.nearby(0,0,100,7)).thenReturn(response("Extreme"));
-        mvc.perform(post("/api/v1/locations/"+id+"/check").with(user(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes[0].type").value("UPDATED_EVIDENCE"));
+        mvc.perform(post("/api/v1/locations/"+id+"/check").with(accountUser(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes[0].type").value("UPDATED_EVIDENCE"));
         var unavailable=new IntelligenceService.Response(Instant.now(),"UNAVAILABLE",List.of(),List.of(new IntelligenceFeed.Snapshot("NWS",null,"UNAVAILABLE",List.of(),List.of("Fixture timeout"))),List.of(),List.of());when(intelligence.nearby(0,0,100,7)).thenReturn(unavailable);
-        mvc.perform(post("/api/v1/locations/"+id+"/check").with(user(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));when(intelligence.nearby(0,0,100,7)).thenReturn(response("Extreme"));
-        mvc.perform(post("/api/v1/locations/"+id+"/check").with(user(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));
-        mvc.perform(get("/api/v1/locations/"+id+"/history").with(user(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(4));
-        mvc.perform(delete("/api/v1/locations/"+id).with(user(owner)).with(csrf())).andExpect(status().isNoContent());assertThat(jdbc.queryForObject("select count(*) from saved_location_check where location_id=?",Integer.class,UUID.fromString(id))).isZero();
+        mvc.perform(post("/api/v1/locations/"+id+"/check").with(accountUser(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));when(intelligence.nearby(0,0,100,7)).thenReturn(response("Extreme"));
+        mvc.perform(post("/api/v1/locations/"+id+"/check").with(accountUser(owner)).with(csrf())).andExpect(status().isOk()).andExpect(jsonPath("$.changes.length()").value(0));
+        mvc.perform(get("/api/v1/locations/"+id+"/history").with(accountUser(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(4));
+        mvc.perform(delete("/api/v1/locations/"+id).with(accountUser(owner)).with(csrf())).andExpect(status().isNoContent());assertThat(jdbc.queryForObject("select count(*) from saved_location_check where location_id=?",Integer.class,UUID.fromString(id))).isZero();
     }
     @Test void missingCoordinatesAndTwentyLocationBoundAreRejected()throws Exception{
-        mvc.perform(post("/api/v1/locations").with(user(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Missing coordinates\",\"radiusKm\":100,\"days\":7}")).andExpect(status().isBadRequest());
-        for(int i=0;i<20;i++)create();mvc.perform(post("/api/v1/locations").with(user(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Overflow\",\"latitude\":0,\"longitude\":0,\"radiusKm\":100,\"days\":7}")).andExpect(status().isConflict());
+        mvc.perform(post("/api/v1/locations").with(accountUser(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Missing coordinates\",\"radiusKm\":100,\"days\":7}")).andExpect(status().isBadRequest());
+        for(int i=0;i<20;i++)create();mvc.perform(post("/api/v1/locations").with(accountUser(owner)).with(csrf()).contentType("application/json").content("{\"name\":\"Overflow\",\"latitude\":0,\"longitude\":0,\"radiusKm\":100,\"days\":7}")).andExpect(status().isConflict());
     }
 
     @Test void ownedPlacePreferencesProduceOneFreshMatchingInboxNotice() throws Exception {
@@ -77,22 +83,22 @@ class SavedLocationTests {
                 {"name":"Updated private place","radiusKm":100,"days":7,"notificationsOptIn":true,
                  "hazardTypes":["FLOOD"],"minimumSeverity":"CRITICAL"}
                 """;
-        mvc.perform(patch("/api/v1/locations/" + id).with(user(other)).with(csrf()).contentType("application/json").content(settings))
+        mvc.perform(patch("/api/v1/locations/" + id).with(accountUser(other)).with(csrf()).contentType("application/json").content(settings))
                 .andExpect(status().isNotFound());
-        mvc.perform(patch("/api/v1/locations/" + id).with(user(owner)).with(csrf()).contentType("application/json").content(settings))
+        mvc.perform(patch("/api/v1/locations/" + id).with(accountUser(owner)).with(csrf()).contentType("application/json").content(settings))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Updated private place"));
         when(intelligence.nearby(0, 0, 100, 7)).thenReturn(fresh("Minor"), fresh("Severe"), fresh("Extreme"), fresh("Extreme"));
         for (int i = 0; i < 4; i++) {
-            mvc.perform(post("/api/v1/locations/" + id + "/check").with(user(owner)).with(csrf())).andExpect(status().isOk());
+            mvc.perform(post("/api/v1/locations/" + id + "/check").with(accountUser(owner)).with(csrf())).andExpect(status().isOk());
         }
-        mvc.perform(get("/api/v1/notifications").with(user(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
-        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(user(owner))).andExpect(status().isOk())
+        mvc.perform(get("/api/v1/notifications").with(accountUser(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(accountUser(owner))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1)).andExpect(jsonPath("$[0].locationNotice.locationId").value(id))
                 .andExpect(jsonPath("$[0].locationNotice.sourceSeverity").value("Extreme"))
                 .andExpect(jsonPath("$[0].deliveries.length()").value(0));
-        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(user(other))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
-        mvc.perform(delete("/api/v1/locations/" + id).with(user(owner)).with(csrf())).andExpect(status().isNoContent());
-        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(user(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(accountUser(other))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
+        mvc.perform(delete("/api/v1/locations/" + id).with(accountUser(owner)).with(csrf())).andExpect(status().isNoContent());
+        mvc.perform(get("/api/v1/notifications").param("includePlaces", "true").with(accountUser(owner))).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
 
     private final Instant deliveryTime = Instant.parse("2026-11-25T17:00:00Z");
@@ -142,7 +148,7 @@ class SavedLocationTests {
         assertThat(alerts.list(account, 0, true)).singleElement().satisfies(item ->
                 assertThat(item.deliveries().getFirst().lastError()).isEqualTo("WARNING_DELIVERY_EXPIRED"));
         service.check(account, UUID.fromString(id));
-        mvc.perform(patch("/api/v1/locations/" + id + "/monitoring").with(user(owner)).with(csrf())
+        mvc.perform(patch("/api/v1/locations/" + id + "/monitoring").with(accountUser(owner)).with(csrf())
                 .contentType("application/json").content("{\"enabled\":false}")).andExpect(status().isOk());
         dispatcher(deliveryClock).dispatch();
         assertThat(alerts.list(account, 0, true)).hasSize(2).anySatisfy(item ->
@@ -155,12 +161,12 @@ class SavedLocationTests {
         var invalid = placeSettings("""
                 {"enabled":true,"quietHours":{"start":"22:00","end":"22:00","zoneId":"Mars/Capital"},"allowCriticalDuringQuietHours":true}
                 """);
-        mvc.perform(patch("/api/v1/locations/" + id).with(user(owner)).with(csrf())
+        mvc.perform(patch("/api/v1/locations/" + id).with(accountUser(owner)).with(csrf())
                 .contentType("application/json").content(invalid)).andExpect(status().isBadRequest());
         var valid = placeSettings("""
                 {"enabled":true,"quietHours":{"start":"22:00","end":"07:00","zoneId":"UTC"},"allowCriticalDuringQuietHours":false}
                 """);
-        mvc.perform(patch("/api/v1/locations/" + id).with(user(other)).with(csrf())
+        mvc.perform(patch("/api/v1/locations/" + id).with(accountUser(other)).with(csrf())
                 .contentType("application/json").content(valid)).andExpect(status().isNotFound());
     }
 
@@ -201,10 +207,10 @@ class SavedLocationTests {
     }
 
     private UUID enableBrowser(String id, String preferences) throws Exception {
-        mvc.perform(patch("/api/v1/locations/" + id).with(user(owner)).with(csrf())
+        mvc.perform(patch("/api/v1/locations/" + id).with(accountUser(owner)).with(csrf())
                 .contentType("application/json").content(placeSettings(preferences)))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.pushPreferences.enabled").value(true));
-        mvc.perform(patch("/api/v1/locations/" + id + "/monitoring").with(user(owner)).with(csrf())
+        mvc.perform(patch("/api/v1/locations/" + id + "/monitoring").with(accountUser(owner)).with(csrf())
                 .contentType("application/json").content("{\"enabled\":true}")).andExpect(status().isOk());
         UUID account = jdbc.queryForObject("select id from user_account where username=?", UUID.class, owner);
         var defaults = NotificationPreference.defaults();

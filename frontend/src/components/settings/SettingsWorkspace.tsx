@@ -5,9 +5,81 @@ import { useSession } from '../auth/SessionProvider';
 import LoadingState from '../common/LoadingState';
 import { useAppearance } from '../layout/ProductFrame';
 import { endSession } from '../../lib/api/session';
+import { useLocale } from '../../lib/i18n/locale';
 import { clearOfflineAccount, STORAGE_KEY } from '../../../public/offline-store.js';
+import PrivacyControls from './PrivacyControls';
+
 export default function SettingsWorkspace() {
-  const session=useSession(); const {theme,setTheme}=useAppearance(); const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);const [error,setError]=useState('');
-  async function logout() { setBusy(true);setError('');try{await endSession();try{clearOfflineAccount(localStorage);setMessage('Signed out. Local journey copies removed.');}catch{setError('Signed out, but local cleanup failed. Remove copies in the offline reader.');}await session.refresh();}catch(e){setError(e instanceof Error?e.message:'Sign-out failed.');}finally{setBusy(false);} }
-  return <main className="feature-page"><div className="page-heading"><div><h1>Settings and privacy</h1></div></div>{message && <p role="status" className="notice">{message}</p>}{error && <p role="alert" className="error">{error}</p>}<div className="settings-grid"><section className="feature-card"><h2>Appearance</h2><div className="appearance-options">{['dark','light'].map(value=><button key={value} className={`theme-choice ${value}`} aria-pressed={theme===value} onClick={()=>setTheme(value)}><strong>{value === 'dark'?'Dark':'Light'}</strong></button>)}</div><small>Your appearance preference is stored in this browser.</small></section><section className="feature-card"><h2>Account</h2>{session.loading?<LoadingState message="Checking your session…"/>:session.user?<><p>Signed in as <strong>{session.user.username}</strong>.</p><p>Sessions expire after inactivity or server restart. Account recovery is not available in this release.</p><button disabled={busy} onClick={()=>void logout()}>Sign out</button></>:<><p>{session.error || 'You’re signed out.'}</p><Link className="button" href="/login">Sign in</Link></>}</section><section className="feature-card"><h2>Saved browser data</h2><p>Anyone who uses this browser profile can read its offline journey copies.</p><div className="feature-actions"><a className="button" href="/offline.html">Manage offline copies</a><button onClick={()=>{try{localStorage.removeItem(STORAGE_KEY);setMessage('Local journey copies removed. Server journeys are unchanged.');}catch{setError('Browser storage is unavailable.');}}}>Clear local journey copies</button></div><p>Session expiry preserves intentional offline access. Signing out or switching accounts removes copies from this browser; disconnected copies on another device cannot be erased remotely.</p></section><section className="feature-card"><h2>Notifications & location</h2><p>Browser push requires explicit opt-in. Provider acceptance does not confirm device display. Position sharing sends one reading per action; there is no continuous GPS tracking.</p><Link className="text-link" href="/alerts">Manage notification preferences</Link><p>Saved journeys stay private to your account. Pause or clear a journey’s shared position in its progress controls.</p></section></div></main>;
+  const session = useSession();
+  const { theme, setTheme } = useAppearance();
+  const { locale, setLocale, t } = useLocale();
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function clearSession(status: string) {
+    setError('');
+    setMessage(status);
+    try { clearOfflineAccount(localStorage); } catch { setError('Remove your local data in the offline reader.'); }
+    await session.refresh();
+  }
+
+  async function logout() {
+    setBusy(true);
+    setError('');
+    try {
+      await endSession();
+      await clearSession('Signed out. Local journey copies removed.');
+    } catch {
+      setError('Sign-out failed. Please retry.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <main className="feature-page">
+    <div className="page-heading"><div><h1>{t('Settings and privacy')}</h1></div></div>
+    {message && <p role="status" className="notice">{t(message)}</p>}
+    {error && <p role="alert" className="error">{t(error)}</p>}
+    <div className="settings-grid">
+      <section className="feature-card">
+        <h2>{t('Appearance')}</h2>
+        <div className="appearance-options">{['dark', 'light'].map(value => <button key={value} className={`theme-choice ${value}`} aria-pressed={theme === value} onClick={() => setTheme(value)}><strong>{t(value === 'dark' ? 'Dark' : 'Light')}</strong></button>)}</div>
+        <small>{t('Your appearance preference is stored in this browser.')}</small>
+        <label>{t('Language')}<select value={locale} onChange={event => setLocale(event.target.value === 'hi' ? 'hi' : 'en')}><option value="en" lang="en">English</option><option value="hi" lang="hi">हिन्दी</option></select></label>
+      </section>
+      <section className="feature-card">
+        <h2>{t('Account')}</h2>
+        {session.loading ? <LoadingState message={t('Checking your session…')} /> : session.user ? <>
+          <p>{t('Signed in as')} <strong>{session.user.username}</strong></p>
+          <Link className="text-link" href="/organizations">{t('Organizations')}</Link>
+          <button disabled={busy} onClick={() => void logout()}>{t('Sign out')}</button>
+        </> : <>
+          <p>{t(session.error || 'You’re signed out.')}</p>
+          <Link className="button" href="/login">{t('Sign in')}</Link>
+        </>}
+      </section>
+      {session.user && <PrivacyControls key={session.user.id} deleted={() => clearSession('Your account was deleted.')} />}
+      <section className="feature-card">
+        <h2>{t('Saved browser data')}</h2>
+        <p>{t('Anyone who uses this browser profile can read its offline journey copies.')}</p>
+        <div className="feature-actions">
+          <a className="button" href="/offline.html">{t('Manage offline copies')}</a>
+          <button onClick={() => {
+            try { localStorage.removeItem(STORAGE_KEY); setMessage('Local journey copies removed.'); }
+            catch { setError('Browser storage is unavailable.'); }
+          }}>{t('Clear local journey copies')}</button>
+        </div>
+        <p>{t('Intentional offline copies remain accessible when your session expires. Sign-out clears copies in this browser. Use each device to remove its disconnected copies.')}</p>
+      </section>
+      <section className="feature-card">
+        <h2>{t('Notifications & location')}</h2>
+        <p>{t('Browser push requires explicit opt-in. Each position update requires a separate action.')}</p>
+        <div className="feature-actions">
+          <Link className="text-link" href="/alerts">{t('Manage notification preferences')}</Link>
+          <Link className="text-link" href="/safety/contacts">{t('Trusted contacts')}</Link>
+        </div>
+      </section>
+    </div>
+  </main>;
 }

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import L from 'leaflet';
 import { baseProducts, dateIsPublished, gibsTileUrl, overlayProducts, type ImagerySelection, type Product } from '../../lib/maps/gibs';
 import { mapConfig } from '../../lib/maps/mapConfig';
+import { formatTimestamp } from '../../lib/utils/dateUtils';
+import { wildfireSource, type WildfirePerimeter } from '../../types/wildfire';
 import styles from './satellite.module.css';
 
 const sides = ['before', 'after'] as const;
@@ -33,13 +35,14 @@ function clipPanes(map: L.Map, split: number) {
   map.getPane('satellite-after')!.style.clip = clip(middle, bottomRight.x);
 }
 
-export default function SatelliteMap({ selection, latitude, longitude, zoom, split, overlayOpacity }: {
+export default function SatelliteMap({ selection, latitude, longitude, zoom, split, overlayOpacity, wildfires }: {
   selection: ImagerySelection;
   latitude: number;
   longitude: number;
   zoom: number;
   split: number;
   overlayOpacity: number;
+  wildfires: WildfirePerimeter[];
 }) {
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -87,6 +90,23 @@ export default function SatelliteMap({ selection, latitude, longitude, zoom, spl
     opacity.current = overlayOpacity;
     overlays.current.forEach(layer => layer.setOpacity(overlayOpacity / 100));
   }, [overlayOpacity]);
+
+  useEffect(() => {
+    const instance = map.current;
+    if (!instance || wildfires.length === 0) return;
+    const group = L.geoJSON(wildfires.map(({ geometry, incident }) => ({ type: 'Feature', geometry, properties: { incident } })), {
+      style: { color: '#f97b4f', weight: 2, fillOpacity: 0.18, className: 'satellite-wildfire' },
+      onEachFeature: (feature, layer) => {
+        const incident = feature.properties.incident as WildfirePerimeter['incident'];
+        const text = document.createElement('span');
+        text.textContent = `${incident.name} · ${incident.mappedAt ? `Mapped ${formatTimestamp(incident.mappedAt)}` : 'Mapping date unavailable'}`;
+        layer.bindTooltip(text);
+      },
+    }).addTo(instance);
+    const credit = `<a href="${wildfireSource}">NIFC WFIGS wildfire perimeters</a>`;
+    instance.attributionControl.addAttribution(credit);
+    return () => { group.remove(); instance.attributionControl.removeAttribution(credit); };
+  }, [wildfires, latitude, longitude, zoom]);
 
   useEffect(() => {
     const instance = map.current;

@@ -1,0 +1,41 @@
+{
+  "version": "usgs-daily-mean-flow-1990-2024-v1",
+  "records": {
+    "01646500": {
+      "partition": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "411cea1ed3d46602206c9583d336841dfebb16e50374c29c3da902f4cb18293e",
+      "approvedDays": 12784
+    },
+    "01463500": {
+      "partition": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01463500&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "cf1b6d3cade7986be59ab8a7a88d502d35ac187cd8fddc4fcce13510dde050c7",
+      "approvedDays": 12784
+    },
+    "02037500": {
+      "partition": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-02037500&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "baa5310db046bb0dedae61b6f01beee7660019ef220f9613db2624c26119b228",
+      "approvedDays": 12784
+    },
+    "05454500": {
+      "partition": "development",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-05454500&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "230bd0a2c3d81d5442fe7d4867470639615f1026c9df5dd5b4ca2ef082efa83e",
+      "approvedDays": 12784
+    },
+    "14191000": {
+      "partition": "spatial_holdout",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-14191000&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "754d449530a60e8b3d457b91027d481268ea9048ddda806f9ed176a678989d3e",
+      "approvedDays": 12784
+    },
+    "11303500": {
+      "partition": "spatial_holdout",
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-11303500&parameter_code=00060&statistic_id=00003&datetime=1990-01-01%2F2024-12-31&limit=15000&f=json",
+      "rawSha256": "1f4fb08aaed5a9b1796f1ced434efb2284ac37646c588f479505e4e17864e78f",
+      "approvedDays": 12784
+    }
+  }
+}

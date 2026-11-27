@@ -2,9 +2,11 @@
 """Convert NOAA boundary exports in WGS 84 into Custerra's local zone catalog."""
 
 import argparse
+import io
 import json
 import re
 from pathlib import Path
+from zipfile import ZipFile
 
 TYPES = ("forecast", "fire", "county", "coastal", "offshore")
 CODE = re.compile(r"[A-Z]{2}[CZ][0-9]{3}")
@@ -17,6 +19,46 @@ def features(data):
         yield from data["features"]
     else:
         raise ValueError("Use GeoJSON Feature or FeatureCollection input")
+
+
+def shapefile_features(path):
+    """Read a publisher archive without extracting files to the filesystem."""
+    import shapefile
+    from pyproj import CRS, Transformer
+
+    with ZipFile(path) as archive:
+        def member(suffix, limit):
+            matches = [item for item in archive.infolist() if Path(item.filename).suffix.lower() == suffix]
+            if len(matches) != 1 or matches[0].file_size > limit:
+                raise ValueError(f"Expected one bounded {suffix} archive member")
+            return archive.read(matches[0])
+
+        projection = CRS.from_wkt(member(".prj", 16_000).decode("ascii"))
+        transformer = Transformer.from_crs(projection, "EPSG:4326", always_xy=True)
+        with shapefile.Reader(shp=io.BytesIO(member(".shp", 160_000_000)),
+                              shx=io.BytesIO(member(".shx", 1_000_000)),
+                              dbf=io.BytesIO(member(".dbf", 20_000_000)), encoding="latin1") as reader:
+            if len(reader) > 10_000:
+                raise ValueError("Boundary archive has too many records")
+            for item in reader.iterShapeRecords():
+                shape = item.shape.__geo_interface__
+                parts = polygons(shape)
+                geometry = []
+                for polygon in parts:
+                    geometry.append([
+                        [[round(x, 7), round(y, 7)] for x, y in
+                         zip(*transformer.transform([point[0] for point in ring], [point[1] for point in ring]))]
+                        for ring in polygon
+                    ])
+                yield {"properties": item.record.as_dict(),
+                       "geometry": {"type": "MultiPolygon", "coordinates": geometry}}
+
+
+def input_features(path):
+    if path.suffix.lower() == ".zip":
+        yield from shapefile_features(path)
+    else:
+        yield from features(json.loads(path.read_text(encoding="utf8")))
 
 
 def zone_code(properties, family):
@@ -51,7 +93,7 @@ def polygons(geometry):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", action="append", nargs=2, metavar=("TYPE", "GEOJSON"), required=True)
+    parser.add_argument("--input", action="append", nargs=2, metavar=("TYPE", "GEOJSON_OR_AWIPS_ZIP"), required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     accepted = set()
@@ -60,7 +102,8 @@ def main():
         for family, path in args.input:
             if family not in TYPES:
                 raise ValueError("Unknown NWS zone boundary type")
-            for feature in features(json.loads(Path(path).read_text(encoding="utf8"))):
+            boundaries = {}
+            for feature in input_features(Path(path)):
                 code = zone_code(feature["properties"], family)
                 parts = polygons(feature.get("geometry"))
                 if not CODE.fullmatch(code) or not parts:
@@ -68,10 +111,13 @@ def main():
                     continue
                 key = family + "/" + code
                 if key in accepted:
-                    raise ValueError("Duplicate zone boundary: " + key)
-                accepted.add(key)
+                    raise ValueError("Duplicate zone across input releases: " + key)
+                # NOAA reports split counties as multiple features with the same FIPS.
+                boundaries.setdefault(key, []).extend(parts)
+            for key, parts in boundaries.items():
                 geometry = {"type": "Polygon", "coordinates": parts[0]} if len(parts) == 1 else {"type": "MultiPolygon", "coordinates": parts}
                 output.write(json.dumps({"key": key, "geometry": geometry}, separators=(",", ":"), allow_nan=False) + "\n")
+            accepted.update(boundaries)
     print(f"{len(accepted)} boundaries written, {skipped} unsupported features")
 
 

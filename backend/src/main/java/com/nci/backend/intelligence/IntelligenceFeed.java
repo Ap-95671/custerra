@@ -22,9 +22,20 @@ public class IntelligenceFeed {
     private record Failure(int attempts, Instant retryAt) {}
     private final ObjectMapper json;private final Clock clock;private final SpatialGeometry spatial;private final RestClient client;
     private final boolean nwsEnabled,eonetEnabled;private final Map<String,Cached> cache=new HashMap<>();private final Map<String,Failure> failures=new HashMap<>();
+    private final ProviderSnapshotStore shared;
     private Instant nextRegionalRequest = Instant.MIN;
-    @Autowired public IntelligenceFeed(ObjectMapper json,Clock clock,SpatialGeometry spatial,@Value("${NWS_ENABLED:true}")boolean nws,@Value("${EONET_ENABLED:true}")boolean eonet){this(json,clock,spatial,ProviderHttp.client(3000,10000),nws,eonet);}
-    public IntelligenceFeed(ObjectMapper json,Clock clock,SpatialGeometry spatial,RestClient client,boolean nws,boolean eonet){this.json=json;this.clock=clock;this.spatial=spatial;this.client=client;this.nwsEnabled=nws;this.eonetEnabled=eonet;}
+    @Autowired public IntelligenceFeed(ObjectMapper json,Clock clock,SpatialGeometry spatial,
+            @Value("${NWS_ENABLED:true}") boolean nws,@Value("${EONET_ENABLED:true}") boolean eonet,
+            @Value("${CUSTERRA_SHARED_SOURCE_CACHE:false}") boolean distributed,ProviderSnapshotStore shared) {
+        this(json,clock,spatial,ProviderHttp.client(3000,10000),nws,eonet,distributed ? shared : null);
+    }
+    public IntelligenceFeed(ObjectMapper json,Clock clock,SpatialGeometry spatial,RestClient client,boolean nws,boolean eonet) {
+        this(json,clock,spatial,client,nws,eonet,null);
+    }
+    private IntelligenceFeed(ObjectMapper json,Clock clock,SpatialGeometry spatial,RestClient client,boolean nws,boolean eonet,
+                             ProviderSnapshotStore shared) {
+        this.json=json; this.clock=clock; this.spatial=spatial; this.client=client; this.nwsEnabled=nws; this.eonetEnabled=eonet; this.shared=shared;
+    }
     public synchronized Snapshot fetch(String source) {
         if(!Set.of("NWS","EONET").contains(source))throw new IllegalArgumentException("Unsupported intelligence source");
         return fetch(source, null);
@@ -43,17 +54,21 @@ public class IntelligenceFeed {
         var previous=cache.get(key);if(previous!=null)return previous.value();
         var failure = failures.get(key);
         if (failure != null && failure.retryAt().isAfter(now)) throw new ProviderException(false);
-        if (area != null) {
+        if (area != null && shared == null) {
             if (now.isBefore(nextRegionalRequest)) return new Snapshot("NWS",null,"UNAVAILABLE",List.of(),List.of("PROVIDER_BUSY"));
             nextRegionalRequest = now.plusSeconds(1);
         }
         var uri=URI.create(source.equals("NWS")?NWS_ACTIVE + (area == null ? "" : "&area=" + area):"https://eonet.gsfc.nasa.gov/api/v3/events?status=all&days=30&limit=200");
         try {
-            var root = json.readTree(ProviderHttp.get(client,uri,"application/geo+json, application/json",source.equals("NWS") && area == null ? 12_000_000 : 2_000_000));
-            if (root == null || !root.isObject()) throw new ProviderException(false);
-            var retrievedAt = clock.instant();
-            var result = source.equals("NWS") ? parseNws(root, retrievedAt, area) : parseEonet(root, retrievedAt);
-            cache.put(key, new Cached(result, retrievedAt.plusSeconds(60)));
+            Snapshot result;
+            int bytesLimit = source.equals("NWS") && area == null ? 12_000_000 : 2_000_000;
+            if (shared == null) {
+                var bytes = ProviderHttp.get(client,uri,"application/geo+json, application/json",bytesLimit);
+                result = parse(source,area,bytes,clock.instant());
+            } else {
+                result = fetchShared(source,area,key,uri,bytesLimit,now);
+            }
+            if (result.retrievedAt() != null) cache.put(key, new Cached(result, result.retrievedAt().plusSeconds(60)));
             failures.remove(key);
             return result;
         } catch (RuntimeException error) {
@@ -63,6 +78,46 @@ public class IntelligenceFeed {
             throw new ProviderException(false);
         }
     }
+    private Snapshot fetchShared(String source,String area,String key,URI uri,int bytesLimit,Instant now) {
+        var cached = shared.get(key,now);
+        if (fresh(cached,now)) return parse(source,area,cached.bytes(),cached.retrievedAt());
+        UUID lease = UUID.randomUUID();
+        if (!shared.claim(key,lease,now)) {
+            cached = shared.get(key,now);
+            return fresh(cached,now) ? parse(source,area,cached.bytes(),cached.retrievedAt()) : busy(source);
+        }
+        boolean release = true;
+        try {
+            if (!shared.permit(source,now)) return busy(source);
+            String tag = cached == null ? null : cached.etag();
+            var document = ProviderHttp.getConditional(client,uri,"application/geo+json, application/json",bytesLimit,tag);
+            var retrieved = clock.instant();
+            byte[] bytes = document.notModified() && cached != null ? cached.bytes() : document.body();
+            var snapshot = parse(source,area,bytes,retrieved);
+            return shared.publish(key,lease,new ProviderSnapshotStore.Document(bytes,document.etag(),retrieved)) ? snapshot : busy(source);
+        } catch (RuntimeException failed) {
+            shared.defer(key,lease,clock.instant().plusSeconds(60));
+            release = false;
+            throw failed;
+        } finally {
+            if (release) shared.release(key,lease);
+        }
+    }
+
+    private Snapshot parse(String source,String area,byte[] bytes,Instant time) {
+        var root = json.readTree(bytes);
+        if (root == null || !root.isObject()) throw new ProviderException(false);
+        return source.equals("NWS") ? parseNws(root,time,area) : parseEonet(root,time);
+    }
+
+    private static boolean fresh(ProviderSnapshotStore.Document document, Instant now) {
+        return document != null && document.retrievedAt().plusSeconds(60).isAfter(now);
+    }
+
+    private static Snapshot busy(String source) {
+        return new Snapshot(source,null,"UNAVAILABLE",List.of(),List.of("PROVIDER_BUSY"));
+    }
+
     public Snapshot parseNws(JsonNode root,Instant now){ return parseNws(root, now, null); }
 
     private Snapshot parseNws(JsonNode root,Instant now,String area){

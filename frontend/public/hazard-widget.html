@@ -11,6 +11,14 @@
   <main>
     <header><h1 id="title">Custerra evidence</h1><button type="button" id="refresh" disabled>Refresh</button></header>
     <p id="status" role="status">Checking public source coverage…</p>
+    <section id="map-panel" hidden aria-label="Earthquake location map">
+      <h2>Earthquake locations</h2>
+      <p>Coordinates are relative to the configured search area.</p>
+      <canvas id="earthquake-map" aria-label="Plot of earthquake coordinates. Select an earthquake using the source report list."></canvas>
+      <div class="map-controls"><button type="button" id="zoom-in">Zoom in</button>
+        <button type="button" id="zoom-out">Zoom out</button><button type="button" id="map-reset">Reset map</button></div>
+      <p id="map-selection" role="status"></p>
+    </section>
     <ul id="reports" aria-label="Source reports"></ul>
     <footer><a id="source" href="https://www.weather.gov/" target="_blank" rel="noreferrer noopener">Official source</a>
       <a href="/map" target="_blank" rel="noreferrer noopener">Explore Custerra</a></footer>

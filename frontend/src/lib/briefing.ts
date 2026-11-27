@@ -4,10 +4,12 @@ import { isFreshBulletin, officialAreas, type Bulletin } from './api/officialWar
 import type { Nearby } from '../types/hazard';
 import type { ArchivedReports } from '../types/history';
 import type { Journey } from '../types/journey';
+import type { ClimateProfile } from '../types/climate';
+import { floodMethod } from './research/floodScenario';
 import type { SavedAreas } from '../types/intelligence';
 
-export type Topic = 'current' | 'official' | 'history' | 'travel' | 'preparedness' | 'satellite' | 'methodology';
-export type Intent = { topic: Topic; hazard: string | null };
+export type Topic = 'current' | 'official' | 'history' | 'travel' | 'preparedness' | 'satellite' | 'methodology' | 'climate' | 'exposure' | 'simulation';
+export type Intent = { topic: Topic; hazard: string | null; hazards?: string[] };
 export type Citation = { name: string; url: string; at?: string; timeLabel?: string };
 type Reading = {
   title: string; source: Citation; detail?: string; instruction?: string;
@@ -47,21 +49,40 @@ const hazards: ReadonlyArray<[string, RegExp, string]> = [
 export function interpretQuestion(question: string): Intent | null {
   const matchedHazards = hazards.filter(([, pattern]) => pattern.test(question));
   const hazard = matchedHazards.length === 1 ? matchedHazards[0][0] : null;
+  const multi = matchedHazards.length > 1 ? { hazards: matchedHazards.map(([family]) => family) } : {};
+  if (/\b(?:climate profile|climate normal|ERA5|temperature trend|precipitation trend)\b/i.test(question))
+    return { topic: 'climate', hazard };
+  if (/\b(?:population exposure|infrastructure exposure)\b/i.test(question)) return { topic: 'exposure', hazard };
+  if (/\b(?:flood simulation|simulation laboratory|inundation scenario)\b/i.test(question)) return { topic: 'simulation', hazard };
   const isPrediction = /\b(?:predict|prediction|foretell)\b/i.test(question);
   if (/\b(?:methodology|method|calculated|calculate|model|calibrate|score|research)\b/i.test(question)
       || (isPrediction && hazard === 'EARTHQUAKE')) return { topic: 'methodology', hazard };
   if (isPrediction) return null;
   if (/\b(?:prepare|preparedness|first aid|what (?:should|do) i do|safety tips|emergency kit)\b/i.test(question))
     return { topic: 'preparedness', hazard };
-  if (/\b(?:historical|history|archives?|previous|past year)\b/i.test(question)) return { topic: 'history', hazard };
-  if (/\b(?:official|warnings?|bulletins?|alerts?)\b/i.test(question)) return { topic: 'official', hazard };
+  if (/\b(?:historical|history|archives?|previous|past year)\b/i.test(question)) return { topic: 'history', hazard, ...multi };
+  if (/\b(?:official|warnings?|bulletins?|alerts?)\b/i.test(question)) return { topic: 'official', hazard, ...multi };
   if (/\b(?:satellite|imagery|thermal|hotspots|firms|gibs)\b/i.test(question)) return { topic: 'satellite', hazard };
   if (/\b(?:travel|trip|route|journey|drive|driving|commute)\b/i.test(question)) return { topic: 'travel', hazard };
-  if (/\b(?:current|latest|recent|observations?|nearby|reports?|happening)\b/i.test(question)) return { topic: 'current', hazard };
+  if (/\b(?:current|latest|recent|observations?|nearby|reports?|happening)\b/i.test(question)) return { topic: 'current', hazard, ...multi };
   return null;
 }
 
 export function knowledgeBriefing(intent: Intent): Briefing | null {
+  if (intent.topic === 'simulation') return {
+    title: 'Flood simulation evidence',
+    summary: 'The lab compares two user-specified water levels over a Mapzen elevation tile. It identifies connected terrain cells and compares supplied inventory points. Open the lab to run a scenario with chosen inputs.',
+    citations: [{ name: 'USGS · Planar inundation method', url: floodMethod }],
+    coverage: ['The model estimates a static extent within one tile. Official warnings and hydraulic forecasts are separate products.'],
+    next: { label: 'Run a flood scenario', to: '/insights/simulation' },
+  };
+  if (intent.topic === 'exposure') return {
+    title: 'Population and infrastructure evidence',
+    summary: 'The population workspace sums modeled 2020 WorldPop cells inside a supplied Nepal footprint. U.S. facility exposure uses separate USGS inventories and current NWS source polygons. A selected footprint or eligible official notice is required for a numerical result.',
+    citations: [{ name: 'WorldPop · Nepal 2020', url: 'https://hub.worldpop.org/geodata/summary?id=50027' },
+      { name: 'U.S. Geological Survey · Structures', url: 'https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer' }],
+    next: { label: 'Open population exposure', to: '/insights/exposure' },
+  };
   if (intent.topic === 'methodology') return {
     title: 'How Custerra assesses evidence',
     summary: intent.hazard === 'EARTHQUAKE'
@@ -86,9 +107,34 @@ export function matchesHazard(type: string, hazard: string | null): boolean {
   return hazard === 'CYCLONE' && ['HURRICANE', 'TYPHOON', 'TROPICAL_CYCLONE'].includes(type);
 }
 
+function matchesIntent(type: string, intent: Intent) {
+  return intent.hazards?.length ? intent.hazards.some(hazard => matchesHazard(type,hazard)) : matchesHazard(type,intent.hazard);
+}
+
+export function climateBriefing(profile: ClimateProfile): Briefing {
+  const metrics = [
+    [profile.temperatureChangePerDecadeC, '°C per decade', 'Temperature'],
+    [profile.precipitationChangePerDecadeMm, 'mm per decade', 'Annual precipitation'],
+  ] as const;
+  const values = metrics.map(([value, unit, name]) => value === null
+    ? name + ' fit unavailable because the reference series is incomplete.'
+    : name + ' fitted change ' + value.toFixed(2) + ' ' + unit + '.');
+  return {
+    title: 'Historical climate profile',
+    summary: 'ERA5 describes the grid center ' + profile.gridLatitude.toFixed(2) + '°, ' +
+      profile.gridLongitude.toFixed(2) + '° over ' + profile.referenceStart + ' through ' + profile.referenceEnd +
+      '. ' + values.join(' ') + ' The historical fits do not provide a forecast.',
+    checkedAt: profile.retrievedAt,
+    coverage: ['Grid spacing ' + profile.resolutionDegrees + '°. Missing days for temperature ' + profile.missingTemperatureDays
+      + ' and precipitation ' + profile.missingPrecipitationDays + '.'],
+    citations: [{ name: profile.source, url: profile.sourceUrl, at: profile.referenceEnd, timeLabel: 'Reference end' }],
+    next: { label: 'Inspect the climate profile', to: '/insights/climate' },
+  };
+}
+
 export function nearbyBriefing(data: Nearby, intent: Intent): Briefing {
   const satellite = intent.topic === 'satellite';
-  const records = data.items.filter(({ event }) => satellite ? event.source === 'FIRMS' : matchesHazard(event.hazardType, intent.hazard));
+  const records = data.items.filter(({ event }) => satellite ? event.source === 'FIRMS' : matchesIntent(event.hazardType, intent));
   const sources = (data.providerStatuses ?? []).filter(item => !satellite || item.provider === 'FIRMS');
   return {
     title: satellite ? 'Satellite thermal detections' : 'Recent hazard reports',
@@ -109,13 +155,14 @@ export function nearbyBriefing(data: Nearby, intent: Intent): Briefing {
   };
 }
 
-export function warningBriefing(data: Bulletin, area: string, now: number, hazard: string | null = null): Briefing {
+export function warningBriefing(data: Bulletin, area: string, now: number, hazard: string | null = null, requestedHazards?: string[]): Briefing {
   const name = officialAreas.find(([code]) => code === area)?.[1] ?? 'Selected area';
   const source = area === 'INDIA' ? providerNames.SACHET : providerNames.NWS;
   const fresh = isFreshBulletin(data, area, now);
-  const hazardPattern = hazards.find(([family]) => family === hazard)?.[1];
+  const selected = requestedHazards ?? (hazard ? [hazard] : []);
+  const patterns = hazards.filter(([family]) => selected.includes(family)).map(([,pattern]) => pattern);
   const records = fresh ? data.warnings.filter(warning => Date.parse(warning.expiresAt) > now
-    && (!hazardPattern || hazardPattern.test(warning.title))) : [];
+    && (!patterns.length || patterns.some(pattern => pattern.test(warning.title)))) : [];
   return {
     title: 'Official warning notices',
     checkedAt: data.retrievedAt ?? undefined,
@@ -133,7 +180,7 @@ export function warningBriefing(data: Bulletin, area: string, now: number, hazar
 }
 
 export function historyBriefing(data: ArchivedReports, intent: Intent): Briefing {
-  const records = data.records.filter(record => matchesHazard(record.hazardType, intent.hazard));
+  const records = data.records.filter(record => matchesIntent(record.hazardType, intent));
   return {
     title: 'Historical source records',
     summary: records.length + ' matching records from ' + data.from + ' through ' + data.through + ' (UTC). The archives contain reported events and historical notices. Their coverage varies by provider and date.',

@@ -31,6 +31,10 @@ class ClimateProfileTests {
         assertThat(profile.monthlyNormals().get(1).normalPrecipitationMm()).isCloseTo(28.0 + 8.0 / 30, within(1e-10));
         assertThat(profile.monthlyNormals().get(5).normalTemperatureC()).isCloseTo(12.9, within(1e-10));
         assertThat(profile.temperatureChangePerDecadeC()).isCloseTo(2.0, within(1e-10));
+        assertThat(profile.temperatureFit().lower95()).isCloseTo(2.0, within(1e-10));
+        assertThat(profile.temperatureFit().upper95()).isCloseTo(2.0, within(1e-10));
+        assertThat(profile.monthlyNormals().get(1).precipitationStdDevMm()).isPositive();
+        assertThat(profile.monthlyNormals().get(2).precipitationStdDevMm()).isZero();
         assertThat(profile.missingTemperatureDays()).isZero();
         assertThat(profile.source()).contains("ERA5");
     }

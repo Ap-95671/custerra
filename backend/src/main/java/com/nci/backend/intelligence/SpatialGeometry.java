@@ -99,7 +99,9 @@ public class SpatialGeometry {
     public record RouteMatch(Boolean intersects,Double lengthWithinKm,List<Integer> segmentIndices,String method) {}
     public RouteMatch route(IntelligenceEvent.Shape shape,List<RoutePoint> points) {
         if(shape==null)return new RouteMatch(null,null,List.of(),"NO_SOURCE_GEOMETRY");
-        var geometry=read(shape);
+        return routeGeometry(read(shape), points);
+    }
+    RouteMatch routeGeometry(Geometry geometry,List<RoutePoint> points) {
         if(points.size()<2 || points.size()>20000)throw new IllegalArgumentException("Route bound");
         if(points.stream().anyMatch(p->Math.abs(p.latitude())>85)||Arrays.stream(geometry.getCoordinates()).anyMatch(c->Math.abs(c.y)>85))return new RouteMatch(null,null,List.of(),"POLAR_GEOMETRY_NOT_ASSESSED");
         var indices=new ArrayList<Integer>();double length=0;int work=0;

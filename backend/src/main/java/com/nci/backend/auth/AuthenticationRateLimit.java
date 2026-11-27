@@ -21,7 +21,7 @@ public class AuthenticationRateLimit extends OncePerRequestFilter {
     }
     @Override protected void doFilterInternal(HttpServletRequest request,HttpServletResponse response,FilterChain chain) throws ServletException,IOException {
         String path=request.getRequestURI().substring(request.getContextPath().length());
-        boolean limited=request.getMethod().equals("POST") && Set.of("/api/v1/auth/login","/api/v1/auth/register").contains(path);
+        boolean limited=request.getMethod().equals("POST") && Set.of("/api/v1/auth/login","/api/v1/auth/register","/api/v1/auth/account/delete").contains(path);
         if(limited && !allowed(request.getRemoteAddr())) { response.setHeader("Retry-After","600"); errors.write(request,response,429,"Too many authentication attempts. Try again later."); return; }
         // Avoid encoder-specific overlong-password behavior in form login.
         if(path.equals("/api/v1/auth/login") && request.getMethod().equals("POST")) {

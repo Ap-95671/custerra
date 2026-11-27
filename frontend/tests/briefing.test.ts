@@ -37,3 +37,9 @@ describe('deterministic evidence briefing', () => {
     expect(warningInstructionVisible(notice.expiresAt, checkedAt, now + 60000)).toBe(false);
   });
 });
+
+it('routes scoped climate, simulation and multi-hazard questions without guessing results', () => {
+  expect(interpretQuestion('Recent flood and wildfire reports')).toEqual({ topic: 'current', hazard: null, hazards: ['FLOOD','WILDFIRE'] });
+  expect(interpretQuestion('Show a climate profile')).toEqual({ topic: 'climate', hazard: null });
+  expect(interpretQuestion('How does flood simulation work?')).toEqual({ topic: 'simulation', hazard: 'FLOOD' });
+});

@@ -25,6 +25,12 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 @SpringBootTest @AutoConfigureMockMvc
 @EnabledIfEnvironmentVariable(named="CUSTERRA_DATABASE_TESTS",matches="true")
 class ApiClientTests {
+    @Autowired org.springframework.security.core.userdetails.UserDetailsService users;
+
+    private org.springframework.test.web.servlet.request.RequestPostProcessor accountUser(String username) {
+        return user(users.loadUserByUsername(username));
+    }
+
  @Autowired MockMvc mvc;@Autowired JdbcTemplate jdbc;@Autowired ApiClientService clients;@Autowired AccountRepository accounts;
  @MockitoBean NearbyHazardService nearby;@MockitoBean RouteRiskService routes;@MockitoBean RiskService risk;
  UUID owner,stranger;String name,other;ApiClientService.Issued issued;
@@ -34,14 +40,14 @@ class ApiClientTests {
  @Test void highEntropyKeyIsOnlyReturnedOnceAndOwnershipEnforced() throws Exception {
   assertThat(issued.apiKey()).matches("cst_[A-Za-z0-9_-]{43}");assertThat(issued.toString()).doesNotContain(issued.apiKey());
   assertThat(jdbc.queryForObject("select key_hash from api_client where id=?",String.class,issued.id())).matches("[a-f0-9]{64}").doesNotContain(issued.apiKey());
-  mvc.perform(get("/api/v1/developer/clients").with(user(name))).andExpect(status().isOk()).andExpect(jsonPath("$[0].apiKey").doesNotExist()).andExpect(jsonPath("$[0].keyHash").doesNotExist());
-  mvc.perform(get("/api/v1/developer/clients").with(user(other))).andExpect(jsonPath("$.length()").value(0));
-  mvc.perform(delete("/api/v1/developer/clients/"+issued.id()).with(user(other)).with(csrf())).andExpect(status().isNotFound());
-  mvc.perform(post("/api/v1/developer/clients/"+issued.id()+"/rotate").with(user(other)).with(csrf())).andExpect(status().isNotFound());
-  mvc.perform(post("/api/v1/developer/clients").with(user(name)).contentType("application/json").content("{\"name\":\"New\"}")).andExpect(status().isForbidden());
+  mvc.perform(get("/api/v1/developer/clients").with(accountUser(name))).andExpect(status().isOk()).andExpect(jsonPath("$[0].apiKey").doesNotExist()).andExpect(jsonPath("$[0].keyHash").doesNotExist());
+  mvc.perform(get("/api/v1/developer/clients").with(accountUser(other))).andExpect(jsonPath("$.length()").value(0));
+  mvc.perform(delete("/api/v1/developer/clients/"+issued.id()).with(accountUser(other)).with(csrf())).andExpect(status().isNotFound());
+  mvc.perform(post("/api/v1/developer/clients/"+issued.id()+"/rotate").with(accountUser(other)).with(csrf())).andExpect(status().isNotFound());
+  mvc.perform(post("/api/v1/developer/clients").with(accountUser(name)).contentType("application/json").content("{\"name\":\"New\"}")).andExpect(status().isForbidden());
  }
  @Test void apiKeysAndConsumerSessionsCannotAuthenticateEachOthersEndpoints() throws Exception {
-  mvc.perform(get("/api/v1/b2b/hazards/nearby?latitude=0&longitude=0").with(user(name))).andExpect(status().isUnauthorized());
+  mvc.perform(get("/api/v1/b2b/hazards/nearby?latitude=0&longitude=0").with(accountUser(name))).andExpect(status().isUnauthorized());
   mvc.perform(get("/api/v1/journeys").header("Authorization","Bearer "+issued.apiKey())).andExpect(status().isUnauthorized());
   mvc.perform(get("/api/v1/developer/clients").header("Authorization","Bearer "+issued.apiKey())).andExpect(status().isUnauthorized());
   mvc.perform(get("/api/internal/operations/providers").header("Authorization","Bearer "+issued.apiKey())).andExpect(status().isUnauthorized());
@@ -77,7 +83,7 @@ class ApiClientTests {
   assertThat(clients.usage(owner).requestsToday()).isZero();
   jdbc.update("update api_usage_bucket set window_start=? where organization_id=?",java.sql.Timestamp.from(minute.minusSeconds(60)),org);
   clients.admit(issued.apiKey(),"nearby");assertThat(clients.usage(owner).requestsToday()).isEqualTo(1);
-  mvc.perform(put("/api/internal/organizations/"+org+"/plan").with(user(name)).with(csrf()).contentType("application/json").content("{\"plan\":\"STANDARD\"}")).andExpect(status().isForbidden());
+  mvc.perform(put("/api/internal/organizations/"+org+"/plan").with(accountUser(name)).with(csrf()).contentType("application/json").content("{\"plan\":\"STANDARD\"}")).andExpect(status().isForbidden());
   assertThat(clients.usage(owner).plan()).isEqualTo("DEVELOPMENT");
  }
  @Test void operationScopesAreCheckedBeforeQuotaAndSurviveRotation() throws Exception {

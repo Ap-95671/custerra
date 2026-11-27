@@ -18,7 +18,7 @@ async function proxy(request:NextRequest) {
     const target=new URL(url.pathname+url.search,internal);
     const response=await fetch(target,{method:request.method,headers,body:body as BodyInit|undefined,redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(40000)});
     const outgoing=new Headers({'Cache-Control':'no-store'});
-    for(const name of ['content-type','retry-after']){const value=response.headers.get(name);if(value)outgoing.set(name,value);}
+    for(const name of ['content-type','content-disposition','retry-after']){const value=response.headers.get(name);if(value)outgoing.set(name,value);}
     for(const cookie of response.headers.getSetCookie())outgoing.append('Set-Cookie',cookie);
     return new Response(response.body,{status:response.status,headers:outgoing});
   } catch {return Response.json({status:503,error:'Service Unavailable',message:'The API is temporarily unavailable.'},{status:503});}

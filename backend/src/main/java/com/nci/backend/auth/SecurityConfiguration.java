@@ -13,13 +13,13 @@ public class SecurityConfiguration {
     @Bean PasswordEncoder passwordEncoder() { return new BCryptPasswordEncoder(12); }
     @Bean UserDetailsService users(AccountRepository accounts) {
         return username -> { var a=accounts.find(username).orElseThrow(()->new UsernameNotFoundException("Invalid credentials"));
-            return User.withUsername(a.username()).password(a.passwordHash()).roles("USER").build(); };
+            return new AccountPrincipal(a); };
     }
     @Bean SecurityFilterChain security(HttpSecurity http,SecurityErrors errors,Clock clock,com.nci.backend.alert.repository.PushSubscriptionRepository subscriptions,AccountRepository accounts) throws Exception {
         http.cors(Customizer.withDefaults()).csrf(Customizer.withDefaults())
             .requestCache(cache->cache.disable())
             .authorizeHttpRequests(r->r
-                .requestMatchers("/api/v1/locations","/api/v1/locations/**","/api/v1/developer/**","/api/v1/auth/me","/api/v1/journeys","/api/v1/journeys/**","/api/v1/history/**","/api/v1/notifications","/api/v1/notifications/**").authenticated()
+                .requestMatchers("/api/v1/locations","/api/v1/locations/**","/api/v1/developer/**","/api/v1/auth/me","/api/v1/auth/account/**","/api/v1/family/**","/api/v1/community/**","/api/v1/organizations","/api/v1/organizations/**","/api/v1/journeys","/api/v1/journeys/**","/api/v1/history/**","/api/v1/notifications","/api/v1/notifications/**").authenticated()
                 .anyRequest().permitAll())
             .formLogin(form->form.loginProcessingUrl("/api/v1/auth/login")
                 .successHandler((req,res,a)->{
@@ -33,8 +33,9 @@ public class SecurityConfiguration {
                 .failureHandler((req,res,e)->errors.write(req,res,401,"Invalid username or password.")))
             .logout(logout->logout.addLogoutHandler((req,res,authentication)->{
                 var session=req.getSession(false);
-                if(authentication!=null && session!=null && session.getAttribute(com.nci.backend.alert.repository.PushSubscriptionRepository.SESSION_ATTRIBUTE) instanceof java.util.UUID id)
-                    accounts.find(authentication.getName()).ifPresent(account->subscriptions.remove(account.id(),id));
+                if(authentication!=null && session!=null && session.getAttribute(com.nci.backend.alert.repository.PushSubscriptionRepository.SESSION_ATTRIBUTE) instanceof java.util.UUID id
+                        && authentication.getPrincipal() instanceof AccountPrincipal principal)
+                    subscriptions.remove(principal.accountId(),id);
             }).logoutUrl("/api/v1/auth/logout").deleteCookies("JSESSIONID")
                 .logoutSuccessHandler((req,res,a)->res.setStatus(204)))
             .exceptionHandling(ex->ex.authenticationEntryPoint((req,res,e)->errors.write(req,res,401,"Sign in to access your saved data."))

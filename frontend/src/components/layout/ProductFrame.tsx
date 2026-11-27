@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useSession } from '../auth/SessionProvider';
 import Icon, { type IconName } from '../common/Icon';
+import { useLocale } from '../../lib/i18n/locale';
 import { NavigationDrafts } from './NavigationDrafts';
 
 const navigation: { href: string; label: string; icon: IconName }[] = [
@@ -21,7 +22,7 @@ function subscribeMobile(callback: () => void) { const media=window.matchMedia('
 function setTheme(value: string) { transientTheme=value;try { localStorage.setItem('custerra.appearance', value); } catch { /* session-only preference */ } window.dispatchEvent(new Event('custerra-appearance')); }
 
 export default function ProductFrame({ children }: { children: ReactNode }) {
-  const path = usePathname(); const session = useSession();
+  const path = usePathname(); const session = useSession(); const { t } = useLocale();
   const theme = useSyncExternalStore(subscribeAppearance, readAppearance, () => 'dark');
   const [menu, setMenu] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -44,22 +45,22 @@ export default function ProductFrame({ children }: { children: ReactNode }) {
   const active = navigation.find(item => item.href === path || path.startsWith(item.href + '/')
     || (item.href === '/map' && path === '/dashboard') || (item.href === '/insights' && path === '/satellite'));
   return <Appearance.Provider value={{ theme, setTheme }}><div className={publicPage ? 'public-root' : 'operational'} data-theme={theme}>
-    <a className="skip-link" href="#main-content">Skip to content</a>
+    <a className="skip-link" href="#main-content">{t('Skip to content')}</a>
     {publicPage ? children : <>
-      <aside ref={rail} id="workspace-navigation" className={`app-rail ${menu ? 'rail-expanded' : ''}`} aria-label="Application navigation" inert={mobile && !menu} aria-hidden={mobile && !menu ? true : undefined}>
-        <Link className="rail-brand" href="/" aria-label="Custerra home"><Image src="/brand/custerra-logo.jpg" width={36} height={36} alt="" priority/></Link>
-        <nav aria-label="Explore Custerra">{navigation.map(item => <Link href={item.href} key={item.href} className={`rail-link ${active?.href === item.href ? 'is-active' : ''}`} aria-current={active?.href === item.href ? 'page' : undefined} title={item.label} onClick={() => setMenu(false)}><Icon name={item.icon}/><span>{item.label}</span></Link>)}</nav>
-        <div className="rail-bottom"><Link className={`rail-link ${path === '/settings' ? 'is-active' : ''}`} href="/settings" aria-label="Settings" title="Settings" aria-current={path === '/settings' ? 'page' : undefined} onClick={() => setMenu(false)}><Icon name="settings"/><span>Settings</span></Link><Link className="rail-link" href="/offline.html" title="Offline copies"><Icon name="download"/><span>Offline</span></Link></div>
+      <aside ref={rail} id="workspace-navigation" className={`app-rail ${menu ? 'rail-expanded' : ''}`} aria-label={t('Application navigation')} inert={mobile && !menu} aria-hidden={mobile && !menu ? true : undefined}>
+        <Link className="rail-brand" href="/" aria-label={t('Custerra home')}><Image src="/brand/custerra-logo.jpg" width={36} height={36} alt="" priority/></Link>
+        <nav aria-label={t('Explore Custerra')}>{navigation.map(item => <Link href={item.href} key={item.href} className={`rail-link ${active?.href === item.href ? 'is-active' : ''}`} aria-current={active?.href === item.href ? 'page' : undefined} title={t(item.label)} onClick={() => setMenu(false)}><Icon name={item.icon}/><span>{t(item.label)}</span></Link>)}</nav>
+        <div className="rail-bottom"><Link className={`rail-link ${path === '/settings' ? 'is-active' : ''}`} href="/settings" aria-label={t('Settings')} title={t('Settings')} aria-current={path === '/settings' ? 'page' : undefined} onClick={() => setMenu(false)}><Icon name="settings"/><span>{t('Settings')}</span></Link><Link className="rail-link" href="/offline.html" title={t('Offline copies')}><Icon name="download"/><span>{t('Offline')}</span></Link></div>
       </aside>
       {menu && mobile && <div className="nav-scrim" aria-hidden="true" onPointerDown={dismissMenu}/>}
       <div className="application-body">
-        <header className="workspace-header"><div className="workspace-identity"><button ref={menuButton} className="icon-button mobile-menu" onClick={() => setMenu(!menu)} aria-controls="workspace-navigation" aria-label={menu ? 'Close navigation' : 'Open navigation'} aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'}/></button><span className="workspace-wordmark">Custerra<span className="brand-period">.</span></span>{(active || path === '/settings') && <><span className="header-divider"/><span className="workspace-section">{active?.label ?? 'Settings'}</span></>}</div>
-          <div className="workspace-account"><Link href="/safety" className="workspace-emergency" aria-current={path === '/safety' ? 'page' : undefined} onClick={() => setMenu(false)}>Emergency</Link><button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`} aria-label={`Use ${theme === 'dark' ? 'light' : 'dark'} appearance`}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18}/></button><Link href="/alerts" className="icon-button" aria-label="Notifications"><Icon name="bell" size={18}/></Link><Link className="account-link" aria-label={session.user ? `Account: ${session.user.username}` : 'Sign in'} href={session.user ? '/settings' : '/login'}><span className="account-avatar" aria-hidden="true"><Icon name="user" size={15}/></span><span>{session.user?.username ?? 'Sign in'}</span></Link></div>
+        <header className="workspace-header"><div className="workspace-identity"><button ref={menuButton} className="icon-button mobile-menu" onClick={() => setMenu(!menu)} aria-controls="workspace-navigation" aria-label={t(menu ? 'Close navigation' : 'Open navigation')} aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'}/></button><span className="workspace-wordmark">Custerra<span className="brand-period">.</span></span>{(active || path === '/settings') && <><span className="header-divider"/><span className="workspace-section">{t(active?.label ?? 'Settings')}</span></>}</div>
+          <div className="workspace-account"><Link href="/safety" className="workspace-emergency" aria-current={path === '/safety' ? 'page' : undefined} onClick={() => setMenu(false)}>{t('Emergency')}</Link><button className="icon-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} title={t(theme === 'dark' ? 'Use light appearance' : 'Use dark appearance')} aria-label={t(theme === 'dark' ? 'Use light appearance' : 'Use dark appearance')}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={18}/></button><Link href="/alerts" className="icon-button" aria-label={t('Notifications')}><Icon name="bell" size={18}/></Link><Link className="account-link" aria-label={session.user ? `Account: ${session.user.username}` : t('Sign in')} href={session.user ? '/settings' : '/login'}><span className="account-avatar" aria-hidden="true"><Icon name="user" size={15}/></span><span>{session.user?.username ?? t('Sign in')}</span></Link></div>
         </header>
         <div className="workspace-content" id="main-content" tabIndex={-1}>
           <NavigationDrafts owner={session.user?.id ?? null}>{children}</NavigationDrafts>
         </div>
-        <footer className="workspace-footnote"><Icon name="info" size={13}/><span>For safety decisions, follow local emergency guidance.</span></footer>
+        <footer className="workspace-footnote"><Icon name="info" size={13}/><span>{t('For safety decisions, follow local emergency guidance.')}</span></footer>
       </div>
     </>}
   </div></Appearance.Provider>;

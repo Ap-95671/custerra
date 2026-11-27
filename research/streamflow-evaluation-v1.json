@@ -1,0 +1,251 @@
+{
+  "archiveManifestSha256": "60328e25b6d200ba154f946765bd4478dc359cdaef4a7eb7756d3289080622e3",
+  "trials": {
+    "logistic": [
+      {
+        "parameter": "0.1",
+        "validationBrier": 0.01357137151845344
+      },
+      {
+        "parameter": "1.0",
+        "validationBrier": 0.0133962673729993
+      },
+      {
+        "parameter": "10.0",
+        "validationBrier": 0.013380020737612993
+      }
+    ],
+    "boosted_trees": [
+      {
+        "parameter": "7",
+        "validationBrier": 0.012423419421089087
+      },
+      {
+        "parameter": "15",
+        "validationBrier": 0.012404956803163829
+      },
+      {
+        "parameter": "31",
+        "validationBrier": 0.012532029349308766
+      }
+    ]
+  },
+  "partitions": {
+    "train": 18996,
+    "validation": 4380,
+    "calibration": 4384,
+    "holdout_time": 8768,
+    "holdout_sites": 4384
+  },
+  "holdouts": {
+    "holdout_time": {
+      "persistence": {
+        "rows": 8768,
+        "events": 357,
+        "brier": 0.018919194599887248,
+        "averagePrecision": 0.5439520505017242,
+        "precisionAtHalf": 0.729050279329609,
+        "recallAtHalf": 0.7310924369747899,
+        "brierGaugeYearResamplingInterval": [
+          0.013152013692998298,
+          0.02552563996245465
+        ],
+        "calibrationBins": [
+          {
+            "rows": 8410,
+            "predicted": 0.011692681043516626,
+            "observed": 0.011414982164090369
+          },
+          {
+            "rows": 358,
+            "predicted": 0.756041426927503,
+            "observed": 0.729050279329609
+          }
+        ]
+      },
+      "logistic": {
+        "rows": 8768,
+        "events": 357,
+        "brier": 0.014121102924745192,
+        "averagePrecision": 0.8090564518015169,
+        "precisionAtHalf": 0.8369230769230769,
+        "recallAtHalf": 0.7619047619047619,
+        "brierGaugeYearResamplingInterval": [
+          0.009728781211435762,
+          0.018424509824248664
+        ],
+        "calibrationBins": [
+          {
+            "rows": 8284,
+            "predicted": 0.007919551896376435,
+            "observed": 0.006639304683727668
+          },
+          {
+            "rows": 118,
+            "predicted": 0.2874352752138717,
+            "observed": 0.1440677966101695
+          },
+          {
+            "rows": 75,
+            "predicted": 0.4913705783644815,
+            "observed": 0.4
+          },
+          {
+            "rows": 143,
+            "predicted": 0.7130603085419425,
+            "observed": 0.8601398601398601
+          },
+          {
+            "rows": 148,
+            "predicted": 0.9490440079878968,
+            "observed": 0.8918918918918919
+          }
+        ]
+      },
+      "boosted_trees": {
+        "rows": 8768,
+        "events": 357,
+        "brier": 0.01279185557005466,
+        "averagePrecision": 0.8551859653906345,
+        "precisionAtHalf": 0.8282208588957055,
+        "recallAtHalf": 0.7563025210084033,
+        "brierGaugeYearResamplingInterval": [
+          0.008675261755805241,
+          0.01646207087236344
+        ],
+        "calibrationBins": [
+          {
+            "rows": 8320,
+            "predicted": 0.008454044153447863,
+            "observed": 0.006129807692307692
+          },
+          {
+            "rows": 89,
+            "predicted": 0.28286080171692896,
+            "observed": 0.2696629213483146
+          },
+          {
+            "rows": 62,
+            "predicted": 0.48790706998856587,
+            "observed": 0.43548387096774194
+          },
+          {
+            "rows": 62,
+            "predicted": 0.7044487287531315,
+            "observed": 0.6290322580645161
+          },
+          {
+            "rows": 235,
+            "predicted": 0.9474875182618491,
+            "observed": 0.9191489361702128
+          }
+        ]
+      }
+    },
+    "holdout_sites": {
+      "persistence": {
+        "rows": 4384,
+        "events": 145,
+        "brier": 0.006045220759804001,
+        "averagePrecision": 0.849911555779288,
+        "precisionAtHalf": 0.9236111111111112,
+        "recallAtHalf": 0.9172413793103448,
+        "brierGaugeYearResamplingInterval": [
+          0.0024495857633819685,
+          0.009949496159139684
+        ],
+        "calibrationBins": [
+          {
+            "rows": 4240,
+            "predicted": 0.011692681043516628,
+            "observed": 0.002830188679245283
+          },
+          {
+            "rows": 144,
+            "predicted": 0.7560414269275029,
+            "observed": 0.9236111111111112
+          }
+        ]
+      },
+      "logistic": {
+        "rows": 4384,
+        "events": 145,
+        "brier": 0.005061526735731721,
+        "averagePrecision": 0.9816223949343664,
+        "precisionAtHalf": 0.951048951048951,
+        "recallAtHalf": 0.9379310344827586,
+        "brierGaugeYearResamplingInterval": [
+          0.00272243242989895,
+          0.007310611353277821
+        ],
+        "calibrationBins": [
+          {
+            "rows": 4155,
+            "predicted": 0.0057858009585689775,
+            "observed": 0.0007220216606498195
+          },
+          {
+            "rows": 69,
+            "predicted": 0.27439388121547936,
+            "observed": 0.028985507246376812
+          },
+          {
+            "rows": 30,
+            "predicted": 0.49209683990197667,
+            "observed": 0.4
+          },
+          {
+            "rows": 35,
+            "predicted": 0.7145454769214626,
+            "observed": 0.9428571428571428
+          },
+          {
+            "rows": 95,
+            "predicted": 0.9170083284883073,
+            "observed": 1.0
+          }
+        ]
+      },
+      "boosted_trees": {
+        "rows": 4384,
+        "events": 145,
+        "brier": 0.003761183540028804,
+        "averagePrecision": 0.9823012993461813,
+        "precisionAtHalf": 0.9555555555555556,
+        "recallAtHalf": 0.8896551724137931,
+        "brierGaugeYearResamplingInterval": [
+          0.001963724503370655,
+          0.005678502018591897
+        ],
+        "calibrationBins": [
+          {
+            "rows": 4212,
+            "predicted": 0.005560669369952849,
+            "observed": 0.0011870845204178537
+          },
+          {
+            "rows": 31,
+            "predicted": 0.27184765007155104,
+            "observed": 0.22580645161290322
+          },
+          {
+            "rows": 11,
+            "predicted": 0.5042704670750919,
+            "observed": 0.5454545454545454
+          },
+          {
+            "rows": 14,
+            "predicted": 0.7054175207281822,
+            "observed": 0.8571428571428571
+          },
+          {
+            "rows": 116,
+            "predicted": 0.9582152757230065,
+            "observed": 0.9913793103448276
+          }
+        ]
+      }
+    }
+  },
+  "limitations": "Exploratory historical next-day high discharge. Excludes meteorology, verified flood outcomes and prospective validation."
+}

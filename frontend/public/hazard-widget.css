@@ -13,3 +13,6 @@ p { color: var(--muted); }
 ul { padding: 0; list-style: none; }
 li, footer { border-block-start: 1px solid var(--line); padding-block: 9px; overflow-wrap: anywhere; }
 li p { margin: 2px 0 0; }
+#earthquake-map { display: block; width: 100%; height: 11rem; border: 1px solid var(--line); }
+#map-panel h2 { font-size: 1rem; }
+.map-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px; }

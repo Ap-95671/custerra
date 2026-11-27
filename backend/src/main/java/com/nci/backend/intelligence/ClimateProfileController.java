@@ -43,11 +43,13 @@ public class ClimateProfileController {
     private static final String SOURCE_URL = "https://open-meteo.com/en/docs/historical-weather-api";
 
     public record Year(int year, Double meanTemperatureC, Double precipitationMm) {}
-    public record Month(int month, Double normalTemperatureC, Double normalPrecipitationMm) {}
+    public record Month(int month, Double normalTemperatureC, Double normalPrecipitationMm, Double precipitationStdDevMm) {}
+    public record Trend(double changePerDecade, double lower95, double upper95, int lagYears) {}
     public record Profile(LocalDate referenceStart, LocalDate referenceEnd, List<Year> years, List<Month> monthlyNormals,
                           Double temperatureChangePerDecadeC, Double precipitationChangePerDecadeMm,
                           int missingTemperatureDays, int missingPrecipitationDays, double gridLatitude, double gridLongitude,
-                          double resolutionDegrees, Instant retrievedAt, String source, String sourceUrl) {}
+                          double resolutionDegrees, Instant retrievedAt, String source, String sourceUrl,
+                          Trend temperatureFit, Trend precipitationFit) {}
     private record Grid(double latitude, double longitude) {}
 
     private final boolean enabled;
@@ -162,11 +164,15 @@ public class ClimateProfileController {
         for (int month = 0; month < MONTHS; month++) {
             var normal = normals[month];
             var precipitationTotal = normal.totalPrecipitation();
-            monthly.add(new Month(month + 1, normal.meanTemperature(), precipitationTotal == null ? null : precipitationTotal / YEARS));
+            monthly.add(new Month(month + 1, normal.meanTemperature(), precipitationTotal == null ? null : precipitationTotal / YEARS, normal.precipitationStdDev()));
         }
-        return new Profile(START, END, List.copyOf(years), List.copyOf(monthly), slope(years, Year::meanTemperatureC),
-                slope(years, Year::precipitationMm), missingTemperature, missingPrecipitation,
-                latitude, longitude, 0.25, retrievedAt, SOURCE, SOURCE_URL);
+        var temperatureFit = slope(years, Year::meanTemperatureC);
+        var precipitationFit = slope(years, Year::precipitationMm);
+        return new Profile(START, END, List.copyOf(years), List.copyOf(monthly),
+                temperatureFit == null ? null : temperatureFit.changePerDecade(),
+                precipitationFit == null ? null : precipitationFit.changePerDecade(),
+                missingTemperature, missingPrecipitation, latitude, longitude, 0.25, retrievedAt, SOURCE, SOURCE_URL,
+                temperatureFit, precipitationFit);
     }
 
     private static boolean completeArray(JsonNode node) {
@@ -178,20 +184,38 @@ public class ClimateProfileController {
         return node.asDouble();
     }
 
-    private static Double slope(List<Year> years, Function<Year, Double> value) {
+    private static Trend slope(List<Year> years, Function<Year, Double> value) {
         double midpoint = (START.getYear() + END.getYear()) / 2.0;
         double numerator = 0;
         double denominator = 0;
+        double mean = 0;
         for (var year : years) {
             var reading = value.apply(year);
             if (reading == null) return null;
             double centered = year.year() - midpoint;
             numerator += centered * reading;
             denominator += centered * centered;
+            mean += reading / years.size();
         }
-        double slope = 10 * numerator / denominator;
-        if (!Double.isFinite(slope)) throw new ProviderException(false);
-        return slope;
+        double slope = numerator / denominator;
+        double[] scores = new double[years.size()];
+        double covariance = 0;
+        for (int index = 0; index < years.size(); index++) {
+            var year = years.get(index);
+            double centered = year.year() - midpoint;
+            scores[index] = centered * (value.apply(year) - (mean + slope * centered));
+            covariance += scores[index] * scores[index];
+        }
+        int lags = 3;
+        // Newey-West covariance with Bartlett weights over a fixed three-year lag.
+        for (int lag = 1; lag <= lags; lag++) {
+            double weight = 2.0 * (1.0 - lag / (lags + 1.0));
+            for (int index = lag; index < scores.length; index++) covariance += weight * scores[index] * scores[index - lag];
+        }
+        double change = 10 * slope;
+        double margin = 1.96 * 10 * Math.sqrt(Math.max(0, covariance)) / denominator;
+        if (!Double.isFinite(change) || !Double.isFinite(margin)) throw new ProviderException(false);
+        return new Trend(change,change-margin,change+margin,lags);
     }
 
     private static class Aggregate {
@@ -200,17 +224,22 @@ public class ClimateProfileController {
         private int missingPrecipitation;
         private double temperature;
         private double precipitation;
+        private double precipitationSquares;
 
         void add(Double temp, Double rain) {
             count++;
             if (temp == null) missingTemperature++;
             else temperature += temp;
             if (rain == null) missingPrecipitation++;
-            else precipitation += rain;
-            if (!Double.isFinite(temperature) || !Double.isFinite(precipitation)) throw new ProviderException(false);
+            else { precipitation += rain; precipitationSquares += rain*rain; }
+            if (!Double.isFinite(temperature) || !Double.isFinite(precipitation) || !Double.isFinite(precipitationSquares)) throw new ProviderException(false);
         }
 
         Double meanTemperature() { return missingTemperature == 0 ? temperature / count : null; }
         Double totalPrecipitation() { return missingPrecipitation == 0 ? precipitation : null; }
+        Double precipitationStdDev() {
+            if (missingPrecipitation > 0 || count < 2) return null;
+            return Math.sqrt(Math.max(0, (precipitationSquares-precipitation*precipitation/count)/(count-1)));
+        }
     }
 }

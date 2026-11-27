@@ -13,6 +13,9 @@ public class CurrentAccount {
         var authentication=SecurityContextHolder.getContext().getAuthentication();
         if(authentication==null || !authentication.isAuthenticated() || authentication instanceof AnonymousAuthenticationToken)
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
-        return accounts.find(authentication.getName()).orElseThrow(()->new ResponseStatusException(HttpStatus.UNAUTHORIZED)).id();
+        if (authentication.getPrincipal() instanceof AccountPrincipal principal && accounts.exists(principal.accountId())) {
+            return principal.accountId();
+        }
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
     }
 }

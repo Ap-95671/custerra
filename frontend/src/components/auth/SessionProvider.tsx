@@ -2,6 +2,7 @@
 import { Fragment, createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { readSession, SESSION_EXPIRED, type Identity } from '../../lib/api/session';
 import { bindOfflineAccount, OFFLINE_ACCOUNT_KEY } from '../../../public/offline-store.js';
+import { useLocale } from '../../lib/i18n/locale';
 import LoadingState from '../common/LoadingState';
 
 function bindOfflineCopies(identity: Identity | null) {
@@ -34,7 +35,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 export function useSession() { return useContext(Context); }
 export function SessionGate({ children }: { children: ReactNode }) {
   const session = useSession();
-  if (session.loading) return <LoadingState message="Checking your session…"/>;
-  if (!session.user) return <section className="feature-card"><h2>Sign in to continue</h2><p>{session.error || 'Access your private account and saved data.'}</p><div className="feature-actions"><a className="button primary" href="/login">Sign in</a><a className="button" href="/register">Create an account</a></div>{session.error && <button onClick={() => void session.refresh()}>Retry account connection</button>}</section>;
+  const { t } = useLocale();
+  if (session.loading) return <LoadingState message={t('Checking your session…')}/>;
+  if (!session.user) return <section className="feature-card"><h2>{t('Sign in to continue')}</h2><p>{t(session.error || 'Access your private account and saved data.')}</p><div className="feature-actions"><a className="button primary" href="/login">{t('Sign in')}</a><a className="button" href="/register">{t('Create an account')}</a></div>{session.error && <button onClick={() => void session.refresh()}>{t('Retry account connection')}</button>}</section>;
   return <Fragment key={session.user.id}>{children}</Fragment>;
 }
