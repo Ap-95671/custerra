@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import runpy
 import secrets
+import subprocess
 import threading
 import time
 
@@ -78,6 +79,11 @@ def run(args):
         docker("run", "--detach", "--pull=never", "--network", network, "--network-alias", service,
                "--name", containers[service], "--memory", f"{limits[service]}m", "--cpus", "1",
                *arguments, images[service])
+
+    def diagnostics(service, event):
+        logs = subprocess.run(["docker", "logs", containers[service]], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, text=True, check=False).stdout
+        return [line for line in logs.splitlines() if event in line][-20:]
 
     def sql(statement):
         return docker("exec", containers["database"], "psql", "-X", "-tA", "-v", "ON_ERROR_STOP=1",
@@ -168,12 +174,8 @@ def run(args):
         if args.extended:
             result["travelQueueRecoveredAfterRestart"] = wait_for(
                 lambda: completed_travel() > result["completedTravelPortfolios"], 65)
-            result["apiDiagnostics"] = [
-                line for line in docker("logs", containers["api"], check=False).splitlines() if "api_request_failed requestId=" in line
-            ][-20:]
-            result["proxyDiagnostics"] = [
-                line for line in docker("logs", containers["web"], check=False).splitlines() if '"event":"api_proxy_unavailable"' in line
-            ][-20:]
+            result["apiDiagnostics"] = diagnostics("api", "api_request_failed requestId=")
+            result["proxyDiagnostics"] = diagnostics("web", '"event":"api_proxy_unavailable"')
         sample("restarted")
         for service, name in containers.items():
             result.setdefault("oomKilled", {})[service] = docker("inspect", "--format", "{{.State.OOMKilled}}", name) == "true"
