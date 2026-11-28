@@ -176,6 +176,10 @@ for (const [language, labels] of Object.entries(mapTranslations)) {
       await page.keyboard.press('ArrowRight');
       await expect(page.locator('#panel-tab-alerts')).toBeFocused();
       await checkWidth('selected evidence and open inspection panel');
+      if (width === 360) {
+        await page.evaluate(() => { document.documentElement.style.fontSize = '26px'; });
+        await checkWidth('selected evidence with enlarged text');
+      }
     });
   }
 }
