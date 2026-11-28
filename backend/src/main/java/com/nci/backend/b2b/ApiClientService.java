@@ -31,7 +31,8 @@ public class ApiClientService {
     public record RequestUsage(UUID id,Instant admittedAt,String operation,Integer status,Long durationMs,String keySuffix) {}
     private final JdbcTemplate jdbc;private final Clock clock;private final SecureRandom random=new SecureRandom();
     private final OrganizationService workspaces;
-    public ApiClientService(JdbcTemplate jdbc,Clock clock,OrganizationService workspaces){this.jdbc=jdbc;this.clock=clock;this.workspaces=workspaces;}
+    private final BillingEntitlements billing;
+    public ApiClientService(JdbcTemplate jdbc,Clock clock,OrganizationService workspaces,BillingEntitlements billing){this.jdbc=jdbc;this.clock=clock;this.workspaces=workspaces;this.billing=billing;}
     private java.sql.Timestamp stamp(Instant value){return java.sql.Timestamp.from(value);}
     private Instant instant(java.sql.ResultSet rs,String name)throws java.sql.SQLException{var value=rs.getTimestamp(name);return value==null?null:value.toInstant();}
     private String hash(String key){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.UTF_8)));}catch(NoSuchAlgorithmException e){throw new IllegalStateException(e);}}
@@ -112,10 +113,6 @@ public class ApiClientService {
         return list("workspace_id",tenant,environment);
     }
     private String auditName(Environment environment,String action) { return (environment==Environment.LIVE?"API_KEY_":"SANDBOX_KEY_")+action; }
-    private int limit(String plan,boolean day,Environment environment){
-        if(environment==Environment.SANDBOX)return day?500:60;
-        return plan.equals("STANDARD")?(day?10000:120):(day?100:20);
-    }
     private int count(UUID org,Instant start,String kind,Environment environment){return jdbc.queryForObject("select coalesce(sum(requests),0) from "+environment.buckets+" where organization_id=? and window_start=? and window_kind=?",Integer.class,org,stamp(start),kind);}
     private void increment(UUID org,Instant start,String kind,Environment environment){jdbc.update("insert into "+environment.buckets+" as b (organization_id,window_start,window_kind,requests) values (?,?,?,1) on conflict(organization_id,window_start,window_kind) do update set requests=b.requests+1",org,stamp(start),kind);}
     @Transactional public Admission admit(String key,String endpoint){return admit(key,endpoint,Environment.LIVE);}
@@ -136,9 +133,13 @@ public class ApiClientService {
         if(rows.isEmpty())throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
         var row=rows.getFirst();UUID id=(UUID)row[0],org=(UUID)row[1];String plan=(String)row[2];
         if(!Set.of(((String)row[3]).split(",")).contains(endpoint))throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        var entitlement=billing.plan(plan,environment);
+        if (!billing.subscription(org,environment).equals("ACTIVE") || !entitlement.features().contains(endpoint)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
         var day=now.truncatedTo(ChronoUnit.DAYS);var minute=now.truncatedTo(ChronoUnit.MINUTES);
-        if(count(org,day,"DAY",environment)>=limit(plan,true,environment))throw new QuotaExceeded(Math.max(1,Duration.between(now,day.plus(1,ChronoUnit.DAYS)).toSeconds()+1));
-        if(count(org,minute,"MINUTE",environment)>=limit(plan,false,environment))throw new QuotaExceeded(Math.max(1,Duration.between(now,minute.plusSeconds(60)).toSeconds()+1));
+        if(count(org,day,"DAY",environment)>=entitlement.dailyLimit())throw new QuotaExceeded(Math.max(1,Duration.between(now,day.plus(1,ChronoUnit.DAYS)).toSeconds()+1));
+        if(count(org,minute,"MINUTE",environment)>=entitlement.minuteLimit())throw new QuotaExceeded(Math.max(1,Duration.between(now,minute.plusSeconds(60)).toSeconds()+1));
         increment(org,day,"DAY",environment);increment(org,minute,"MINUTE",environment);
         UUID request=UUID.randomUUID();jdbc.update("insert into "+environment.records+"(id,client_id,started_at,endpoint) values (?,?,?,?)",request,id,stamp(now),endpoint);
         jdbc.update("update "+environment.clients+" set last_used_at=? where id=?",stamp(now),id);
@@ -156,7 +157,8 @@ public class ApiClientService {
     private Usage usage(String ownerColumn,UUID owner,UUID workspace,Environment environment){
         var rows=jdbc.query("select id,plan from api_organization where "+ownerColumn+"=?",(r,n)->Map.entry(r.getObject(1,UUID.class),r.getString(2)),owner);
         String plan=environment==Environment.SANDBOX?"SANDBOX":rows.isEmpty()?"DEVELOPMENT":rows.getFirst().getValue();
-        int daily=limit(plan,true,environment),minute=limit(plan,false,environment);
+        var entitlement=billing.plan(plan,environment);
+        int daily=entitlement.dailyLimit(),minute=entitlement.minuteLimit();
         if(rows.isEmpty())return new Usage(workspace,plan,daily,minute,0);
         var org=rows.getFirst();return new Usage(workspace==null?org.getKey():workspace,plan,daily,minute,count(org.getKey(),clock.instant().truncatedTo(ChronoUnit.DAYS),"DAY",environment));
     }
@@ -179,5 +181,5 @@ public class ApiClientService {
         jdbc.update("delete from sandbox_api_usage_record where started_at<?",cutoff);
         jdbc.update("delete from sandbox_api_usage_bucket where window_start<?",cutoff);
     }
-    public void plan(UUID org,String plan){if(jdbc.update("update api_organization set plan=? where id=?",plan,org)!=1)throw new ResponseStatusException(HttpStatus.NOT_FOUND);}
+    public void plan(UUID org,String plan){billing.changePlan(org,plan);}
 }

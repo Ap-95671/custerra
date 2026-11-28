@@ -68,11 +68,14 @@ public class IntelligenceService {
     public Response timeline(){var sources=snapshots();var now=clock.instant();var items=sources.stream().flatMap(s->s.items().stream()).sorted(Comparator.comparing(IntelligenceEvent::updatedAt).reversed()).limit(700).map(e->new Item(e,e.stateAt(now),null)).toList();return new Response(now,coverage(sources),items,statusOnly(sources),correlate(items.stream().map(Item::event).toList()),List.of("Bounded available-feed timeline, not a complete global disaster archive.","Observation/issue, update and retrieval times have different meanings. No historical animation is live monitoring."));}
     public record RouteItem(IntelligenceEvent event,String state,SpatialGeometry.RouteMatch spatial) {}
     public record RouteExposure(Instant assessedAt,String overallRisk,String coverageStatus,List<RouteItem> items,List<IntelligenceFeed.Snapshot> sources,boolean truncated,List<String> limitations) {}
-    public RouteExposure route(List<RoutePoint> points){
+    public RouteExposure route(List<RoutePoint> points){return route(points,this::snapshots);}
+    public RouteExposure route(List<RoutePoint> points,List<IntelligenceFeed.Snapshot> snapshots){return route(points,()->snapshots);}
+    private RouteExposure route(List<RoutePoint> points,java.util.function.Supplier<List<IntelligenceFeed.Snapshot>> snapshots){
         if(points==null||points.size()<2||points.size()>20000)throw new IllegalArgumentException("Route points bound");double km=0;var geo=new GeoDistance();
         for(int i=0;i<points.size();i++){var p=points.get(i);if(p==null||p.latitude()==null||p.longitude()==null||!Double.isFinite(p.latitude())||!Double.isFinite(p.longitude())||Math.abs(p.latitude())>90||Math.abs(p.longitude())>180)throw new IllegalArgumentException("Invalid route coordinate");if(i>0){var prev=points.get(i-1);km+=geo.kilometers(prev.latitude(),prev.longitude(),p.latitude(),p.longitude());}}
         if(km<.001||km>900)throw new IllegalArgumentException("Route length bound");
-        var sources=snapshots();var items=new ArrayList<RouteItem>();int assessed=0;long work=0;boolean truncated=false;
+        var sources=snapshots.get();
+        var items=new ArrayList<RouteItem>();int assessed=0;long work=0;boolean truncated=false;
         long routeParts=0;for(int i=1;i<points.size();i++)routeParts+=Math.max(1,(int)Math.ceil(geo.kilometers(points.get(i-1).latitude(),points.get(i-1).longitude(),points.get(i).latitude(),points.get(i).longitude())/2));
         double latMin=points.stream().mapToDouble(RoutePoint::latitude).min().orElseThrow(),latMax=points.stream().mapToDouble(RoutePoint::latitude).max().orElseThrow();
         candidates: for(var source:sources)for(var event:source.items()){

@@ -182,6 +182,7 @@ public class OrganizationService {
                 (rs,row) -> Role.valueOf(rs.getString(1)),tenant,member);
         requireAssignable(organization,old);
         if (role == null) {
+            removeTravelConsent(tenant,member);
             jdbc.update("delete from organization_member where organization_id=? and account_id=?",tenant,member);
         } else {
             requireAssignable(organization,role);
@@ -198,6 +199,7 @@ public class OrganizationService {
     public void leave(UUID actor, UUID tenant) {
         var org = access(actor,tenant,true);
         if (org.role() == Role.OWNER) throw conflict();
+        removeTravelConsent(tenant,actor);
         jdbc.update("delete from organization_member where organization_id=? and account_id=?",tenant,actor);
         if (org.role() == Role.ADMIN) {
             revokeDelegatedKeys(tenant, actor);
@@ -271,6 +273,24 @@ public class OrganizationService {
         var org = access(actor,tenant,false);
         require(org,Role.OWNER,Role.ADMIN);
         return new Export(1,org.name(),clock.instant(),assets(tenant));
+    }
+
+    void requireTravelAccess(UUID actor,UUID tenant,boolean lock,boolean manage) {
+        var org=access(actor,tenant,lock);
+        if (manage) require(org,Role.OWNER,Role.ADMIN);
+    }
+
+    void recordTravelChange(UUID actor,UUID tenant,String action,UUID portfolio) {
+        audit(tenant,actor,action,portfolio);
+    }
+
+    private void removeTravelConsent(UUID tenant,UUID member) {
+        jdbc.update("""
+            update organization_travel_portfolio p set assessment=null,lease_id=null,lease_until=null
+            from organization_travel_share s where s.organization_id=p.organization_id and s.portfolio_id=p.id
+             and s.organization_id=? and s.owner_id=?
+            """,tenant,member);
+        jdbc.update("delete from organization_travel_share where organization_id=? and owner_id=?",tenant,member);
     }
 
     public void requireDeveloperAccess(UUID actor, UUID tenant, boolean lock) {
