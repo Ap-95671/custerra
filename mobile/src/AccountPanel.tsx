@@ -27,6 +27,7 @@ function Button({ title, action, disabled }: { title: string; action: () => void
 
 export default function AccountPanel({ t }: { t: (value: string) => string }) {
   const token = useRef<SessionTokens | undefined>(undefined);
+  const inFlight = useRef(false);
   const [identity, setIdentity] = useState<Identity>();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -86,11 +87,16 @@ export default function AccountPanel({ t }: { t: (value: string) => string }) {
   }
 
   async function run(action: () => Promise<void>) {
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setMessage('');
     try { await action(); }
     catch { setMessage('The account request could not be completed. Check your connection and session.'); }
-    finally { setBusy(false); }
+    finally {
+      inFlight.current = false;
+      setBusy(false);
+    }
   }
 
   async function load(next: Section) {

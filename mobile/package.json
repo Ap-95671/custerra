@@ -5,7 +5,7 @@
   "main": "index.ts",
   "scripts": {
     "start": "expo start",
-    "test": "node --experimental-strip-types --test src/hazards.test.mjs",
+    "test": "node --experimental-strip-types --test src/*.test.mjs",
     "typecheck": "tsc --noEmit",
     "export:android": "expo export --platform android",
     "export:ios": "expo export --platform ios"

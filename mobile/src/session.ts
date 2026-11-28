@@ -1,6 +1,9 @@
 export class MobileApiError extends Error {
-  constructor(readonly status: number) {
+  readonly status: number;
+
+  constructor(status: number) {
     super('Custerra request failed');
+    this.status = status;
   }
 }
 
@@ -24,10 +27,10 @@ export function parseSession(value: unknown): SessionTokens {
 }
 
 export async function request<T>(base: string, path: string, method = 'GET', body?: unknown, access?: string): Promise<T> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25_000);
   const target = new URL(`/api/v1/${path}`, base);
   if (target.origin !== base || !target.pathname.startsWith('/api/v1/')) throw new Error('Invalid account request');
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 25_000);
   try {
     const response = await fetch(target.href, {
       method, credentials: 'omit', redirect: 'error', cache: 'no-store', signal: controller.signal,
