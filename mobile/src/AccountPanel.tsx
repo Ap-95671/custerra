@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 import { origin, point } from './hazards';
-import { MobileApiError, parseSession, request, type SessionTokens } from './session';
+import { endDeviceSession, MobileApiError, parseSession, request, type SessionTokens } from './session';
 
 const storageKey = 'custerra.mobile.session.v1';
 const options = { keychainAccessible: SecureStore.WHEN_UNLOCKED_THIS_DEVICE_ONLY };
@@ -14,6 +14,8 @@ type Identity = { id: string; username: string };
 type Preferences = { enabled: boolean; pushEnabled: boolean; hazardTypes: string[]; minimumSeverity: string; includeUnknown: boolean };
 type Report = { id: string; category: string; status: string };
 type Planned = { geometry: string; distanceKm: number; durationSeconds: number };
+const emptyFields = { origin: '', destination: '', name: '', placeName: '', placeCoordinates: '',
+  reportLocation: '', description: '', contact: '' };
 
 function coordinate(value: string) {
   const [lat, lon, extra] = value.split(',');
@@ -39,13 +41,28 @@ export default function AccountPanel({ t }: { t: (value: string) => string }) {
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
   const [preferences, setPreferences] = useState<Preferences>();
-  const [fields, setFields] = useState({ origin: '', destination: '', name: '', reportLocation: '', description: '', contact: '' });
+  const [fields, setFields] = useState(emptyFields);
   const [plan, setPlan] = useState<Planned>();
-  const endpoint = () => origin(process.env.EXPO_PUBLIC_CUSTERRA_ORIGIN, __DEV__);
+  const endpoint = () => origin(process.env.EXPO_PUBLIC_CUSTERRA_API_ORIGIN ?? process.env.EXPO_PUBLIC_CUSTERRA_ORIGIN, __DEV__);
 
   function field(key: keyof typeof fields, value: string) {
     setFields(previous => ({ ...previous, [key]: value }));
     if (key === 'origin' || key === 'destination') setPlan(undefined);
+  }
+
+  function clearAccount() {
+    token.current = undefined;
+    setIdentity(undefined);
+    setUsername('');
+    setPassword('');
+    setSection('Places');
+    setPlaces([]);
+    setJourneys([]);
+    setContacts([]);
+    setReports([]);
+    setPreferences(undefined);
+    setPlan(undefined);
+    setFields(emptyFields);
   }
 
   async function persist(base: string, next: SessionTokens) {
@@ -65,9 +82,8 @@ export default function AccountPanel({ t }: { t: (value: string) => string }) {
       return next;
     } catch (failure) {
       if (failure instanceof MobileApiError && failure.status === 401) {
+        clearAccount();
         await SecureStore.deleteItemAsync(storageKey, options);
-        token.current = undefined;
-        setIdentity(undefined);
       }
       throw failure;
     }
@@ -151,8 +167,29 @@ export default function AccountPanel({ t }: { t: (value: string) => string }) {
       <View style={styles.actions}>{(['Places', 'Journeys', 'Family', 'Community', 'Privacy'] as const).map(next =>
         <Button key={next} title={t(next)} disabled={busy} action={() => void run(() => load(next))} />)}</View>
       {section === 'Places' && <>
+        {input('placeName', 'Place name', 80)}
+        {input('placeCoordinates', 'Place latitude, longitude')}
+        <Button title={t('Save to account watchlist')} disabled={busy || !fields.placeName.trim()}
+          action={() => void run(async () => {
+            const location = coordinate(fields.placeCoordinates);
+            if (!location) { setMessage('Enter valid coordinates.'); return; }
+            await call('locations', 'POST', { name: fields.placeName.trim(), ...location, radiusKm: 100, days: 7 });
+            field('placeName', '');
+            field('placeCoordinates', '');
+            await load('Places');
+          })} />
         {!places.length && <Text style={styles.text}>{t('No account watchlist entries.')}</Text>}
-        {places.map(value => <Text key={value.id} style={styles.text}>{value.name}</Text>)}
+        {places.map(value => <View key={value.id} style={styles.group}>
+          <Text style={styles.text}>{value.name}</Text>
+          <Button title={t('Remove from account watchlist')} disabled={busy}
+            action={() => Alert.alert(t('Remove from account watchlist'), value.name, [
+              { text: t('Cancel') },
+              { text: t('Remove'), style: 'destructive', onPress: () => void run(async () => {
+                await call(`locations/${encodeURIComponent(value.id)}`, 'DELETE');
+                await load('Places');
+              }) },
+            ])} />
+        </View>)}
       </>}
       {section === 'Journeys' && <>
         {input('origin', 'Start latitude, longitude')}
@@ -225,12 +262,13 @@ export default function AccountPanel({ t }: { t: (value: string) => string }) {
       </>}
       <Button title={t('Sign out')} disabled={busy} action={() => void run(async () => {
         const current = token.current;
-        if (current) await request(endpoint(), 'auth/native/revoke', 'POST', { refreshToken: current.refreshToken });
-        token.current = undefined;
-        setIdentity(undefined);
-        setPlaces([]); setJourneys([]); setContacts([]); setReports([]); setPreferences(undefined); setPlan(undefined);
-        setFields({ origin: '', destination: '', name: '', reportLocation: '', description: '', contact: '' });
-        await SecureStore.deleteItemAsync(storageKey, options);
+        clearAccount();
+        const result = await endDeviceSession(() => SecureStore.deleteItemAsync(storageKey, options), async () => {
+          if (current) await request(endpoint(), 'auth/native/revoke', 'POST', { refreshToken: current.refreshToken });
+        });
+        if (!result.localCleared) setMessage(result.serverRevoked ? 'Server session ended. Device storage could not be cleared.'
+          : 'Device storage could not be cleared and server revocation could not be confirmed.');
+        else if (!result.serverRevoked) setMessage('Signed out on this device. Server revocation could not be confirmed.');
       })} />
     </>}
     {!!message && <Text accessibilityLiveRegion="polite" style={styles.text}>{t(message)}</Text>}

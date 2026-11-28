@@ -26,6 +26,11 @@ export function parseSession(value: unknown): SessionTokens {
   return { accessToken: row.accessToken, refreshToken: row.refreshToken, accessUntil: row.accessUntil, refreshUntil: row.refreshUntil };
 }
 
+export async function endDeviceSession(clearStored: () => Promise<void>, revoke: () => Promise<void>) {
+  const [storage, server] = await Promise.allSettled([Promise.resolve().then(clearStored), Promise.resolve().then(revoke)]);
+  return { localCleared: storage.status === 'fulfilled', serverRevoked: server.status === 'fulfilled' };
+}
+
 export async function request<T>(base: string, path: string, method = 'GET', body?: unknown, access?: string): Promise<T> {
   const target = new URL(`/api/v1/${path}`, base);
   if (target.origin !== base || !target.pathname.startsWith('/api/v1/')) throw new Error('Invalid account request');

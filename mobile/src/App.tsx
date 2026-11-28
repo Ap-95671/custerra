@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View, Linking } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View, Linking } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle, Line, Rect } from 'react-native-svg';
 import AccountPanel from './AccountPanel';
 import emergency from '../../frontend/public/emergency-reference.json';
-import { type Feed, type Point, https, nearby, origin, point } from './hazards';
+import { type Bulletin, type Feed, type Point, https, nearby, officialWarnings, origin, point } from './hazards';
 
-type Tab = 'Nearby' | 'Watchlist' | 'Emergency' | 'Account';
+type Tab = 'Nearby' | 'Warnings' | 'Watchlist' | 'Emergency' | 'Account';
 const hindi: Record<string,string> = {
   Account:'खाता', 'Username':'उपयोगकर्ता नाम', 'Password':'पासवर्ड', 'Sign in':'साइन इन करें', 'Sign out':'साइन आउट करें',
   'Resume saved session':'सहेजा गया सत्र फिर शुरू करें', 'Places':'स्थान', 'Journeys':'यात्राएँ', 'Family':'परिवार',
@@ -24,6 +24,39 @@ const hindi: Record<string,string> = {
   'Emergency information works offline. Follow instructions from local authorities.':'आपातकालीन जानकारी ऑफ़लाइन उपलब्ध है। स्थानीय अधिकारियों के निर्देशों का पालन करें।',
   'Emergency contacts':'आपातकालीन संपर्क', 'Official guidance':'आधिकारिक मार्गदर्शन', 'View source':'स्रोत देखें',
   'Read the official source':'आधिकारिक स्रोत पढ़ें', 'Local watchlist storage is unavailable.':'निगरानी सूची सहेजने की सुविधा उपलब्ध नहीं है।',
+  Warnings:'चेतावनियाँ', 'Official warnings':'आधिकारिक चेतावनियाँ', 'India':'भारत',
+  'U.S. state or territory code':'अमेरिकी राज्य या क्षेत्र का कोड', 'Load warnings':'चेतावनियाँ देखें',
+  'Warning sources are unavailable.':'चेतावनी स्रोत उपलब्ध नहीं हैं।',
+  'No current warnings were returned for this area.':'इस क्षेत्र के लिए कोई वर्तमान चेतावनी प्राप्त नहीं हुई।',
+  'The bulletin is limited to the records shown.':'बुलेटिन यहाँ दिखाए गए रिकॉर्ड तक सीमित है।',
+  'Retrieved':'प्राप्ति समय', 'Issued':'जारी करने का समय', 'Expires':'समाप्ति समय', 'Source language':'स्रोत की भाषा',
+  'Complete coverage':'पूर्ण कवरेज', 'Partial coverage':'आंशिक कवरेज', 'Coverage unavailable':'कवरेज उपलब्ध नहीं है',
+  'Clear device watchlist':'इस डिवाइस की निगरानी सूची मिटाएँ',
+  'This removes all points saved only on this device.':'इससे केवल इस डिवाइस पर सहेजे गए सभी स्थान हट जाएँगे।',
+  'Cancel':'रद्द करें', 'Clear watchlist':'निगरानी सूची मिटाएँ',
+  'Place latitude, longitude':'स्थान का अक्षांश, देशांतर',
+  'Save to account watchlist':'खाते की निगरानी सूची में सहेजें',
+  'Remove from account watchlist':'खाते की निगरानी सूची से हटाएँ',
+  'No account watchlist entries.':'खाते की निगरानी सूची में कोई स्थान नहीं है।',
+  'Start latitude, longitude':'प्रस्थान का अक्षांश, देशांतर',
+  'Destination latitude, longitude':'गंतव्य का अक्षांश, देशांतर',
+  'Plan driving route':'वाहन का मार्ग तय करें', 'Journey name':'यात्रा का नाम',
+  'Save journey':'यात्रा सहेजें', 'minutes':'मिनट', 'Pause monitoring':'निगरानी रोकें', 'Start monitoring':'निगरानी शुरू करें',
+  'Trusted contact username':'विश्वसनीय संपर्क का उपयोगकर्ता नाम',
+  'Invite trusted contact':'विश्वसनीय संपर्क को आमंत्रित करें', 'Accept invitation':'आमंत्रण स्वीकार करें',
+  'Observation latitude, longitude':'अवलोकन का अक्षांश, देशांतर',
+  'Observation description':'अवलोकन का विवरण', 'Submit observation':'अवलोकन भेजें',
+  'Submit a current community observation for moderation.':'समीक्षा के लिए हाल का सामुदायिक अवलोकन भेजें।',
+  'Pause account notices':'खाते की सूचनाएँ रोकें', 'Enable account notices':'खाते की सूचनाएँ चालू करें',
+  'This removes stored locations from your account history.':'इससे खाते के इतिहास में सहेजे गए स्थान हट जाएँगे।',
+  'Clear history':'इतिहास मिटाएँ', 'Location history cleared.':'स्थान का इतिहास मिटा दिया गया है।',
+  'No saved session on this device.':'इस डिवाइस पर कोई सत्र सहेजा नहीं गया है।',
+  'The account request could not be completed. Check your connection and session.':'खाते का अनुरोध पूरा नहीं हुआ। अपना कनेक्शन और सत्र जाँचें।',
+  'Server session ended. Device storage could not be cleared.':'सर्वर का सत्र समाप्त हुआ। डिवाइस का सहेजा डेटा नहीं मिट सका।',
+  'Device storage could not be cleared and server revocation could not be confirmed.':'डिवाइस का सहेजा डेटा नहीं मिट सका और सर्वर पर सत्र समाप्त होने की पुष्टि नहीं हुई।',
+  'Signed out on this device. Server revocation could not be confirmed.':'इस डिवाइस से साइन आउट हो गया है। सर्वर पर सत्र समाप्त होने की पुष्टि नहीं हुई।',
+  Active:'सक्रिय', Paused:'रुका हुआ', Planned:'नियोजित', Completed:'पूरा हो गया', Cancelled:'रद्द',
+  Accepted:'स्वीकृत', Pending:'लंबित', Verified:'सत्यापित', Rejected:'अस्वीकृत', Withdrawn:'वापस लिया गया', Other:'अन्य',
 };
 type Saved = Point & { name: string };
 const watchKey = 'custerra.mobile.watchlist.v1';
@@ -46,13 +79,20 @@ function Screen() {
   const [watchlist,setWatchlist] = useState<Saved[]>([]);
   const [storageReady,setStorageReady] = useState(false);
   const [feed,setFeed] = useState<Feed>();
+  const [bulletin,setBulletin] = useState<Bulletin>();
+  const [warningArea,setWarningArea] = useState('CA');
+  const [bulletinArea,setBulletinArea] = useState('');
+  const [warningBusy,setWarningBusy] = useState(false);
+  const [warningError,setWarningError] = useState(false);
   const [center,setCenter] = useState<Point>();
   const [selection,setSelection] = useState('');
   const [span,setSpan] = useState(1);
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState('');
   const request = useRef<AbortController | null>(null);
+  const warningRequest = useRef<AbortController | null>(null);
   const t = (value: string) => locale === 'hi' ? hindi[value] ?? value : value;
+  const endpoint = () => origin(process.env.EXPO_PUBLIC_CUSTERRA_API_ORIGIN ?? process.env.EXPO_PUBLIC_CUSTERRA_ORIGIN,__DEV__);
 
   useEffect(() => {
     let mounted = true;
@@ -66,7 +106,7 @@ function Screen() {
       }
       setStorageReady(true);
     }).catch(() => { if (mounted) setError('Local watchlist storage is unavailable.'); });
-    return () => { mounted = false; request.current?.abort(); };
+    return () => { mounted = false; request.current?.abort(); warningRequest.current?.abort(); };
   }, []);
 
   function setCoordinates(location: Point) {
@@ -92,13 +132,33 @@ function Screen() {
     setSpan(1);
     setCenter(location);
     try {
-      const result = await nearby(origin(process.env.EXPO_PUBLIC_CUSTERRA_API_ORIGIN,__DEV__),location,control.signal);
+      const result = await nearby(endpoint(),location,control.signal);
       if (request.current === control) setFeed(result);
     } catch {
       if (request.current === control) setError('Hazard evidence unavailable. Try again.');
     } finally {
       clearTimeout(timer);
       if (request.current === control) setBusy(false);
+    }
+  }
+
+  async function loadWarnings(area: string) {
+    warningRequest.current?.abort();
+    const control = new AbortController();
+    warningRequest.current = control;
+    const timer = setTimeout(() => control.abort(),18000);
+    setWarningBusy(true);
+    setWarningError(false);
+    setBulletin(undefined);
+    setBulletinArea(area);
+    try {
+      const result = await officialWarnings(endpoint(),area,control.signal);
+      if (warningRequest.current === control) setBulletin(result);
+    } catch {
+      if (warningRequest.current === control) setWarningError(true);
+    } finally {
+      clearTimeout(timer);
+      if (warningRequest.current === control) setWarningBusy(false);
     }
   }
 
@@ -119,7 +179,8 @@ function Screen() {
   async function save(next: Saved[]) {
     setBusy(true);
     try {
-      await SecureStore.setItemAsync(watchKey,JSON.stringify(next),secure);
+      if (next.length) await SecureStore.setItemAsync(watchKey,JSON.stringify(next),secure);
+      else await SecureStore.deleteItemAsync(watchKey,secure);
       setWatchlist(next);
       setError('');
     } catch { setError('Local watchlist storage is unavailable.'); }
@@ -143,7 +204,7 @@ function Screen() {
         setLocale(next);
         void SecureStore.setItemAsync(localeKey,next,secure).catch(() => {});
       }} /></View>
-    <View style={styles.actions}>{(['Nearby','Watchlist','Emergency','Account'] as const).map(name =>
+    <View style={styles.actions}>{(['Nearby','Warnings','Watchlist','Emergency','Account'] as const).map(name =>
       <Button key={name} label={t(name)} selected={tab===name} action={() => { setTab(name); setError(''); }} />)}</View>
     {!!error && <Text accessibilityRole="alert" style={styles.error}>{t(error)}</Text>}
     <View style={tab === 'Account' ? undefined : { display: 'none' }}><AccountPanel t={t} /></View>
@@ -173,6 +234,45 @@ function Screen() {
           <Button label={t('Remove')} disabled={busy} action={() => void save(watchlist.filter((_,current) => current!==index))} />
         </View>
       </View>)}
+      {!!watchlist.length && <Button label={t('Clear device watchlist')} disabled={busy} action={() => Alert.alert(
+        t('Clear device watchlist'), t('This removes all points saved only on this device.'),
+        [{ text:t('Cancel') },{ text:t('Clear watchlist'),style:'destructive',onPress:() => void save([]) }]
+      )} />}
+    </View>}
+    {tab==='Warnings' && <View style={styles.card}>
+      <Text accessibilityRole="header" style={styles.heading}>{t('Official warnings')}</Text>
+      <View style={styles.actions}>
+        <TextInput style={styles.input} accessibilityLabel={t('U.S. state or territory code')}
+          placeholder={t('U.S. state or territory code')}
+          value={warningArea} onChangeText={value => setWarningArea(value.toUpperCase())}
+          autoCapitalize="characters" maxLength={2} editable={!warningBusy} />
+        <Button label={t('Load warnings')} disabled={warningBusy || !/^[A-Z]{2}$/.test(warningArea)}
+          action={() => void loadWarnings(warningArea)} />
+        <Button label={t('India')} disabled={warningBusy} action={() => void loadWarnings('India')} />
+      </View>
+      {warningBusy && <Text accessibilityLiveRegion="polite" style={styles.body}>{t('Loading source records…')}</Text>}
+      {warningError && <Text accessibilityRole="alert" style={styles.error}>{t('Warning sources are unavailable.')}</Text>}
+      {bulletin && <>
+        <Text accessibilityLiveRegion="polite" style={styles.body}>
+          {t(bulletinArea)} · {t(bulletin.coverage==='COMPLETE' ? 'Complete coverage'
+            : bulletin.coverage==='PARTIAL' ? 'Partial coverage' : 'Coverage unavailable')}
+        </Text>
+        {bulletin.retrievedAt && <Text style={styles.body}>{t('Retrieved')} · {new Date(bulletin.retrievedAt).toLocaleString(locale)}</Text>}
+        {!bulletin.warnings.length && <Text style={styles.body}>{t(bulletin.coverage==='UNAVAILABLE'
+          ? 'Warning sources are unavailable.' : 'No current warnings were returned for this area.')}</Text>}
+        {bulletin.truncated && <Text style={styles.body}>{t('The bulletin is limited to the records shown.')}</Text>}
+        {bulletin.warnings.map((warning,index) => <View style={styles.result} key={`${warning.sourceUrl}-${index}`}>
+          <Text accessibilityRole="header" style={styles.heading}>{warning.title}</Text>
+          <Text style={styles.body}>{warning.authority} · {warning.severity}</Text>
+          <Text style={styles.body}>{warning.area}</Text>
+          <Text style={styles.body}>{t('Issued')} · {new Date(warning.issuedAt).toLocaleString(locale)}</Text>
+          <Text style={styles.body}>{t('Expires')} · {new Date(warning.expiresAt).toLocaleString(locale)}</Text>
+          {!!warning.language && <Text style={styles.body}>{t('Source language')} · {warning.language}</Text>}
+          {!!warning.instruction && <Text style={styles.body}>{warning.instruction}</Text>}
+          {https(warning.sourceUrl) && <Button label={t('Read the official source')} action={() => source(warning.sourceUrl)} />}
+        </View>)}
+        {https(bulletin.sourceUrl) && <Button label={t('View source')} action={() => source(bulletin.sourceUrl)} />}
+      </>}
     </View>}
     {tab==='Nearby' && busy && <Text accessibilityLiveRegion="polite" style={styles.body}>{t('Loading source records…')}</Text>}
     {tab==='Nearby' && feed && center && <View style={styles.card}>

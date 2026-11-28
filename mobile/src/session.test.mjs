@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseSession, request, MobileApiError } from './session.ts';
+import { endDeviceSession, parseSession, request, MobileApiError } from './session.ts';
 
 function tokens() {
   return {
@@ -36,4 +36,12 @@ test('revoked session responses expose the HTTP status without appending private
   context.mock.method(globalThis, 'fetch', async () => new Response('Fixture fail detail', { status: 401 }));
   await assert.rejects(request('https://custerra.example', 'auth/me'), failure =>
     failure instanceof MobileApiError && failure.status === 401 && !failure.message.includes('Fixture fail detail'));
+});
+
+test('device sign-out clears local credentials even if network revocation fails', async () => {
+  let cleared = false;
+  assert.deepEqual(await endDeviceSession(async () => { cleared = true; }, async () => {
+    throw new Error('Offline');
+  }), { localCleared: true, serverRevoked: false });
+  assert.equal(cleared, true);
 });
