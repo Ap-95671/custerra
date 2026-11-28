@@ -1,6 +1,6 @@
 # Custerra development checklist
 
-Continuation started 25 November 2026 and resumed 27 November 2026. This ledger reconciles the original 34-section master brief, the continuation brief and the preceding implementation report. Status is per deliverable. A remaining item includes both an acceptance condition and an implementation or verification dependency. The worktree for this cycle is the source workspace at `/path/to/private-workspace`.
+Continuation started 25 November 2026 and resumed 27 November 2026. This ledger reconciles the original 34-section master brief, the continuation brief and the preceding implementation report. Status is per deliverable. A remaining item includes both an acceptance condition and an implementation or verification dependency. The worktree for this cycle is the Custerra Git checkout.
 
 | Master brief sections | Checklist coverage |
 | --- | --- |

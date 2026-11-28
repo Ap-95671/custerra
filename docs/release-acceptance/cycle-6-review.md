@@ -1,6 +1,6 @@
 # Review branch and pull request description
 
-Start the review from the local `review/cycle-6-operational-beta` branch. After authorization, compare the branch against GitHub's current `development/custerra` tip and open a draft PR against that branch. Compare `development/custerra` against `main` after the private review and required checks. Preserve prior commit history. Renew the read-only base check before any authorized push or merge.
+The original local review branch is `review/cycle-6-operational-beta`. Use the publication branch `release/cycle-6-candidate` for the draft against GitHub's `development/custerra`. Compare `development/custerra` against `main` after review and required checks. Renew the read-only base check before any authorized merge. [Publication revisions](../cycle-6-source-publication.md)
 
 ## Suggested title
 
