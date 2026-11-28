@@ -115,6 +115,17 @@ def run(args):
     def completed_travel():
         return int(sql("select count(*) from organization_travel_portfolio where assessment is not null"))
 
+    def travel_state():
+        return json.loads(sql("""
+            select json_build_object(
+                'submitted', count(*),
+                'completed', count(*) filter (where assessment is not null),
+                'failed', count(*) filter (where last_error is not null),
+                'due', count(*) filter (where next_run_at<=now() and lease_until is null),
+                'workerRecorded', exists(select 1 from worker_execution_status where job='organization_travel')
+            ) from organization_travel_portfolio
+            """))
+
     try:
         start("database", ["-e", "POSTGRES_DB=custerra_fixture", "-e", "POSTGRES_USER=custerra_fixture",
                            "-e", f"POSTGRES_PASSWORD={password}"])
@@ -137,8 +148,14 @@ def run(args):
         if args.extended:
             seed_travel(3)
         started = time.monotonic()
+        next_travel_fixture = 300
 
         def sample(phase):
+            nonlocal next_travel_fixture
+            elapsed = time.monotonic() - started
+            if args.extended and phase == "sustained" and elapsed >= next_travel_fixture:
+                seed_travel(1)
+                next_travel_fixture += 300
             if phase not in ("sustained", "burst") or not result["samples"] or (
                     time.monotonic() - started - result["samples"][-1]["elapsedSeconds"] >= 25):
                 samples = {service: observe(name, phase, started) for service, name in containers.items()}
@@ -153,6 +170,7 @@ def run(args):
         result["nhcCatalogueResponses"] = dict(traffic.official)
         if args.extended:
             result["completedTravelPortfolios"] = completed_travel()
+            result["travelBeforeRestart"] = travel_state()
 
         docker("pause", containers["database"])
         paused = True
@@ -174,11 +192,16 @@ def run(args):
         if args.extended:
             result["travelQueueRecoveredAfterRestart"] = wait_for(
                 lambda: completed_travel() > result["completedTravelPortfolios"], 65)
+            result["travelAfterRestart"] = travel_state()
             result["apiDiagnostics"] = diagnostics("api", "api_request_failed requestId=")
             result["proxyDiagnostics"] = diagnostics("web", '"event":"api_proxy_unavailable"')
         sample("restarted")
         for service, name in containers.items():
             result.setdefault("oomKilled", {})[service] = docker("inspect", "--format", "{{.State.OOMKilled}}", name) == "true"
+        if args.extended:
+            for state in (result["travelBeforeRestart"], result["travelAfterRestart"]):
+                if state["submitted"] != state["completed"] or not state["workerRecorded"]:
+                    raise RuntimeError("Travel fixtures did not produce all required assessments")
     except Exception as error:
         result["failure"] = type(error).__name__
         raise
