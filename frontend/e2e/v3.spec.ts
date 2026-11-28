@@ -108,6 +108,78 @@ for(const width of [1440,1280,1024,768,390,360])test(`visual layouts and no hori
   }
   writeFileSync(`../tmp/v3/layout-${width}.json`,JSON.stringify(samples,null,2));
 });
+const mapTranslations = {
+  en: { heading: 'Hazard map', menu: 'Open navigation', map: 'Map', community: 'Community reports' },
+  hi: { heading: 'आपदा मानचित्र', menu: 'नेविगेशन खोलें', map: 'मानचित्र', community: 'सामुदायिक रिपोर्ट' },
+};
+
+for (const [language, labels] of Object.entries(mapTranslations)) {
+  for (const width of [320, 360, 390, 768, 1440]) {
+    test(`map reflows and remains operable at ${width}px in ${language}`, async ({ page }) => {
+      await fixture(page);
+      await page.setViewportSize({ width, height: 900 });
+      await page.addInitScript(locale => localStorage.setItem('custerra.language', locale), language);
+      await page.goto('/map');
+      await expect(page.locator('html')).toHaveAttribute('lang', language);
+      await expect(page.getByRole('heading', { name: labels.heading, level: 1 })).toBeVisible();
+      await expect(page.getByRole('link', { name: labels.community })).toBeVisible();
+      await expect(page.locator('.workspace-wordmark')).toBeVisible();
+      await page.getByRole('button', { name: 'Manali', exact: true }).click();
+      const report = page.getByRole('button', { name: event.title });
+      await expect(report).toBeVisible();
+
+      async function checkWidth(state: string) {
+        const layout = await page.evaluate(() => {
+          const { clientWidth, scrollWidth } = document.documentElement;
+          const controls = [...document.querySelectorAll(
+            '.workspace-header, .workspace-header a, .workspace-header button, .explorer-page .feature-actions > *, .explore-stage, .explore-search input, .map-frame .leaflet-control',
+          )];
+          const outside = controls.filter(element => {
+            const { width, left, right } = element.getBoundingClientRect();
+            return width > 0 && (left < -1 || right > clientWidth + 1);
+          }).map(element => element.getAttribute('aria-label') ?? element.className);
+          return { clientWidth, scrollWidth, outside };
+        });
+        expect(layout.outside, state).toEqual([]);
+        expect(layout.scrollWidth, state).toBeLessThanOrEqual(layout.clientWidth);
+      }
+
+      await checkWidth('map and source reports');
+      if (width <= 580) {
+        const menu = page.getByRole('button', { name: labels.menu });
+        await menu.focus();
+        await page.keyboard.press('Enter');
+        const current = page.locator('#workspace-navigation').getByRole('link', { name: labels.map, exact: true });
+        await expect(current).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(menu).toBeFocused();
+        await expect(menu).toHaveAttribute('aria-expanded', 'false');
+      }
+
+      if (width <= 760) {
+        const search = page.locator('.mobile-search-toggle');
+        await search.focus();
+        await page.keyboard.press('Enter');
+        await expect(search).toHaveAttribute('aria-expanded', 'true');
+        await page.keyboard.press('Tab');
+        await expect(page.locator('.place-disclosure summary')).toBeFocused();
+      }
+      await expect(page.locator('input[name="latitude"]')).toBeVisible();
+      await expect(page.locator('.leaflet-control-zoom-in')).toBeVisible();
+      await checkWidth('search and map controls');
+
+      await report.focus();
+      await page.keyboard.press('Enter');
+      const selected = page.locator('#panel-tab-evidence');
+      await expect(selected).toHaveAttribute('aria-selected', 'true');
+      await selected.focus();
+      await page.keyboard.press('ArrowRight');
+      await expect(page.locator('#panel-tab-alerts')).toBeFocused();
+      await checkWidth('selected evidence and open inspection panel');
+    });
+  }
+}
+
 test('light appearance, reduced motion, short viewport and zoom remain usable',async({page})=>{
   await fixture(page);await page.setViewportSize({width:1280,height:600});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/settings');
   await page.getByRole('button',{name:'Light',exact:true}).click();await expect(page.locator('.operational')).toHaveAttribute('data-theme','light');

@@ -2,7 +2,7 @@ Current local V2 release results, patched dependencies, database-aware web readi
 
 # Deployment and reliability — Milestone 19
 
-The selected hosted target is a **free demo on Render**, as requested by the user. It combines the existing Next.js and Spring Boot processes in one 512 MB container, with Spring bound only to loopback, and uses free managed PostgreSQL. The browser still makes same-origin `/api/v1` calls. Research remains separate and is not publicly deployed.
+This page records the original **free demo on Render**. Use the [Cycle 6 staging runbook](release-acceptance/cycle-6-staging.md) for the split-service candidate and the [measured combined demo profile](release-acceptance/cycle-6-ci-corrections.md#runtime-acceptance). The original deployment combines the existing Next.js and Spring Boot processes in one 512 MB container, with Spring bound only to loopback, and uses free managed PostgreSQL. The browser still makes same-origin `/api/v1` calls. Research remains separate and is not publicly deployed.
 
 `render.yaml` selects free resources. `infrastructure/render-paid.yaml` preserves the optional separate web/private-API architecture, but paid hosting was declined and must not be applied without approval. A free PostgreSQL 17 instance is Available in Singapore and expires November 24, 2026. The app is live at [custerra-demo.onrender.com](https://custerra-demo.onrender.com); hosted acceptance passed on October 30, 2026. See the [current deployment record](deployment-proposal.md) for evidence and limits.
 

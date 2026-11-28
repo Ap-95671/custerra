@@ -5,6 +5,7 @@ Requires locally built custerra-api:local-v2 and custerra-web:local-v2 images.
 The internal Docker network blocks external provider access. All resources created
 by this invocation are removed in finally; pre-existing resources are untouched.
 """
+import argparse
 import json
 import os
 from pathlib import Path
@@ -51,6 +52,12 @@ def expected_migration_count():
     return len(versions)
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--api-image', default='custerra-api:local-v2')
+    parser.add_argument('--web-image', default='custerra-web:local-v2')
+    parser.add_argument('--report', type=Path, default=Path(__file__).resolve().parents[1]
+                        / 'docs/verification/container-rehearsal.json')
+    args = parser.parse_args()
     prefix = 'custerra-v2-rehearsal-' + secrets.token_hex(6)
     network, edge, volume = prefix + '-net', prefix + '-edge', prefix + '-data'
     db, api, web = [prefix + suffix for suffix in ('-db', '-api', '-web')]
@@ -62,12 +69,13 @@ def main():
 
     def start_api():
         docker('run', '-d', '--name', api, '--network', network, '--network-alias', 'backend',
-               '--memory', '768m',
+               '--memory', '1280m', '--cpus', '1',
                '-e', 'DB_URL=jdbc:postgresql://db:5432/custerra_container_test',
                '-e', 'DB_USERNAME=custerra', '-e', 'DB_PASSWORD=' + password,
                '-e', 'OPS_TOKEN=' + operations, '-e', 'MONITORING_ENABLED=false',
-               '-e', 'NOTIFICATIONS_ENABLED=false', '-e', 'GDACS_ENABLED=false',
-               '-e', 'CORS_ALLOWED_ORIGINS=' + web_url, 'custerra-api:local-v2')
+               '-e', 'NOTIFICATIONS_ENABLED=false', '-e', 'GDACS_ENABLED=false', '-e', 'CUSTERRA_NHC_ENABLED=false',
+               '-e', 'CUSTERRA_ORGANIZATION_TRAVEL_ENABLED=false', '-e', 'CUSTERRA_WEBHOOK_ENABLED=false',
+               '-e', 'CORS_ALLOWED_ORIGINS=' + web_url, args.api_image)
 
     def sql(query):
         return docker('exec', db, 'psql', '-U', 'custerra', '-d', 'custerra_container_test', '-tA', '-c', query)
@@ -77,7 +85,7 @@ def main():
         docker('network', 'create', edge); created_edge = True
         docker('volume', 'create', volume); created_volume = True
         docker('run', '-d', '--name', db, '--network', network, '--network-alias', 'db',
-               '-e', 'POSTGRES_USER=custerra', '-e', 'POSTGRES_DB=custerra_container_test',
+               '--memory', '384m', '--cpus', '1', '-e', 'POSTGRES_USER=custerra', '-e', 'POSTGRES_DB=custerra_container_test',
                '-e', 'POSTGRES_PASSWORD=' + password, '-v', volume + ':/var/lib/postgresql/data', 'postgres:17')
         containers.append(db)
         for _ in range(60):
@@ -89,8 +97,8 @@ def main():
             raise RuntimeError('Isolated container database failed to become ready.')
         start_api(); containers.append(api)
         docker('run', '-d', '--name', web, '--network', edge,
-               '-p', f'127.0.0.1:{web_port}:3000', '--memory', '384m',
-               '-e', 'BACKEND_INTERNAL_URL=http://backend:8080', 'custerra-web:local-v2')
+               '-p', f'127.0.0.1:{web_port}:3000', '--memory', '512m', '--cpus', '1',
+               '-e', 'BACKEND_INTERNAL_URL=http://backend:8080', args.web_image)
         containers.append(web)
         docker('network', 'connect', network, web)
         ready(web_url + '/health')
@@ -123,15 +131,20 @@ def main():
         # Exercise the existing web process after backend address replacement.
         with urllib.request.urlopen(web_url + '/api/v1/health', timeout=10) as response:
             assert response.status == 200
+        with urllib.request.urlopen(web_url + '/api/v1/intelligence/exposure/population/datasets', timeout=10) as response:
+            assert any(dataset['geography'] == 'India' for dataset in json.load(response))
         assert sql('select count(*) from flyway_schema_history where success') == str(expected_migration_count())
         report = {'scope': 'LOCAL_DISPOSABLE_DOCKER_SYNTHETIC_DATA_NO_UPSTREAM_ACCESS',
+                  'images': {kind: docker('image', 'inspect', '--format', '{{.Id}}', image)
+                             for kind, image in (('api', args.api_image), ('web', args.web_image))},
+                  'memoryLimitsMiB': {'api': 1280, 'web': 512, 'database': 384},
                   'migrations': expected_migration_count(), 'httpSessionCsrfAndB2bSmoke': 'PASS',
                   'apiReplacementRecoverySeconds': round(elapsed, 3),
                   'databaseOutageReadiness503': True,
                   'databaseRestartRecoverySeconds': round(database_recovery, 3),
                   'syntheticAccountRowDigestUnchanged': True, 'observedAccountRowLoss': 0,
                   'webProxyAfterReplacement': 'PASS', 'externalAcceptance': False}
-        destination = Path(__file__).resolve().parents[1] / 'docs/verification/container-rehearsal.json'
+        destination = args.report
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(report, indent=2) + '\n')
         print(json.dumps(report))

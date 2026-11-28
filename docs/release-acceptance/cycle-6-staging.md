@@ -4,6 +4,8 @@
 
 The split-service candidate runs Next.js, Spring Boot, PostgreSQL 17 and the separate research API. Continue to use the [Cycle 5 runbook](cycle-5-staging.md) and [encrypted recovery procedure](../backup-and-recovery.md) for TLS, database role setup, monitoring, backup envelopes, retention and incident escalation. New SQL migrations are V27–V32. Hosted acceptance needs an owner-approved target and synthetic test accounts.
 
+The split configuration is the primary Cycle 6 acceptance target. The combined image has a separate 2 GiB / one vCPU demo rehearsal. The legacy 512 MiB / 0.15 vCPU profile fails while initializing the full population catalogue. [Runtime measurements and reproduction](cycle-6-ci-corrections.md#runtime-acceptance)
+
 ## Source and images
 
 - The API image label records reviewed source `c8d8baa296c745fde74a6e5daa8c6b1abf9d22d0`. From a public checkout, export its equivalent `71d78f01195d26afe968db5c468f5ff4be6a1b9f`. The web image source is `032bf5326dc5929978e43b124a713d2f03396d76`. Export each with `git archive <application-SHA>` into its own clean build context. Record provenance, base digests, platform and build logs. The Dockerfiles use versioned tags and distribution updates, so new base and package resolutions may change the resulting digest. [Publication revisions](../cycle-6-source-publication.md)

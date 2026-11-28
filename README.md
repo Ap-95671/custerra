@@ -6,7 +6,7 @@ Custerra is a geospatial natural-hazard intelligence platform for exploring repo
 
 [Get started](docs/getting-started.md) · [Architecture](docs/overview.md) · [API and SDKs](docs/b2b-api.md) · [Mobile](mobile/README.md) · [Cycle 6 evidence](docs/custerra-cycle-6-2026-11-28.md)
 
-> **Release status — Cycle 6 candidate (Flyway V32).** This branch contains the reviewed source through 29 November 2026. [Draft PR #20](https://github.com/Ap-95671/custerra/pull/20) remains unmerged: hosted Chromium found horizontal overflow on the map at 360 px, and the combined 512 MiB / 0.15 vCPU demo missed its readiness deadline. Hosted beta acceptance is pending. The [older V2 preview](https://custerra-v2-staging.onrender.com) does not represent this candidate.
+> **Release status — Cycle 6 candidate (Flyway V32).** This branch contains the reviewed source through 29 November 2026. [Draft PR #20](https://github.com/Ap-95671/custerra/pull/20) tracks the responsive map correction, independent security checks and split-service runtime acceptance. The full combined demo has a measured 2 GiB / one vCPU rehearsal profile. Hosted beta acceptance is pending. [CI correction evidence](docs/release-acceptance/cycle-6-ci-corrections.md) The [older V2 preview](https://custerra-v2-staging.onrender.com) does not represent this candidate.
 
 ## Platform
 
@@ -24,21 +24,21 @@ Custerra is a geospatial natural-hazard intelligence platform for exploring repo
 
 ## Product previews
 
-The following images show the earlier **V3 workspace**, not fresh Cycle 6 captures. Public locations and disposable test accounts were used.
+These Cycle 6 captures use public locations and disposable test accounts. The [full gallery](docs/assets/screenshots/README.md#cycle-6-candidate) includes the landing page, satellite comparison, flood and cyclone intelligence, exposure, emergency mode, enterprise workspace, developer portal and mobile preview.
 
 ### Hazard explorer
 
-![Custerra V3 map with a selected USGS earthquake and source evidence](docs/assets/screenshots/v3-explorer.jpg)
+![Custerra Cycle 6 map with San Francisco selected and source coverage in the evidence panel](docs/assets/screenshots/cycle-6/explorer.jpg)
 
 ### Route planning
 
-![Berlin–Potsdam driving route and conservative exposure state](docs/assets/screenshots/v3-route.jpg)
+![Berlin–Potsdam driving route and assessment from the Cycle 6 route workspace](docs/assets/screenshots/cycle-6/routes.jpg)
 
-### Journey monitoring
+### 3D Earth
 
-![Saved journey, manual evidence check and incomplete coverage](docs/assets/screenshots/v3-monitor.jpg)
+![Custerra Cycle 6 interactive globe with layer controls](docs/assets/screenshots/cycle-6/earth.jpg)
 
-[Historical catalog](docs/assets/screenshots/v3-history.jpg) · [Regional road closures](docs/assets/screenshots/v3-road-closures.png) · [Screenshot provenance](docs/assets/screenshots/README.md)
+[Archived journey monitoring](docs/assets/screenshots/v3-monitor.jpg) · [Historical catalog](docs/assets/screenshots/v3-history.jpg) · [Regional road closures](docs/assets/screenshots/v3-road-closures.png)
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Earthquake observations: [USGS](https://earthquake.usgs.gov/fdsnws/event/1/). Driving geometry: OSRM / OpenStreetMap contributors.
 

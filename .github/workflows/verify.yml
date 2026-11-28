@@ -160,26 +160,50 @@ jobs:
         component: [backend, frontend, ml, demo]
     steps:
       - uses: actions/checkout@v4
-      - run: docker build --pull -f infrastructure/Dockerfile.${{ matrix.component }} -t custerra-${{ matrix.component }}:ci .
-      - name: Verify runtime without build-only package managers
-        if: matrix.component != 'backend'
-        run: python3 scripts/verify-runtime-image.py --component ${{ matrix.component }} --image custerra-${{ matrix.component }}:ci --report security/runtime-tools.json
+      - id: build
+        run: docker build --pull -f infrastructure/Dockerfile.${{ matrix.component }} -t custerra-${{ matrix.component }}:ci .
       - name: Record image identity and container advisory report
+        id: advisory_report
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           mkdir -p security
           docker image inspect custerra-${{ matrix.component }}:ci --format '{{json .Id}}' > security/image-id.json
           docker save custerra-${{ matrix.component }}:ci -o image.tar
           docker run --rm -v "$PWD/image.tar:/image.tar:ro" -v "$PWD/security:/results" ghcr.io/aquasecurity/trivy:0.76.1 image --input /image.tar --scanners vuln --format json --output /results/container-advisories.json
-      - name: Rehearse combined demo at observed Render resource limits
-        if: matrix.component == 'demo'
-        run: python3 scripts/verify-demo-runtime.py --image custerra-demo:ci --cpus 0.15 --report security/demo-runtime.json
       - name: Enforce HIGH and CRITICAL container findings (including unfixed)
+        if: ${{ !cancelled() && steps.advisory_report.outcome == 'success' }}
         run: python3 scripts/check-container-advisories.py security/container-advisories.json --output security/container-acceptance.json
+      - name: Verify runtime without build-only package managers
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.component != 'backend' }}
+        run: python3 scripts/verify-runtime-image.py --component ${{ matrix.component }} --image custerra-${{ matrix.component }}:ci --report security/runtime-tools.json
+      - name: Rehearse supported combined demo at 2 GiB and 1 vCPU
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && matrix.component == 'demo' }}
+        run: python3 scripts/verify-demo-runtime.py --image custerra-demo:ci --report security/demo-runtime.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: container-${{ matrix.component }}-verification
           path: security
+  split-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build private API and same-origin web images
+        run: |
+          docker build --pull -f infrastructure/Dockerfile.backend -t custerra-backend:split-ci .
+          docker build --pull -f infrastructure/Dockerfile.frontend -t custerra-frontend:split-ci .
+      - name: Verify split readiness, outage recovery and API replacement
+        run: |
+          python3 scripts/verify-container-replacement.py --api-image custerra-backend:split-ci \
+            --web-image custerra-frontend:split-ci --report verification/split-runtime.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: split-runtime-verification
+          path: verification
   source-secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 10
