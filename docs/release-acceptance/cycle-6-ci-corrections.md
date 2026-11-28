@@ -35,7 +35,7 @@ Every successfully built image gets a Trivy advisory report and a strict HIGH an
 
 ## Earlier pull requests
 
-[PR #19](https://github.com/Ap-95671/custerra/pull/19) head `e87ff8c` is an ancestor of the candidate, including the merge of the V3 screenshots. The candidate retains the V3 workspace and evidence flows, landing and navigation, route assessments with Caltrans evidence, history, saved places and journeys, API access, separate research and the V1–V13 migration sequence. Cycle 6 extends that sequence through V32. Review and resolve #19 as superseded after the candidate is accepted. [V3 completion audit](../custerra-v3-completion-audit.md)
+[PR #19](https://github.com/Ap-95671/custerra/pull/19) head `e87ff8c` is an ancestor of the candidate, including the merge of the V3 screenshots. The candidate retains the V3 workspace and evidence flows, landing and navigation, route assessments with Caltrans evidence, history, saved places and journeys, API access, separate research and the V1–V13 migration sequence. Cycle 6 extends that sequence through V32. Carry the linked issues #14–#18 into integration tracking and resolve #19 as superseded after the candidate is accepted. [V3 completion audit](../custerra-v3-completion-audit.md)
 
 [PR #1](https://github.com/Ap-95671/custerra/pull/1) head `9d04467` is on a separate lineage. All fourteen changed files were compared against the candidate.
 
@@ -56,4 +56,4 @@ Every successfully built image gets a Trivy advisory report and a strict HIGH an
 | `scripts/check-container-advisories.py` | Same strict gate, including unfixed advisories. |
 | `scripts/tests/test_container_advisories.py` | Same tests of the advisory gate. |
 
-No unique source change from #1 needs a merge. Reconcile its independent staging evidence and outstanding review comments before closing it as superseded.
+No unique source change from #1 needs a merge. Preserve its independently collected V2 staging evidence and keep Cycle 6 staging acceptance open before closing #1 as superseded.

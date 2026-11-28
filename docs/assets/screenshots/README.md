@@ -19,7 +19,7 @@ Captured on 29 November 2026 (Asia/Kolkata) from a local Cycle 6 web application
 | [Developer portal](cycle-6/developer.jpg) | API scopes and credential management controls with no issued key displayed. |
 | [Mobile preview](cycle-6/mobile.jpg) | The Expo application's bundled emergency contacts in its web preview. |
 
-Basemap and route data are attributed to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and the [FOSSGIS routing service](https://routing.openstreetmap.de/about.html). Source products in the captures are attributed to [USGS](https://www.usgs.gov/), [NASA GIBS](https://www.earthdata.nasa.gov/data/visualization/gibs), [Copernicus EMS](https://mapping.emergency.copernicus.eu/activations/EMSR855/), [NOAA NHC](https://www.nhc.noaa.gov/archive/2024/BERYL.shtml) and [WorldPop](https://www.worldpop.org/).
+Basemap and route data are attributed to [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) and the [FOSSGIS routing service](https://routing.openstreetmap.de/about.html). Source products in the captures are attributed to [USGS](https://earthquake.usgs.gov/fdsnws/event/1/), [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api), [Copernicus EMS](https://mapping.emergency.copernicus.eu/activations/EMSR855/), [NOAA NHC](https://www.nhc.noaa.gov/archive/2024/BERYL.shtml) and [WorldPop](https://www.worldpop.org/).
 
 ## V3 release candidate
 
