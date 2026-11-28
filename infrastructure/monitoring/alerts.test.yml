@@ -79,3 +79,24 @@ tests:
         exp_alerts:
           - exp_labels: {instance: 'backend:8080', severity: warning}
             exp_annotations: {summary: Custerra JVM heap usage exceeds ninety percent}
+  - name: waiting pool alerts only during sustained near-capacity and clears when requests drain
+    interval: 1m
+    input_series:
+      - series: 'hikaricp_connections_pending{job="custerra-backend",instance="backend:8080",pool="HikariPool-1"}'
+        values: '2 1 1 2 0 0'
+      - series: 'hikaricp_connections_active{job="custerra-backend",instance="backend:8080",pool="HikariPool-1"}'
+        values: '4 9 10 10 10 7'
+      - series: 'hikaricp_connections_max{job="custerra-backend",instance="backend:8080",pool="HikariPool-1"}'
+        values: '10+0x5'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: CusterraDatabasePoolWaiting
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: CusterraDatabasePoolWaiting
+        exp_alerts:
+          - exp_labels: {job: custerra-backend, instance: 'backend:8080', pool: HikariPool-1, severity: warning}
+            exp_annotations: {summary: Custerra database connections are waiting at near-capacity}
+      - eval_time: 4m
+        alertname: CusterraDatabasePoolWaiting
+        exp_alerts: []
