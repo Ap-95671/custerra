@@ -78,10 +78,10 @@ export default function RoutePlanner({ onSaved }: { onSaved?: (journey: Journey)
     <div className="feature-fields"><PlaceSearch label="From" draft={draft.origin} onDraftChange={place => editDraft({ origin: place })} /><PlaceSearch label="To" draft={draft.destination} onDraftChange={place => editDraft({ destination: place })} /></div>
     <form onSubmit={e => { e.preventDefault(); void analyze(); }}><div className="feature-fields">
       
-      <label>Route corridor · km<input type="number" min="1" max="100" required value={corridor} onChange={e => editDraft({ corridor: e.target.value })} /></label>
-      <label>Route lookback · days<input type="number" min="1" max="30" required value={days} onChange={e => editDraft({ days: e.target.value })} /></label>
-      <label>Route minimum magnitude<input type="number" min="0" max="10" step="0.1" required value={magnitude} onChange={e => editDraft({ magnitude: e.target.value })} /></label>
-    </div><button disabled={busy || !origin || !destination}>Analyze route</button><button type="button" disabled={busy||!origin||!destination} onClick={()=>void analyze(true)}>Compare provider routes</button></form>
+      <label>{t("Route corridor · km")}<input type="number" min="1" max="100" required value={corridor} onChange={e => editDraft({ corridor: e.target.value })} /></label>
+      <label>{t("Route lookback · days")}<input type="number" min="1" max="30" required value={days} onChange={e => editDraft({ days: e.target.value })} /></label>
+      <label>{t("Route minimum magnitude")}<input type="number" min="0" max="10" step="0.1" required value={magnitude} onChange={e => editDraft({ magnitude: e.target.value })} /></label>
+    </div><button disabled={busy || !origin || !destination}>{t("Analyze route")}</button><button type="button" disabled={busy||!origin||!destination} onClick={()=>void analyze(true)}>{t("Compare provider routes")}</button></form>
     {busy && <p role="status">Retrieving the driving route and earthquake evidence…</p>}{error && <p role="alert">{error}</p>}
     </div>{!result && <div className="planner-empty"><h3>No route selected</h3><p>Choose a start and destination to see a driving route and nearby earthquake reports.</p></div>}
     {result && <section className="planner-result" aria-label="Driving route result"><h3>{result.distanceKm.toFixed(1)} km driving route</h3><p>Estimated duration: {Math.round(result.durationSeconds / 60)} minutes · retrieved {formatTimestamp(result.retrievedAt)}</p>
@@ -94,7 +94,7 @@ export default function RoutePlanner({ onSaved }: { onSaved?: (journey: Journey)
         {result.assessment.matches.length === 0 && <p>No earthquake reports matched the distance, date and magnitude filters in the retrieved data.</p>}
         <p>Checked {formatTimestamp(result.assessment.assessedAt)}</p><ul>{result.assessment.matches.map(match => <li key={`${match.event.source}:${match.event.externalId}`}><button type="button" aria-pressed={selectedSegment===match.segmentIndex} onClick={()=>setSelectedSegment(match.segmentIndex)}>Inspect segment {match.segmentIndex+1}</button> <a href={safeSourceUrl(match.event.sourceUrl)}>{match.event.title}</a> · {match.distanceKm.toFixed(1)} km from segment {match.segmentIndex + 1} · {formatTimestamp(match.event.startedAt)}</li>)}</ul>
         {result.assessment.sources.map(source => <p key={source.id}>Evidence: <a href={safeSourceUrl(source.documentationUrl)}>{source.attribution}</a></p>)}</>}
-      {session.user ? <button disabled={saving || saved} onClick={() => void save()}>{saving ? 'Saving journey…' : saved ? 'Journey saved' : 'Save Journey'}</button> : <p><a href="/login">Sign in</a> to save and monitor this route.</p>}
+      {session.user ? <button disabled={saving || saved} onClick={() => void save()}>{saving ? 'Saving journey…' : saved ? 'Journey saved' : 'Save Journey'}</button> : <p><a href="/login">{t("Sign in")}</a> to save and monitor this route.</p>}
       {saved && <p role="status">Journey saved. You can start it in Saved journeys. Location sharing is optional.</p>}
       <AreaExposurePanel key={`areas:${result.geometry}`} geometry={result.geometry} comparedArea={comparedArea}
         onChange={setAreaExposure} onSelectSegment={setSelectedSegment}/>

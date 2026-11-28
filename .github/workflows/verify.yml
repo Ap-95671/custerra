@@ -83,6 +83,14 @@ jobs:
       - run: npm test
       - name: Check Hindi strings on the Cycle 5 workspaces
         run: npm run audit:i18n -- --file=src/components/developer/OrganizationWebhooks.tsx --file=src/components/organization/OrganizationReports.tsx --file=src/components/safety/AutomaticFamilyNotices.tsx
+      - name: Check Hindi coverage across the web application
+        run: >-
+          npm run audit:i18n -- --require-keys --max-untranslated=1152 --max-dynamic=38
+          --file=src/components/history/HistoricalFloodWorkspace.tsx
+          --file=src/components/intelligence/CycloneWorkspace.tsx
+          --file=src/components/map/PopulationWorkspace.tsx
+          --file=src/components/map/AirportExposure.tsx
+          --file=src/components/organization/OrganizationTravel.tsx
       - run: npm run build
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium

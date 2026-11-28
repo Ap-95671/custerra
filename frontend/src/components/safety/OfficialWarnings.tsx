@@ -50,7 +50,7 @@ export default function OfficialWarnings() {
     {busy && <p role="status">{t("Loading official alerts…")}</p>}
     {(error || bulletin?.coverage === 'UNAVAILABLE') && <p role="status">Alerts for {name} are unavailable here. Check the issuing authority directly.</p>}
     {bulletin?.coverage === 'PARTIAL' && !fresh && <p role="status">This bulletin is out of date. Refresh it or check the issuing authority.</p>}
-    {fresh && bulletin.retrievedAt && <p className="timestamp">Source checked {formatTimestamp(bulletin.retrievedAt)}.{bulletin.truncated && ' This bulletin covers a limited set of reports.'}</p>}
+    {fresh && bulletin.retrievedAt && <p className="timestamp">{t("Source checked")} {formatTimestamp(bulletin.retrievedAt)}.{bulletin.truncated && ' This bulletin covers a limited set of reports.'}</p>}
     {warnings?.length === 0 && <p>No active {area === 'CA' ? 'California ' : ''}alerts in this response. Check local authorities for current conditions.</p>}
     {warnings?.map(warning => <details key={warning.sourceUrl + ':' + warning.issuedAt + ':' + warning.title}>
       <summary>{warning.title}{warning.severity && ' · ' + warning.severity}</summary>

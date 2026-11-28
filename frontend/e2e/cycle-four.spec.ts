@@ -48,16 +48,17 @@ test('selects Bhutan and reports masked WorldPop cells', async ({ page }) => {
   const thimphu = { type: 'Polygon', coordinates: [[[89.605,27.437],[89.673,27.437],[89.673,27.523],[89.605,27.523],[89.605,27.437]]] };
   const dataset = { id: 'worldpop-btn-2020', geography: 'Bhutan', populationYear: 2020, source: 'WorldPop',
     productUrl: 'https://hub.worldpop.org/geodata/summary?id=49940', licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
-    version: 'WP00685', sourceSha256: 'fixture', normalization: 'Ten by ten cell sums', extent: { west: 88, south: 26, east: 92, north: 29 } };
+    version: 'WP00685', sourceSha256: 'fixture', sourceResolutionArcSeconds: 3, gridResolutionArcSeconds: 30, alpha: false, extent: { west: 88, south: 26, east: 92, north: 29 } };
   await page.route('**/api/v1/**', route => {
     const url = new URL(route.request().url());
     if (url.pathname.endsWith('/auth/csrf')) return route.fulfill({ json: { headerName: 'X-CSRF-TOKEN', token: 'tester' } });
-    if (url.pathname.endsWith('/population/datasets')) return route.fulfill({ json: [{ id: 'worldpop-npl-2020', geography: 'Nepal', populationYear: 2020 }, dataset] });
-    if (url.pathname.endsWith('/exposure/population')) {
-      expect(url.searchParams.get('dataset')).toBe(dataset.id);
-      expect(route.request().postDataJSON()).toEqual(thimphu);
-      return route.fulfill({ json: { method: 'population-cell-centers-v1', classification: 'POTENTIAL_EXPOSURE', dataset,
-        estimatedPeople: 14309.46, mappedCells: 38, missingCells: 61, mappedAreaKm2: 28, extendsBeyondGrid: false, coverage: 'PARTIAL' } });
+    if (url.pathname.endsWith('/population/datasets')) return route.fulfill({ json: [{ ...dataset, id: 'worldpop-npl-2020', geography: 'Nepal' }, dataset] });
+    if (url.pathname.endsWith('/population/compare')) {
+      expect(route.request().postDataJSON()).toEqual({ footprint: thimphu, datasets: [dataset.id] });
+      return route.fulfill({ json: { aggregation: 'PER_DATASET', reports: [{ method: 'population-fractional-area-v1',
+        classification: 'POTENTIAL_EXPOSURE', dataset, estimatedPeople: 14309.46, mappedCells: 38,
+        missingCells: 61, mappedAreaKm2: 28, maskedAreaKm2: 39, outsideRasterKm2: 0,
+        mappedAreaFraction: 0.42, extendsBeyondGrid: false, coverage: 'PARTIAL' }] } });
     }
     return route.fulfill({ status: 401, json: {} });
   });
@@ -65,6 +66,7 @@ test('selects Bhutan and reports masked WorldPop cells', async ({ page }) => {
   await page.getByRole('combobox', { name: 'Population dataset' }).selectOption(dataset.id);
   await page.getByLabel('GeoJSON geometry').fill(JSON.stringify(thimphu));
   await page.getByRole('button', { name: 'Calculate potential exposure' }).click();
-  await expect(page.getByRole('heading', { name: 'WorldPop estimate · Bhutan, 2020' })).toBeVisible();
-  await expect(page.getByText(/38 mapped cells · 61 masked cells/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Bhutan · WP00685/ })).toBeVisible();
+  await expect(page.getByText('39 km²')).toBeVisible();
+  await expect(page.getByText('42%')).toBeVisible();
 });
