@@ -4,11 +4,15 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import * as Location from 'expo-location';
 import * as SecureStore from 'expo-secure-store';
 import Svg, { Circle, Line, Rect } from 'react-native-svg';
+import AccountPanel from './AccountPanel';
 import emergency from '../../frontend/public/emergency-reference.json';
 import { type Feed, type Point, https, nearby, origin, point } from './hazards';
 
-type Tab = 'Nearby' | 'Watchlist' | 'Emergency';
+type Tab = 'Nearby' | 'Watchlist' | 'Emergency' | 'Account';
 const hindi: Record<string,string> = {
+  Account:'खाता', 'Username':'उपयोगकर्ता नाम', 'Password':'पासवर्ड', 'Sign in':'साइन इन करें', 'Sign out':'साइन आउट करें',
+  'Resume saved session':'सहेजा गया सत्र फिर शुरू करें', 'Places':'स्थान', 'Journeys':'यात्राएँ', 'Family':'परिवार',
+  'Community':'समुदाय', 'Privacy':'गोपनीयता', 'Clear account location history':'खाते का स्थान इतिहास मिटाएँ',
   Nearby:'आसपास', Watchlist:'निगरानी सूची', Emergency:'आपातकाल', 'Nearby hazard evidence':'आसपास के खतरों की जानकारी',
   'Latitude':'अक्षांश', 'Longitude':'देशांतर', 'Look up hazards':'खतरे खोजें', 'Use my location once':'एक बार मेरा स्थान इस्तेमाल करें',
   'Enter valid coordinates.':'मान्य निर्देशांक डालें।', 'Location permission is required for this lookup.':'यहाँ खोजने के लिए स्थान की अनुमति चाहिए।',
@@ -139,10 +143,11 @@ function Screen() {
         setLocale(next);
         void SecureStore.setItemAsync(localeKey,next,secure).catch(() => {});
       }} /></View>
-    <View style={styles.actions}>{(['Nearby','Watchlist','Emergency'] as const).map(name =>
+    <View style={styles.actions}>{(['Nearby','Watchlist','Emergency','Account'] as const).map(name =>
       <Button key={name} label={t(name)} selected={tab===name} action={() => { setTab(name); setError(''); }} />)}</View>
     {!!error && <Text accessibilityRole="alert" style={styles.error}>{t(error)}</Text>}
-    {tab !== 'Emergency' && <View style={styles.card}>
+    <View style={tab === 'Account' ? undefined : { display: 'none' }}><AccountPanel t={t} /></View>
+    {(tab === 'Nearby' || tab === 'Watchlist') && <View style={styles.card}>
       <Text accessibilityRole="header" style={styles.heading}>{t(tab==='Nearby'?'Nearby hazard evidence':'Save a point')}</Text>
       <View style={styles.actions}>
         <TextInput style={styles.input} accessibilityLabel={t('Latitude')} placeholder={t('Latitude')}
