@@ -11,8 +11,8 @@ Advance Custerra operational hazard intelligence and controlled beta readiness
 - Add fractional WorldPop exposure for India, retain Nepal and Bhutan, and expose geographical discovery, per-source completeness, maps and export.
 - Add digest-pinned Copernicus flood vectors, time-matched historical route checks, current NHC advisories and Beryl replay with separate observed and forecast positions.
 - Add employee-consented travel portfolios, tenant-scoped leased assessments, aggregate exports and workspace alerts. Add independent live and sandbox API policies, usage accounting and internal invoice drafts.
-- Add expiring native account sessions, existing-account workflows, audited moderator operations, airport exposure and additional climate indicators.
-- Record request correlation through the web proxy and backend. Add localization gates and release verification in the [Cycle 6 report](../custerra-cycle-6-2026-11-28.md).
+- Add expiring native account sessions, watchlist controls and original-text bulletins. Add audited moderator operations, airport exposure and additional climate indicators.
+- Record request correlation through the web proxy and backend. Fix the scheduled travel worker status constraint with V32. Add localization, time-based capacity and operational alert checks in the [Cycle 6 report](../custerra-cycle-6-2026-11-28.md).
 
 Review the migrations, tenant boundaries, native bearer authorization and archival scientific limitations. Keep staging private through the [acceptance sequence](cycle-6-staging.md). External push delivery, qualified bilingual and scientific review, hosted capacity and incident exercises remain release gates where the corresponding capability is enabled.
 
