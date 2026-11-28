@@ -1,6 +1,7 @@
 package com.nci.backend.organization;
 
 import com.nci.backend.auth.AccountRepository;
+import com.nci.backend.operations.WorkerExecutionStatus;
 import java.sql.Timestamp;
 import java.time.Clock;
 import java.time.Duration;
@@ -17,12 +18,13 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.web.server.ResponseStatusException;
 import static org.assertj.core.api.Assertions.*;
 
-@SpringBootTest(properties="custerra.organization-travel.worker-enabled=false")
+@SpringBootTest(properties={"custerra.organization-travel.worker-enabled=false","NWS_ENABLED=false","EONET_ENABLED=false"})
 @EnabledIfEnvironmentVariable(named="CUSTERRA_DATABASE_TESTS",matches="true")
 class OrganizationTravelTests {
     @Autowired AccountRepository accounts;
     @Autowired OrganizationService organizations;
     @Autowired OrganizationTravel travel;
+    @Autowired WorkerExecutionStatus executions;
     @Autowired JdbcTemplate jdbc;
     @Autowired Clock clock;
 
@@ -72,8 +74,39 @@ class OrganizationTravelTests {
         }
     }
 
+    @Test void scheduledWorkerRecordsExecutionAndPersistsScopedAssessment() {
+        var owner=accounts.create("travel_"+UUID.randomUUID().toString().replace("-",""),"fixture");
+        try {
+            var tenant=organizations.create(owner,"Scheduled travel").id();
+            var portfolio=travel.create(owner,tenant,"Field visits");
+            var journey=UUID.randomUUID();
+            addJourney(owner,journey);
+            travel.share(owner,tenant,portfolio.id(),journey,clock.instant().plus(Duration.ofDays(2)));
+            travel.configure(owner,tenant,portfolio.id(),6,Set.of(),false);
+
+            new OrganizationTravelWorker(travel,executions,true).run();
+
+            var result=travel.export(owner,tenant,portfolio.id()).portfolio();
+            assertThat(result.assessment().registeredJourneys()).isEqualTo(1);
+            assertThat(result.assessment().incompleteJourneys()).isEqualTo(1);
+            assertThat(result.assessment().sourceCoverage()).containsExactly("EONET: UNAVAILABLE","NWS: UNAVAILABLE");
+            assertThat(result.nextRunAt()).isAfter(clock.instant().plus(Duration.ofHours(5)));
+            assertThat(executions.snapshot()).anySatisfy(row -> {
+                assertThat(row).containsEntry("job","organization_travel").containsEntry("outcome","COMPLETED");
+                assertThat(row.get("last_completed_at")).isNotNull();
+            });
+        } finally {
+            jdbc.update("delete from monitored_journey where owner_id=?",owner);
+            jdbc.update("delete from user_account where id=?",owner);
+        }
+    }
+
     private void addJourney(UUID account,UUID journey) {
-        jdbc.update("insert into monitored_journey(id,owner_id,name,status,route,created_at) values (?,?,'Fixture','ACTIVE','{}',?)",
-                journey,account,Timestamp.from(clock.instant()));
+        jdbc.update("""
+            insert into monitored_journey(id,owner_id,name,status,route,created_at)
+            values (?,?,'Fixture','PAUSED',
+                '{"points":[{"latitude":38.89,"longitude":-77.03},{"latitude":38.92,"longitude":-77.00}],
+                  "corridorKm":10,"days":7,"minMagnitude":4}',?)
+            """,journey,account,Timestamp.from(clock.instant()));
     }
 }
