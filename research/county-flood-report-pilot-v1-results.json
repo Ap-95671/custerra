@@ -1,0 +1,710 @@
+{
+  "version": "noaa-county-flood-report-pilot-v1",
+  "classification": "RESEARCH_ONLY_COUNTY_REPORT_ASSOCIATION",
+  "sourceManifestSha256": "8f4df348c0a24bb583edb43155ad84f96e81741c49c8a09919df67369377c4b5",
+  "2023TrainingRows": 1432,
+  "2023TrainingReportDays": 8,
+  "2024ValidationRows": 1464,
+  "2024ValidationReportDays": 11,
+  "2025Holdouts": {
+    "development": {
+      "count": 1356,
+      "reportDays": 18,
+      "scores": {
+        "trainingConstant": {
+          "brier": 0.0131572296888417,
+          "brier95": [
+            0.007204368591847494,
+            0.02036777981900621
+          ],
+          "averagePrecision": 0.01327433628318584,
+          "averagePrecision95": [
+            0.007254211218993958,
+            0.020566361556064075
+          ],
+          "calibrationBins": [
+            {
+              "count": 1356,
+              "meanScore": 0.00558659217877095,
+              "reportRate": 0.01327433628318584
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.00558659217877095,
+              "precision": 0.01327433628318584,
+              "recall": 1.0
+            }
+          ]
+        },
+        "seasonalClimatology": {
+          "brier": 0.012947701142005207,
+          "brier95": [
+            0.007093299782869536,
+            0.02006052864106835
+          ],
+          "averagePrecision": 0.05543965930374683,
+          "averagePrecision95": [
+            0.019431540614244337,
+            0.11340606867184089
+          ],
+          "calibrationBins": [
+            {
+              "count": 679,
+              "meanScore": 0.0020575752605281,
+              "reportRate": 0.007363770250368188
+            },
+            {
+              "count": 553,
+              "meanScore": 0.012682922757487523,
+              "reportRate": 0.0054249547920434
+            },
+            {
+              "count": 124,
+              "meanScore": 0.026104417670682722,
+              "reportRate": 0.08064516129032258
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.002008032128514056,
+              "precision": 0.01327433628318584,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.002074688796680498,
+              "precision": 0.014014014014014014,
+              "recall": 0.7777777777777778
+            },
+            {
+              "threshold": 0.002183406113537118,
+              "precision": 0.017743979721166033,
+              "recall": 0.7777777777777778
+            },
+            {
+              "threshold": 0.010040160642570281,
+              "precision": 0.019202363367799114,
+              "recall": 0.7222222222222222
+            },
+            {
+              "threshold": 0.01037344398340249,
+              "precision": 0.02226027397260274,
+              "recall": 0.7222222222222222
+            },
+            {
+              "threshold": 0.014056224899598393,
+              "precision": 0.02586206896551724,
+              "recall": 0.6666666666666666
+            },
+            {
+              "threshold": 0.014522821576763486,
+              "precision": 0.04918032786885246,
+              "recall": 0.6666666666666666
+            },
+            {
+              "threshold": 0.02610441767068273,
+              "precision": 0.08064516129032258,
+              "recall": 0.5555555555555556
+            }
+          ]
+        },
+        "probabilisticPersistence": {
+          "brier": 0.013145649284477557,
+          "brier95": [
+            0.00720230234791707,
+            0.020344196602806463
+          ],
+          "averagePrecision": 0.015492442432141958,
+          "averagePrecision95": [
+            0.007210515250583579,
+            0.030828432296775437
+          ],
+          "calibrationBins": [
+            {
+              "count": 1356,
+              "meanScore": 0.006306867143765697,
+              "reportRate": 0.01327433628318584
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.006254598969830758,
+              "precision": 0.01327433628318584,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.006666666666666667,
+              "precision": 0.023255813953488372,
+              "recall": 0.2222222222222222
+            }
+          ]
+        }
+      },
+      "featureMeanShiftInTrainingStdDev": [
+        0.4019309519856577,
+        -0.007514971010887704,
+        -0.012619625456204549,
+        0.44736972187109164,
+        0.3362716008622755,
+        0.04606954785648894,
+        -0.05938974001949275,
+        -0.004953288223156709,
+        -0.0060611493173383406,
+        -0.045961114024685
+      ]
+    },
+    "spatial_holdout": {
+      "count": 716,
+      "reportDays": 11,
+      "scores": {
+        "trainingConstant": {
+          "brier": 0.015222683436846539,
+          "brier95": [
+            0.004242571278462319,
+            0.0283478555379503
+          ],
+          "averagePrecision": 0.015363128491620111,
+          "averagePrecision95": [
+            0.004258947269299347,
+            0.02863660762211488
+          ],
+          "calibrationBins": [
+            {
+              "count": 716,
+              "meanScore": 0.00558659217877095,
+              "reportRate": 0.015363128491620111
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.00558659217877095,
+              "precision": 0.015363128491620111,
+              "recall": 1.0
+            }
+          ]
+        },
+        "seasonalClimatology": {
+          "brier": 0.015401929209981423,
+          "brier95": [
+            0.004384609863853692,
+            0.028595163590130215
+          ],
+          "averagePrecision": 0.018334034141283356,
+          "averagePrecision95": [
+            0.006352310824341883,
+            0.03744297216946824
+          ],
+          "calibrationBins": [
+            {
+              "count": 362,
+              "meanScore": 0.002057257938849041,
+              "reportRate": 0.027624309392265192
+            },
+            {
+              "count": 292,
+              "meanScore": 0.012542639152072394,
+              "reportRate": 0.003424657534246575
+            },
+            {
+              "count": 62,
+              "meanScore": 0.026104417670682736,
+              "reportRate": 0.0
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.002008032128514056,
+              "precision": 0.015363128491620111,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.002074688796680498,
+              "precision": 0.020754716981132074,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.002183406113537118,
+              "precision": 0.01951219512195122,
+              "recall": 0.7272727272727273
+            },
+            {
+              "threshold": 0.010040160642570281,
+              "precision": 0.002824858757062147,
+              "recall": 0.09090909090909091
+            },
+            {
+              "threshold": 0.01037344398340249,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            {
+              "threshold": 0.014056224899598393,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            {
+              "threshold": 0.014522821576763486,
+              "precision": 0.0,
+              "recall": 0.0
+            },
+            {
+              "threshold": 0.02610441767068273,
+              "precision": 0.0,
+              "recall": 0.0
+            }
+          ]
+        },
+        "probabilisticPersistence": {
+          "brier": 0.015205739121719446,
+          "brier95": [
+            0.00424437107110714,
+            0.028308696620501866
+          ],
+          "averagePrecision": 0.049088575624888484,
+          "averagePrecision95": [
+            0.007227030062797072,
+            0.23530381925251143
+          ],
+          "calibrationBins": [
+            {
+              "count": 716,
+              "meanScore": 0.006275892970924234,
+              "reportRate": 0.015363128491620111
+            }
+          ],
+          "precisionRecallSample": [
+            {
+              "threshold": 0.006254598969830758,
+              "precision": 0.015363128491620111,
+              "recall": 1.0
+            },
+            {
+              "threshold": 0.006666666666666667,
+              "precision": 0.10810810810810811,
+              "recall": 0.36363636363636365
+            }
+          ]
+        }
+      },
+      "featureMeanShiftInTrainingStdDev": [
+        -0.46922334134980714,
+        -0.013307653254827417,
+        -0.0178294333196654,
+        -0.5034246144345261,
+        -0.5377163813742328,
+        -1.0322874861879596e-17,
+        -5.454705693794997e-17,
+        -0.1695974723311272,
+        -0.3889752325146923,
+        -0.7574159905584917
+      ]
+    },
+    "additional_basin": {
+      "count": 716,
+      "reportDays": 0,
+      "scores": {
+        "trainingConstant": {
+          "brier": 3.1210012171905025e-05,
+          "brier95": [
+            3.1210012171905025e-05,
+            3.1210012171905025e-05
+          ],
+          "averagePrecision": null,
+          "averagePrecision95": null,
+          "calibrationBins": [
+            {
+              "count": 716,
+              "meanScore": 0.00558659217877095,
+              "reportRate": 0.0
+            }
+          ],
+          "precisionRecallSample": []
+        },
+        "seasonalClimatology": {
+          "brier": 0.00012692381843776638,
+          "brier95": [
+            8.124067959111659e-05,
+            0.0001782718314982084
+          ],
+          "averagePrecision": null,
+          "averagePrecision95": null,
+          "calibrationBins": [
+            {
+              "count": 362,
+              "meanScore": 0.002057257938849041,
+              "reportRate": 0.0
+            },
+            {
+              "count": 292,
+              "meanScore": 0.012542639152072394,
+              "reportRate": 0.0
+            },
+            {
+              "count": 62,
+              "meanScore": 0.026104417670682736,
+              "reportRate": 0.0
+            }
+          ],
+          "precisionRecallSample": []
+        },
+        "probabilisticPersistence": {
+          "brier": 3.926873554075512e-05,
+          "brier95": [
+            3.9158912142522714e-05,
+            3.9393967744349514e-05
+          ],
+          "averagePrecision": null,
+          "averagePrecision95": null,
+          "calibrationBins": [
+            {
+              "count": 716,
+              "meanScore": 0.006266109240692097,
+              "reportRate": 0.0
+            }
+          ],
+          "precisionRecallSample": []
+        }
+      },
+      "featureMeanShiftInTrainingStdDev": [
+        -0.18901143596326653,
+        -0.011458335842601758,
+        -0.02043438426185133,
+        -0.19265119596670063,
+        -0.24200105579448997,
+        -1.0322874861879596e-17,
+        -5.454705693794997e-17,
+        0.010549151639688932,
+        -0.014659940630950281,
+        -0.06635786381474366
+      ]
+    }
+  },
+  "sites": {
+    "01646500": {
+      "site": {
+        "latitude": 38.949777777777776,
+        "longitude": -77.12763888888888,
+        "county": [
+          24,
+          31
+        ],
+        "name": "POTOMAC RIVER NEAR WASH, DC LITTLE FALLS PUMP STA",
+        "countyName": "Montgomery County",
+        "huc": "020700081005",
+        "daymetPixelElevationMetres": 60.0
+      },
+      "split": "development",
+      "2023ReferenceFlowP95": 17100.0,
+      "counts": {
+        "2023_sourceReportDays": 4,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 4,
+        "2024_sourceReportDays": 5,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 5,
+        "2025_sourceReportDays": 9,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 9
+      },
+      "distinctNOAAEventIds": {
+        "2023": 11,
+        "2024": 11,
+        "2025": 30
+      }
+    },
+    "01463500": {
+      "site": {
+        "latitude": 40.2216666666667,
+        "longitude": -74.7780555555556,
+        "county": [
+          34,
+          21
+        ],
+        "name": "Delaware River at Trenton NJ",
+        "countyName": "Mercer County",
+        "huc": "020401050911",
+        "daymetPixelElevationMetres": 12.0
+      },
+      "split": "development",
+      "2023ReferenceFlowP95": 32440.000000000007,
+      "counts": {
+        "2023_sourceReportDays": 1,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 1,
+        "2024_sourceReportDays": 1,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 1,
+        "2025_sourceReportDays": 0,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 0
+      },
+      "distinctNOAAEventIds": {
+        "2023": 2,
+        "2024": 2,
+        "2025": 0
+      }
+    },
+    "02037500": {
+      "site": {
+        "latitude": 37.5632022122318,
+        "longitude": -77.5469314070127,
+        "county": [
+          51,
+          87
+        ],
+        "name": "JAMES RIVER NEAR RICHMOND, VA",
+        "countyName": "Henrico County",
+        "huc": "020802050606",
+        "daymetPixelElevationMetres": 55.0
+      },
+      "split": "development",
+      "2023ReferenceFlowP95": 14360.000000000015,
+      "counts": {
+        "2023_sourceReportDays": 3,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 3,
+        "2024_sourceReportDays": 3,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 3,
+        "2025_sourceReportDays": 9,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 76,
+        "2025_scoredDays": 282,
+        "2025_scoredReportDays": 9
+      },
+      "distinctNOAAEventIds": {
+        "2023": 4,
+        "2024": 5,
+        "2025": 14
+      }
+    },
+    "05454500": {
+      "site": {
+        "latitude": 41.6566833333333,
+        "longitude": -91.541,
+        "county": [
+          19,
+          103
+        ],
+        "name": "Iowa River at Iowa City, IA",
+        "countyName": "Johnson County",
+        "huc": "070802090703",
+        "daymetPixelElevationMetres": 214.0
+      },
+      "split": "development",
+      "2023ReferenceFlowP95": 3174.000000000002,
+      "counts": {
+        "2023_sourceReportDays": 0,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 0,
+        "2024_sourceReportDays": 2,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 2,
+        "2025_sourceReportDays": 0,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 0
+      },
+      "distinctNOAAEventIds": {
+        "2023": 0,
+        "2024": 5,
+        "2025": 0
+      }
+    },
+    "14191000": {
+      "site": {
+        "latitude": 44.9442862974769,
+        "longitude": -123.042874245737,
+        "county": [
+          41,
+          47
+        ],
+        "name": "WILLAMETTE RIVER AT SALEM, OR",
+        "countyName": "Marion County",
+        "huc": "170900070301",
+        "daymetPixelElevationMetres": 47.0
+      },
+      "split": "spatial_holdout",
+      "2023ReferenceFlowP95": 51340.00000000003,
+      "counts": {
+        "2023_sourceReportDays": 0,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 0,
+        "2024_sourceReportDays": 3,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 3,
+        "2025_sourceReportDays": 4,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 4
+      },
+      "distinctNOAAEventIds": {
+        "2023": 0,
+        "2024": 1,
+        "2025": 1
+      }
+    },
+    "11303500": {
+      "site": {
+        "latitude": 37.67601248567997,
+        "longitude": -121.26629072468957,
+        "county": [
+          6,
+          77
+        ],
+        "name": "SAN JOAQUIN R NR VERNALIS CA",
+        "countyName": "San Joaquin County",
+        "huc": "180400030202",
+        "daymetPixelElevationMetres": 10.0
+      },
+      "split": "spatial_holdout",
+      "2023ReferenceFlowP95": 30920.000000000004,
+      "counts": {
+        "2023_sourceReportDays": 34,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 27,
+        "2024_sourceReportDays": 2,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 2,
+        "2025_sourceReportDays": 7,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 7
+      },
+      "distinctNOAAEventIds": {
+        "2023": 18,
+        "2024": 5,
+        "2025": 7
+      }
+    },
+    "03335500": {
+      "site": {
+        "latitude": 40.42194444444444,
+        "longitude": -86.89694444444446,
+        "county": [
+          18,
+          157
+        ],
+        "name": "WABASH RIVER AT LAFAYETTE, IN",
+        "countyName": "Tippecanoe County",
+        "huc": "05120108",
+        "daymetPixelElevationMetres": 170.0
+      },
+      "split": "additional_basin",
+      "2023ReferenceFlowP95": 20480.000000000007,
+      "counts": {
+        "2023_sourceReportDays": 0,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 0,
+        "2024_sourceReportDays": 0,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 0,
+        "2025_sourceReportDays": 0,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 0
+      },
+      "distinctNOAAEventIds": {
+        "2023": 0,
+        "2024": 0,
+        "2025": 0
+      }
+    },
+    "02358000": {
+      "site": {
+        "latitude": 30.7010251115745,
+        "longitude": -84.859087148258,
+        "county": [
+          12,
+          39
+        ],
+        "name": "APALACHICOLA RIVER AT CHATTAHOOCHEE FLA",
+        "countyName": "Gadsden County",
+        "huc": "031300110203",
+        "daymetPixelElevationMetres": 35.0
+      },
+      "split": "additional_basin",
+      "2023ReferenceFlowP95": 40620.00000000001,
+      "counts": {
+        "2023_sourceReportDays": 0,
+        "2023_missingRainInputDays": 7,
+        "2023_missingFlowInputDays": 7,
+        "2023_scoredDays": 358,
+        "2023_scoredReportDays": 0,
+        "2024_sourceReportDays": 6,
+        "2024_missingRainInputDays": 0,
+        "2024_missingFlowInputDays": 0,
+        "2024_scoredDays": 366,
+        "2024_scoredReportDays": 6,
+        "2025_sourceReportDays": 0,
+        "2025_missingRainInputDays": 7,
+        "2025_missingFlowInputDays": 0,
+        "2025_scoredDays": 358,
+        "2025_scoredReportDays": 0
+      },
+      "distinctNOAAEventIds": {
+        "2023": 0,
+        "2024": 5,
+        "2025": 0
+      }
+    }
+  },
+  "trainedModels": {
+    "hydrology": null,
+    "hydrologyAndRain": null
+  },
+  "featureNames": [
+    "priorDayRelativeLogFlow",
+    "oneDayLogFlowChange",
+    "threeDayLogFlowChange",
+    "sevenDayMeanLogFlow",
+    "sevenDayPeakLogFlow",
+    "seasonalSine",
+    "seasonalCosine",
+    "oneDayLogPrecipitation",
+    "threeDayLogPrecipitation",
+    "sevenDayLogPrecipitation"
+  ],
+  "limitations": [
+    "The target is a NOAA county record for Flood or Flash Flood. County nonreports are catalogue outcomes, not verified absence of local inundation.",
+    "The nearest Daymet precipitation cell is a local research proxy, not watershed rainfall. Retrospective gridded precipitation and approved gauge data have publication delays.",
+    "Spatial holdouts share common weather patterns and contain few independent event episodes. Block intervals do not capture archive bias or all cross-site dependence.",
+    "This pilot is isolated from operational warnings. It does not validate inundation, structural damage or individual safety."
+  ]
+}

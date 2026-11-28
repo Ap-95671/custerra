@@ -1,0 +1,140 @@
+{
+  "version": "noaa-county-flood-report-pilot-v1",
+  "sources": {
+    "storm-events-2023.csv.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20261119.csv.gz",
+      "sha256": "731b7c9e73900a815f0352f65c469903976f1c971614963eb5cd37196d0b47a4",
+      "bytes": 16415689
+    },
+    "storm-events-2024.csv.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz",
+      "sha256": "c8cd847ae2e0feaf6966b531e2d221cc0649f76393953ca3ba2d1443ff7a1cfb",
+      "bytes": 15978220
+    },
+    "storm-events-2025.csv.gz": {
+      "url": "https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2025_c20261119.csv.gz",
+      "sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9",
+      "bytes": 15571365
+    },
+    "site-01646500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-01646500?f=json",
+      "sha256": "b8289b2de2dcd7f48d65e0192d4795bc864efd0bf91e2a2b9babfb1bcd6cd569",
+      "bytes": 3516
+    },
+    "rain-01646500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=38.949777777777776&lon=-77.12763888888888&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "ca29aa19653439c73770985b037b9ddf9a46a277e806bfbe8b9839f3124540de",
+      "bytes": 15606
+    },
+    "flow-01646500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01646500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "db3842b27a9f563d16ff85274b9c19e6090f8112d774b6d284fe1779cc93ce76",
+      "bytes": 506104
+    },
+    "site-01463500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-01463500?f=json",
+      "sha256": "a82d49991ab661660c883562ea5664184d37d57af16c47fa6e2fa57ad087920e",
+      "bytes": 2662
+    },
+    "rain-01463500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=40.2216666666667&lon=-74.7780555555556&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "a67a7ed0b9b65f95fa5c00e0e5b714a3566a7f4c0c202c20a5e1cb1178c1d086",
+      "bytes": 15588
+    },
+    "flow-01463500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-01463500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "bac06d892cdb47a4f1381ce3bcefeb555650c8bffe327e20f7c40ff5ed1c230a",
+      "bytes": 506073
+    },
+    "site-02037500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-02037500?f=json",
+      "sha256": "ff56b4d32beec62117291d2e774c2a800e03c490ecbdb13a6bce675539cbd687",
+      "bytes": 2660
+    },
+    "rain-02037500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.5632022122318&lon=-77.5469314070127&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "c9050cc456705b336979ffecc7bbc27830a652b20a3265db6095bd01e9177acb",
+      "bytes": 15599
+    },
+    "flow-02037500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-02037500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "7b2eadd7673f5a3cc2a12f6a10cf98a2a49a59663168c491786fa307ba54881c",
+      "bytes": 502703
+    },
+    "site-05454500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-05454500?f=json",
+      "sha256": "ae348d7aedc19929e2f6e271b4771df5eef7114cbe725d2119c96d459c7a1785",
+      "bytes": 2566
+    },
+    "rain-05454500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.6566833333333&lon=-91.541&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "5da6dddb8f906ed458f8013290e767ef15ef4f911ca81c1d2ce6a18d0b1791bb",
+      "bytes": 15556
+    },
+    "flow-05454500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-05454500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "c90567174e208e953bcb70e9993c6c203c6c1f9420e57361e524eef2fa1dc638",
+      "bytes": 490940
+    },
+    "site-14191000.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-14191000?f=json",
+      "sha256": "df2957fcd864ebfbe6f0aa4d731476fe9508dba3b3c2d2255364b3462fffcb3a",
+      "bytes": 2571
+    },
+    "rain-14191000.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=44.9442862974769&lon=-123.042874245737&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "04266908083a1da94832810409198d1f89f3745b4eed3b4163b80bb471875fdc",
+      "bytes": 15597
+    },
+    "flow-14191000.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-14191000&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "855b9b3aeb391aafde0f8e9e54404ea078dfd1ae51105bc6d3d8afdd3dda175f",
+      "bytes": 503030
+    },
+    "site-11303500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-11303500?f=json",
+      "sha256": "d6752c54e73e77604fc9848c92552849b3506498acc15790fa43f12accecd58b",
+      "bytes": 2657
+    },
+    "rain-11303500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=37.67601248567997&lon=-121.26629072468957&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "8fff246e28bd446205d780ac33cc21c74edd7e97d8c5376f17820badd6c3e686",
+      "bytes": 15520
+    },
+    "flow-11303500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-11303500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "aa45b35d16ba3cdcc9b31b9c1b3fa5de02606fc34bc3608464f33caa9edc2760",
+      "bytes": 505711
+    },
+    "site-03335500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-03335500?f=json",
+      "sha256": "0e036a162bede246ebac10ec50595b7d2d4ffaaeb4d9e656f3f944bda8e29560",
+      "bytes": 2734
+    },
+    "rain-03335500.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=40.42194444444444&lon=-86.89694444444446&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "082e31efb389cc68da74201cb56ba08aa252f66f8262f41924ad1da4ff320ac8",
+      "bytes": 15580
+    },
+    "flow-03335500.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-03335500&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "4bbadef6abe77337bbdf32605fd38eb051ae51f479c1840a4863093d2b5c7b07",
+      "bytes": 505112
+    },
+    "site-02358000.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/monitoring-locations/items/USGS-02358000?f=json",
+      "sha256": "6919bbb2c25ab433bda0cbae6b77521f2606283237fba457f211225e93d91d25",
+      "bytes": 2590
+    },
+    "rain-02358000.csv": {
+      "url": "https://daymet.ornl.gov/single-pixel/api/data?lat=30.7010251115745&lon=-84.859087148258&vars=prcp&years=2023%2C2024%2C2025",
+      "sha256": "588774909eee04e2c4f0d4193fb5a0a835bf373f2d665712041b453a31b361f8",
+      "bytes": 15637
+    },
+    "flow-02358000.geojson": {
+      "url": "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?monitoring_location_id=USGS-02358000&parameter_code=00060&statistic_id=00003&datetime=2023-01-01%2F2025-12-31&limit=1500&f=json",
+      "sha256": "bfef416f9fe3a11962688488c2ab7cadd8b62747b3ea6bcbd45a32a0ce3c4988",
+      "bytes": 501939
+    }
+  }
+}
