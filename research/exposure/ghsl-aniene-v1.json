@@ -1,0 +1,42 @@
+{
+  "classification": "HISTORICAL_POTENTIAL_BUILT_SURFACE_EXPOSURE",
+  "cemsAttribution": "Copernicus Emergency Management Service (\u00a9 2026 European Union), [EMSR855] Aniene River (AOI01): Delineation Map",
+  "cemsSource": "https://mapping.emergency.copernicus.eu/activations/EMSR855/",
+  "ghslAttribution": "European Commission, Joint Research Centre, GHS-BUILT-S R2023A",
+  "ghslLicence": "CC BY 4.0",
+  "ghslEpoch": 2020,
+  "ghslPixelMetres": 100,
+  "ghslTile": "GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20",
+  "ghslTileSha256": "be8b88ffb1547118750bad7b441ba7c50ddc5634cb60b4854d807e104bb19570",
+  "ghslSource": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100/V1-0/tiles/GHS_BUILT_S_E2020_GLOBE_R2023A_54009_100_V1_0_R4_C20.zip",
+  "supersamplingSubdivisions": 32,
+  "scenes": [
+    {
+      "productId": 2182,
+      "acquiredAt": "2026-01-07T05:11:00Z",
+      "sceneSha256": "2f9ff2c9a9ed47e22b467fc7718cff052ecd89376be5b3563098e6c0040b1b10",
+      "footprintSquareMetres": 1820346.12,
+      "unmappedSquareMetres": 0.0,
+      "builtSurfaceSquareMetres": 4032.05,
+      "supersampledBuiltSurfaceSquareMetres": 4025.41,
+      "absoluteDifferenceSquareMetres": 6.64,
+      "relativeDifference": 0.0016463
+    },
+    {
+      "productId": 2184,
+      "acquiredAt": "2026-01-07T17:06:00Z",
+      "sceneSha256": "5d36da518503a6bc3124e0f1b5f6e26a69e69ffc7ce4699abbd8a96f963aa316",
+      "footprintSquareMetres": 573907.78,
+      "unmappedSquareMetres": 0.0,
+      "builtSurfaceSquareMetres": 908.76,
+      "supersampledBuiltSurfaceSquareMetres": 906.82,
+      "absoluteDifferenceSquareMetres": 1.94,
+      "relativeDifference": 0.0021395
+    }
+  ],
+  "limitations": [
+    "The built-surface epoch is 2020 and the mapped flood products are from January 2026.",
+    "Fractional overlap assumes the built surface is uniformly distributed within each source pixel.",
+    "The calculation describes geographic overlap with a historical footprint. Building counts, vulnerability and damage require independent data."
+  ]
+}
