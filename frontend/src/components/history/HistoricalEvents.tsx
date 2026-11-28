@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from '../../lib/i18n/locale';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
@@ -136,8 +137,9 @@ function Reports() {
 }
 
 export default function HistoricalEvents() {
+  const { t } = useLocale();
   return <main className="feature-page">
-    <div className="page-heading"><h1>Disaster history</h1><Link href="/history">Earthquake history</Link></div>
+    <div className="page-heading"><h1>Disaster history</h1><div className="feature-actions"><Link href="/history">Earthquake history</Link><Link href="/history/floods">{t('Historical flood footprints')}</Link><Link href="/insights/cyclones">{t('Cyclone advisories')}</Link></div></div>
     <SessionGate><Reports/></SessionGate>
   </main>;
 }

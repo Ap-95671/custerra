@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "activation": "EMSR855",
+  "area": "Aniene River (AOI01)",
+  "attribution": "Copernicus Emergency Management Service (© 2026 European Union), [EMSR855] Aniene River (AOI01): Delineation Map",
+  "sourceUrl": "https://mapping.emergency.copernicus.eu/activations/EMSR855/",
+  "metadataUrl": "https://rapidmapping.emergency.copernicus.eu/backend/dashboard-api/public-activations/?code=EMSR855",
+  "useTerms": "https://mapping.emergency.copernicus.eu/terms-and-conditions/",
+  "projectedCrs": "EPSG:32633",
+  "nominalAreaWkt": "POLYGON ((12.799424 41.956956, 12.790779 41.94662, 12.76605 41.937752, 12.744327 41.933065, 12.732776 41.918189, 12.711276 41.904816, 12.697544 41.902054, 12.668083 41.90036, 12.640744 41.898308, 12.612362 41.899866, 12.590672 41.901519, 12.567424 41.909334, 12.547178 41.914095, 12.541969 41.930761, 12.54608 41.945215, 12.56402 41.949509, 12.584385 41.945511, 12.604161 41.944245, 12.627375 41.946053, 12.650241 41.947601, 12.651504 41.948114, 12.669772 41.950681, 12.684133 41.954442, 12.703156 41.963946, 12.721439 41.967999, 12.769512 41.968528, 12.790769 41.965771, 12.799424 41.956956))",
+  "scenes": [
+    {
+      "file": "EMSR855-initial.geojson",
+      "product": "DEL_PRODUCT",
+      "productId": 2182,
+      "version": 1,
+      "acquiredAt": "2026-01-07T05:11:00Z",
+      "deliveredAt": "2026-01-07T13:18:08.416631Z",
+      "sensor": "Sentinel-1",
+      "release": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR855/AOI01/DEL_PRODUCT/EMSR855_AOI01_DEL_PRODUCT_observedEventA_v1.json",
+      "sha256": "2f9ff2c9a9ed47e22b467fc7718cff052ecd89376be5b3563098e6c0040b1b10"
+    },
+    {
+      "file": "EMSR855-followup.geojson",
+      "product": "DEL_MONIT01",
+      "productId": 2184,
+      "version": 1,
+      "acquiredAt": "2026-01-07T17:06:00Z",
+      "deliveredAt": "2026-01-07T23:58:47.822382Z",
+      "sensor": "Sentinel-1",
+      "release": "https://rapidmapping-viewer.s3.eu-west-1.amazonaws.com/EMSR855/AOI01/DEL_MONIT01/EMSR855_AOI01_DEL_MONIT01_observedEventA_v1.json",
+      "sha256": "5d36da518503a6bc3124e0f1b5f6e26a69e69ffc7ce4699abbd8a96f963aa316"
+    }
+  ]
+}

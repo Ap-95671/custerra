@@ -1,4 +1,5 @@
 "use client";
+import { useLocale } from '../../lib/i18n/locale';
 import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { displayLabel } from '../../lib/utils/displayLabels';
 import { useEffect, useRef, useState } from 'react';
@@ -8,6 +9,7 @@ import AreaExposurePanel from './AreaExposurePanel';
 import RouteAlternatives, { type AlternativeEvidence } from './RouteAlternatives';
 import RouteTimingPanel from './RouteTimingPanel';
 import RoadClosuresPanel from './RoadClosuresPanel';
+import Link from 'next/link';
 import WildfirePerimetersPanel from './WildfirePerimetersPanel';
 import type { RouteExposure } from '../../types/intelligence';
 import { useSession } from '../auth/SessionProvider';
@@ -19,6 +21,7 @@ import { safeSourceUrl } from '../../types/hazard';
 import { mostRecentRouteExposure } from '../../lib/utils/routeComparison';
 const RouteMap = dynamic(() => import('./RouteMap'), { ssr: false, loading: () => <p>Loading route map…</p> });
 export default function RoutePlanner({ onSaved }: { onSaved?: (journey: Journey) => void }) {
+  const { t } = useLocale();
   const session = useSession();
   const [draft, setDraft] = useRouteDraft();
   const { origin: { place: origin }, destination: { place: destination }, corridor, days, magnitude } = draft;
@@ -97,6 +100,7 @@ export default function RoutePlanner({ onSaved }: { onSaved?: (journey: Journey)
         onChange={setAreaExposure} onSelectSegment={setSelectedSegment}/>
       {selectedArea && <RouteTimingPanel exposure={selectedArea} duration={result.durationSeconds} />}
       <RoadClosuresPanel key={`closures:${result.geometry}`} route={{ geometry: result.geometry }} onSelectSegment={setSelectedSegment}/>
+      <p><Link href="/history/floods">{t('Assess a timed route against archived flood footprints')}</Link></p>
       <WildfirePerimetersPanel key={`wildfire:${result.geometry}`} route={{ geometry: result.geometry }} onSelectSegment={setSelectedSegment}/>
       <ul>{result.limitations.map(note => <li key={note}>{displayLabel(note)}</li>)}</ul>
     </section>}

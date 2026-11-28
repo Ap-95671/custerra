@@ -1,0 +1,36 @@
+[
+  {
+    "stormId": "al022024",
+    "name": "Beryl",
+    "revision": "007",
+    "issuedAt": "2024-06-30T09:00:00Z",
+    "advisoryUrl": "https://www.nhc.noaa.gov/archive/2024/al02/al022024.fstadv.007.shtml",
+    "track": {
+      "file": "al022024-007-track.kmz",
+      "sha256": "a62008a5c1ac721066d509f0aa09a79aad65957beca3de73464d745841354d07",
+      "url": "https://www.nhc.noaa.gov/storm_graphics/api/AL022024_007adv_TRACK.kmz"
+    },
+    "cone": {
+      "file": "al022024-007-cone.kmz",
+      "sha256": "bbaaf99979d2e73168063e6220c3c1d448884717be9bec730d5bd494ab14f083",
+      "url": "https://www.nhc.noaa.gov/storm_graphics/api/AL022024_007adv_CONE.kmz"
+    }
+  },
+  {
+    "stormId": "al022024",
+    "name": "Beryl",
+    "revision": "008",
+    "issuedAt": "2024-06-30T15:00:00Z",
+    "advisoryUrl": "https://www.nhc.noaa.gov/archive/2024/al02/al022024.fstadv.008.shtml",
+    "track": {
+      "file": "al022024-008-track.kmz",
+      "sha256": "b953f0296b0b046a55de2f841c69dc52da2920f3083e858a6484aed11b19ec7f",
+      "url": "https://www.nhc.noaa.gov/storm_graphics/api/AL022024_008adv_TRACK.kmz"
+    },
+    "cone": {
+      "file": "al022024-008-cone.kmz",
+      "sha256": "a0fa48a1a7f30e78cb973952e01ccc063b6039b03cab08087e92a3feac577ff6",
+      "url": "https://www.nhc.noaa.gov/storm_graphics/api/AL022024_008adv_CONE.kmz"
+    }
+  }
+]

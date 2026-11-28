@@ -1,4 +1,5 @@
 'use client';
+import { useLocale } from '../../lib/i18n/locale';
 import { informationLabel } from '../../lib/maps/hazardLayers';
 import { coverageLabel, displayLabel } from '../../lib/utils/displayLabels';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
@@ -40,6 +41,7 @@ export default function InsightsWorkspace() {
 }
 
 function InsightsContent(){
+  const { t } = useLocale();
   const [draft, setDraft] = useInsightDraft();
   const { view, includeHistory, data, selected, provider, hazard, classification, region, from, to, timeField } = draft;
   const [rainfall, setRainfall] = useState<z.infer<typeof rainfallSchema> | null>(null);const [comparison,setComparison]=useState<z.infer<typeof comparisonSchema>|null>(null);const [elevation,setElevation]=useState<z.infer<typeof elevationSchema>|null>(null);
@@ -109,7 +111,7 @@ function InsightsContent(){
     }
   }
 
-  return <main className="feature-page"><div className="page-heading"><div><h1>Hazard reports and context</h1></div><div className="feature-actions"><Link className="button" href="/insights/assistant">Ask Custerra Intelligence</Link><Link className="button" href="/satellite">Satellite imagery</Link><Link className="button" href="/insights/climate">Climate profile</Link><Link className="button" href="/insights/simulation">Simulation laboratory</Link><Link className="button" href="/insights/exposure">Population exposure</Link></div></div>
+  return <main className="feature-page"><div className="page-heading"><div><h1>Hazard reports and context</h1></div><div className="feature-actions"><Link className="button" href="/insights/assistant">Ask Custerra Intelligence</Link><Link className="button" href="/satellite">Satellite imagery</Link><Link className="button" href="/insights/climate">Climate profile</Link><Link className="button" href="/insights/simulation">Simulation laboratory</Link><Link className="button" href="/insights/exposure">Population exposure</Link><Link className="button" href="/insights/cyclones">{t('Cyclone advisories')}</Link></div></div>
     <div className="insights-tabs" role="tablist" aria-label="Intelligence views">
       {insightViews.map(([id, label], index) => <button key={id} role="tab" aria-selected={view === id} aria-controls={`insight-${id}`}
         id={`insight-tab-${id}`} tabIndex={view === id ? 0 : -1} onClick={() => switchView(id)}
