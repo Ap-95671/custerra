@@ -10,14 +10,21 @@ import { getOfficialBulletin, officialAreas } from '../../lib/api/officialWarnin
 import { formatTimestamp } from '../../lib/utils/dateUtils';
 import { querySchema, safeSourceUrl } from '../../types/hazard';
 import { climateSchema } from '../../types/climate';
+import { floodSceneSchema } from '../../types/historicalEvidence';
 import { archiveSchema } from '../../types/history';
 import { savedAreasSchema } from '../../types/intelligence';
 import { journeySchema, type Journey } from '../../types/journey';
 import { climateBriefing, historyBriefing, interpretQuestion, knowledgeBriefing, nearbyBriefing, travelBriefing, warningBriefing,
   warningInstructionVisible, type Briefing, type Citation, type Intent } from '../../lib/briefing';
 
-const examples = ['Show current hazards', 'Find official flood alerts', 'Look up historical cyclones',
+const examples = ['Show current hazards', 'Find official flood alerts', 'Look up historical cyclones', 'Show historical flood footprints', 'Show current cyclone advisories',
   'Review my saved journey', 'How should I prepare for a wildfire?', 'Show satellite observations', 'Show a climate profile', 'Explain population exposure', 'How does flood simulation work?', 'Can you predict earthquakes?'];
+
+const cycloneEvidence = z.object({
+  status: z.string(), sourceUrl: z.string(), retrievedAt: z.string().nullable(),
+  storms: z.array(z.object({ name: z.string(), basin: z.string(), freshness: z.string(),
+    products: z.array(z.object({ kind: z.string(), issuedAt: z.string(), sourceUrl: z.string() })) })),
+});
 
 function Source({ source }: { source: Citation }) {
   const href = source.url === '/map' ? source.url : safeSourceUrl(source.url);
@@ -81,6 +88,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
   const official = intent.topic === 'official';
   const satellite = intent.topic === 'satellite';
   const climate = intent.topic === 'climate';
+  const publicArchive = intent.topic === 'flood_archive' || intent.topic === 'cyclone_advisories';
 
   useEffect(() => () => pending.current?.abort(), []);
   useEffect(() => {
@@ -125,6 +133,31 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
         const area = String(values.get('area'));
         const result = await getOfficialBulletin(area, controller.signal);
         answer = warningBriefing(result, area, Date.now(), intent.hazard, intent.hazards);
+      } else if (intent.topic === 'flood_archive') {
+        const scenes = await api('intelligence/historical-floods', z.array(floodSceneSchema), 'GET', undefined, controller.signal);
+        answer = {
+          title: 'Published historical flood footprints',
+          summary: scenes.length ? 'Copernicus published these mapped flood delineations for specific satellite acquisitions.' : 'No archived flood scenes are installed.',
+          citations: [],
+          records: scenes.map(scene => ({ title: `${scene.area} · ${scene.sensor}`,
+            detail: `Version ${scene.version} · ${scene.qualityMaskAvailable ? 'Quality mask available' : 'Quality mask unavailable'}`,
+            source: { name: scene.attribution, url: scene.sourceUrl, at: scene.acquiredAt, timeLabel: 'Acquired' } })),
+          next: { label: 'Compare the archived flood footprints', to: '/history/floods' },
+        };
+      } else if (intent.topic === 'cyclone_advisories') {
+        const snapshot = await api('intelligence/cyclones/active', cycloneEvidence, 'GET', undefined, controller.signal);
+        answer = {
+          title: 'Current NOAA cyclone catalogue',
+          summary: snapshot.status === 'NO_ACTIVE_STORMS_LISTED' ? 'NOAA listed no active storms at the time of retrieval.'
+            : snapshot.status === 'SOURCE_SNAPSHOT' ? 'Retrieved the National Hurricane Center catalogue for the Atlantic and the eastern and central Pacific.'
+            : 'Current cyclone catalogue evidence is unavailable here.',
+          checkedAt: snapshot.retrievedAt ?? undefined,
+          citations: [{ name: 'NOAA National Hurricane Center', url: snapshot.sourceUrl }],
+          records: snapshot.storms.flatMap(storm => storm.products.filter(product => product.kind === 'publicAdvisory')
+            .map(product => ({ title: storm.name + ' · ' + storm.basin, detail: storm.freshness === 'STALE' ? 'The source record is stale.' : undefined,
+              source: { name: 'Official NOAA advisory', url: product.sourceUrl, at: product.issuedAt, timeLabel: 'Issued' } }))),
+          next: { label: 'Open cyclone advisories and maps', to: '/insights/cyclones' },
+        };
       } else if (climate) {
         const coordinates = new URLSearchParams({ latitude: String(values.get('latitude')), longitude: String(values.get('longitude')) });
         const profile = await api('intelligence/climate?' + coordinates, climateSchema, 'GET', undefined, controller.signal);
@@ -147,7 +180,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
 
   return <form className="feature-card" onSubmit={retrieve}>
     <h2>{travel ? 'Review a saved journey' : archive ? 'Choose historical dates' : official ? 'Choose a warning area'
-      : satellite ? 'Look up recent thermal detections' : climate ? 'Choose a climate grid location' : 'Choose a location'}</h2>
+      : publicArchive ? 'Review published hazard products' : satellite ? 'Look up recent thermal detections' : climate ? 'Choose a climate grid location' : 'Choose a location'}</h2>
     {travel ? ownedJourneys ? <JourneyChoice journeys={ownedJourneys} choice={choice} setChoice={setChoice}/>
       : listError === owner ? <p role="alert">Saved journeys are unavailable. <Link href="/journeys">Open saved journeys</Link></p>
         : <p role="status">Loading saved journeys…</p> : archive ? <>
@@ -158,7 +191,7 @@ function Retrieve({ intent, today, onAnswer }: { intent: Intent; today: string; 
     </> : official ? <label>Warning area<select name="area" defaultValue="" required>
       <option value="">Choose a U.S. state or territory, or India</option>
       {officialAreas.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
-    </select></label> : <>
+    </select></label> : publicArchive ? null : <>
       <div className="feature-fields">
         <label>Latitude<input name="latitude" type="number" min="-90" max="90" step="any" required/></label>
         <label>Longitude<input name="longitude" type="number" min="-180" max="180" step="any" required/></label>

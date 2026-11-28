@@ -11,10 +11,12 @@ import tools.jackson.databind.ObjectMapper;
 public class HistoricalFloodController {
     private final HistoricalFloods floods;
     private final ObjectMapper json;
+    private final AirportExposure airports;
 
-    public HistoricalFloodController(HistoricalFloods floods,ObjectMapper json) {
+    public HistoricalFloodController(HistoricalFloods floods,ObjectMapper json,AirportExposure airports) {
         this.floods = floods;
         this.json = json;
+        this.airports = airports;
     }
 
     @GetMapping
@@ -30,6 +32,11 @@ public class HistoricalFloodController {
     @GetMapping("/{id}/exposure")
     public HistoricalFloods.Exposure exposure(@PathVariable int id) {
         return floods.exposure(id);
+    }
+
+    @GetMapping("/{id}/infrastructure")
+    public AirportExposure.Report infrastructure(@PathVariable int id) {
+        return floods.infrastructure(id,airports);
     }
 
     @PostMapping("/{id}/route")

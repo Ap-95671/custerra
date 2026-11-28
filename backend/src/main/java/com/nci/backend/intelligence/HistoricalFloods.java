@@ -143,6 +143,12 @@ public class HistoricalFloods {
         return new Exposure(CLASSIFICATION,scene.info(),reports.isEmpty() ? "NO_POPULATION_DATASET" : "ASSESSED",reports);
     }
 
+    AirportExposure.Report infrastructure(int id,AirportExposure airports) {
+        var scene = scene(id);
+        if (scene.mapped()==null) throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE);
+        return airports.assess(scene.mapped());
+    }
+
     RouteAssessment route(int id,List<Waypoint> points) {
         var scene = scene(id);
         if (points==null || points.size()<2 || points.size()>100) throw new IllegalArgumentException("Expected 2 to 100 timed waypoints");

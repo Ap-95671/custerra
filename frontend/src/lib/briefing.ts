@@ -8,7 +8,7 @@ import type { ClimateProfile } from '../types/climate';
 import { floodMethod } from './research/floodScenario';
 import type { SavedAreas } from '../types/intelligence';
 
-export type Topic = 'current' | 'official' | 'history' | 'travel' | 'preparedness' | 'satellite' | 'methodology' | 'climate' | 'exposure' | 'simulation';
+export type Topic = 'current' | 'official' | 'history' | 'travel' | 'preparedness' | 'satellite' | 'methodology' | 'climate' | 'exposure' | 'simulation' | 'flood_archive' | 'cyclone_advisories';
 export type Intent = { topic: Topic; hazard: string | null; hazards?: string[] };
 export type Citation = { name: string; url: string; at?: string; timeLabel?: string };
 type Reading = {
@@ -50,6 +50,8 @@ export function interpretQuestion(question: string): Intent | null {
   const matchedHazards = hazards.filter(([, pattern]) => pattern.test(question));
   const hazard = matchedHazards.length === 1 ? matchedHazards[0][0] : null;
   const multi = matchedHazards.length > 1 ? { hazards: matchedHazards.map(([family]) => family) } : {};
+  if (/\b(?:flood footprints?|mapped flood extents?)\b/i.test(question)) return { topic: 'flood_archive', hazard: 'FLOOD' };
+  if (/\b(?:cyclone advisories|hurricane advisories)\b/i.test(question)) return { topic: 'cyclone_advisories', hazard: 'CYCLONE' };
   if (/\b(?:climate profile|climate normal|ERA5|temperature trend|precipitation trend)\b/i.test(question))
     return { topic: 'climate', hazard };
   if (/\b(?:population exposure|infrastructure exposure)\b/i.test(question)) return { topic: 'exposure', hazard };
@@ -78,7 +80,7 @@ export function knowledgeBriefing(intent: Intent): Briefing | null {
   };
   if (intent.topic === 'exposure') return {
     title: 'Population and infrastructure evidence',
-    summary: 'The population workspace sums modeled 2020 WorldPop cells inside a supplied Nepal footprint. U.S. facility exposure uses separate USGS inventories and current NWS source polygons. A selected footprint or eligible official notice is required for a numerical result.',
+    summary: 'The population workspace calculates fractional modeled exposure from the installed WorldPop releases for Nepal, Bhutan and India. India uses R2025A v1 alpha. A separate public airport inventory counts mapped airport locations in a supplied footprint. USGS facility inventories are available for eligible NWS notices.',
     citations: [{ name: 'WorldPop · Nepal 2020', url: 'https://hub.worldpop.org/geodata/summary?id=50027' },
       { name: 'U.S. Geological Survey · Structures', url: 'https://carto.nationalmap.gov/arcgis/rest/services/structures/MapServer' }],
     next: { label: 'Open population exposure', to: '/insights/exposure' },

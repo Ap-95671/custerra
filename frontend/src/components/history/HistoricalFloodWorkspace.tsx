@@ -7,6 +7,7 @@ import { api } from '../../lib/api/journeyApi';
 import { useLocale } from '../../lib/i18n/locale';
 import { safeSourceUrl } from '../../types/hazard';
 import { floodDetailSchema, floodRouteSchema, floodSceneSchema, timedWaypointsSchema } from '../../types/historicalEvidence';
+import AirportExposure from '../map/AirportExposure';
 import type { EvidenceLayer } from '../map/EvidenceMap';
 
 const EvidenceMap = dynamic(() => import('../map/EvidenceMap'), { ssr: false });
@@ -115,6 +116,7 @@ export default function HistoricalFloodWorkspace() {
         {exposure?.id === current.id && exposure.data.population.map(row => <p key={row.dataset.geography}>
           {row.dataset.geography} · {row.estimatedPeople === null ? t('No population estimate for this footprint') : number.format(row.estimatedPeople)}
         </p>)}
+        {current.footprintAvailable && <AirportExposure key={current.id} scene={current.id} />}
       </section>
       <section className="feature-card">
         <h2>{t('Historical route assessment')}</h2>

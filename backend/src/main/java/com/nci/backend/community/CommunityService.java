@@ -51,6 +51,7 @@ public class CommunityService {
                   long flags, long possibleDuplicates) {}
     record PublicObservation(UUID id, Category category, double latitude, double longitude, Instant observedAt) {}
     record Action(String action, int revision, Instant occurredAt, String reason) {}
+    record Workload(int pending,int openConcerns,Instant oldestPendingAt) {}
     record Flag(String reason, Instant createdAt, boolean resolved) {}
 
     private static final String FULL = """
@@ -70,18 +71,28 @@ public class CommunityService {
     }
 
     @Transactional(readOnly=true)
-    public List<PublicObservation> observations(int page) {
+    public List<PublicObservation> observations(int page,Category category) {
         return jdbc.query("""
                 select id,category,public_latitude,public_longitude,observed_at
-                from community_report where status='VERIFIED' and observed_at>=?
+                from community_report where status='VERIFIED' and observed_at>=? and (?::text is null or category=?)
                 order by observed_at desc,id limit ? offset ?
                 """, (rs,row) -> new PublicObservation(uuid(rs,1),Category.valueOf(rs.getString(2)),rs.getDouble(3),rs.getDouble(4),time(rs,5)),
-                stamp(clock.instant().minus(Duration.ofDays(30))),PAGE_SIZE,offset(page));
+                stamp(clock.instant().minus(Duration.ofDays(30))),category==null ? null : category.name(),category==null ? null : category.name(),PAGE_SIZE,offset(page));
     }
 
     @Transactional(readOnly=true)
     public boolean moderator(UUID account) {
         return Boolean.TRUE.equals(jdbc.queryForObject("select exists(select 1 from community_moderator where account_id=?)",Boolean.class,account));
+    }
+
+    @Transactional(readOnly=true)
+    public Workload workload(UUID account) {
+        requireModerator(account,false);
+        return jdbc.queryForObject("""
+            select (select count(*) from community_report where status='PENDING'),
+                (select count(*) from community_abuse where resolved_at is null),
+                (select min(created_at) from community_report where status='PENDING')
+            """,(r,n) -> new Workload(r.getInt(1),r.getInt(2),r.getTimestamp(3)==null ? null : r.getTimestamp(3).toInstant()));
     }
 
     @Transactional(readOnly=true)
@@ -207,6 +218,7 @@ public class CommunityService {
     public void purge() {
         var now = clock.instant();
         jdbc.update("delete from community_attachment where expires_at<=?",stamp(now));
+        jdbc.update("delete from community_moderator_change where changed_at<?",stamp(now.minus(AUDIT_RETENTION)));
         jdbc.update("delete from community_audit where occurred_at<?",stamp(now.minus(AUDIT_RETENTION)));
         jdbc.update("delete from community_report where status='WITHDRAWN' and updated_at<?",stamp(now.minus(AUDIT_RETENTION)));
     }

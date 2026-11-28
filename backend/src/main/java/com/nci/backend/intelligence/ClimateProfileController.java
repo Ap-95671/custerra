@@ -38,18 +38,21 @@ public class ClimateProfileController {
     private static final int MONTHS = 12;
     private static final int DAYS = (int) ChronoUnit.DAYS.between(START, END) + 1;
     private static final String TEMPERATURE = "temperature_2m_mean";
+    private static final String DAILY_MAX = "temperature_2m_max";
     private static final String PRECIPITATION = "precipitation_sum";
     private static final String SOURCE = "Open-Meteo / ECMWF ERA5 reanalysis";
     private static final String SOURCE_URL = "https://open-meteo.com/en/docs/historical-weather-api";
 
     public record Year(int year, Double meanTemperatureC, Double precipitationMm) {}
     public record Month(int month, Double normalTemperatureC, Double normalPrecipitationMm, Double precipitationStdDevMm) {}
+    public record YearIndicators(int year,Integer daysAtLeast35C,Integer monthsBelowLocalRainfallP20,
+                                 Double meanTemperatureAnomalyC,Double precipitationAnomalyMm) {}
     public record Trend(double changePerDecade, double lower95, double upper95, int lagYears) {}
     public record Profile(LocalDate referenceStart, LocalDate referenceEnd, List<Year> years, List<Month> monthlyNormals,
                           Double temperatureChangePerDecadeC, Double precipitationChangePerDecadeMm,
                           int missingTemperatureDays, int missingPrecipitationDays, double gridLatitude, double gridLongitude,
                           double resolutionDegrees, Instant retrievedAt, String source, String sourceUrl,
-                          Trend temperatureFit, Trend precipitationFit) {}
+                          Trend temperatureFit, Trend precipitationFit,List<YearIndicators> historicalIndicators) {}
     private record Grid(double latitude, double longitude) {}
 
     private final boolean enabled;
@@ -101,7 +104,7 @@ public class ClimateProfileController {
         try {
             var uri = URI.create("https://archive-api.open-meteo.com/v1/archive?latitude=" + grid.latitude()
                     + "&longitude=" + grid.longitude() + "&start_date=" + START + "&end_date=" + END
-                    + "&daily=" + TEMPERATURE + "," + PRECIPITATION
+                    + "&daily=" + TEMPERATURE + "," + PRECIPITATION + "," + DAILY_MAX
                     + "&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan");
             var bytes = ProviderHttp.get(client, uri, "application/json", 512 * 1024);
             var profile = parse(json.readTree(bytes), clock.instant());
@@ -128,6 +131,10 @@ public class ClimateProfileController {
         var dates = daily.path("time");
         var temperature = daily.path(TEMPERATURE);
         var precipitation = daily.path(PRECIPITATION);
+        var dailyMax = daily.path(DAILY_MAX);
+        boolean hasDailyMax = completeArray(dailyMax) && "°C".equals(units.path(DAILY_MAX).asText());
+        var hot = new Integer[YEARS];
+        var monthlyPrecipitation = new Double[YEARS][MONTHS];
         double latitude = number(root.path("latitude"));
         double longitude = number(root.path("longitude"));
         if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180 || !"GMT".equals(root.path("timezone").asText())
@@ -143,6 +150,9 @@ public class ClimateProfileController {
         int row = 0;
         for (int year = START.getYear(); year <= END.getYear(); year++) {
             var annual = new Aggregate();
+            int hotDays=0;
+            boolean completeMaximum=hasDailyMax;
+            int yearIndex=year-START.getYear();
             for (int month = 1; month <= MONTHS; month++) {
                 var monthStart = LocalDate.of(year, month, 1);
                 var days = new Aggregate();
@@ -151,11 +161,16 @@ public class ClimateProfileController {
                     var temp = temperature.get(row).isNull() ? null : number(temperature.get(row));
                     var rain = precipitation.get(row).isNull() ? null : number(precipitation.get(row));
                     if (rain != null && rain < 0) throw new ProviderException(false);
+                    if (hasDailyMax && !dailyMax.get(row).isNull()) {
+                        if (number(dailyMax.get(row))>=35) hotDays++;
+                    } else completeMaximum=false;
                     annual.add(temp, rain);
                     days.add(temp, rain);
                 }
+                monthlyPrecipitation[yearIndex][month-1]=days.totalPrecipitation();
                 normals[month - 1].add(days.meanTemperature(), days.totalPrecipitation());
             }
+            hot[yearIndex]=completeMaximum ? hotDays : null;
             missingTemperature += annual.missingTemperature;
             missingPrecipitation += annual.missingPrecipitation;
             years.add(new Year(year, annual.meanTemperature(), annual.totalPrecipitation()));
@@ -172,7 +187,41 @@ public class ClimateProfileController {
                 temperatureFit == null ? null : temperatureFit.changePerDecade(),
                 precipitationFit == null ? null : precipitationFit.changePerDecade(),
                 missingTemperature, missingPrecipitation, latitude, longitude, 0.25, retrievedAt, SOURCE, SOURCE_URL,
-                temperatureFit, precipitationFit);
+                temperatureFit, precipitationFit,indicators(years,hot,monthlyPrecipitation));
+    }
+
+    private static List<YearIndicators> indicators(List<Year> years,Integer[] hot,Double[][] monthly) {
+        var cutoffs = new Double[MONTHS];
+        for (int m=0; m<MONTHS; m++) {
+            final int month=m;
+            var ordered=java.util.Arrays.stream(monthly).map(row -> row[month]).filter(java.util.Objects::nonNull).sorted().toList();
+            if (ordered.size()==YEARS) {
+                double rank=(YEARS-1)*0.20;
+                int lower=(int)Math.floor(rank);
+                cutoffs[month]=ordered.get(lower)+(rank-lower)*(ordered.get(lower+1)-ordered.get(lower));
+            }
+        }
+        Double temperatureMean = referenceMean(years,Year::meanTemperatureC);
+        Double precipitationMean = referenceMean(years,Year::precipitationMm);
+        var output = new ArrayList<YearIndicators>();
+        for (int index=0; index<YEARS; index++) {
+            var year=years.get(index);
+            int dry=0;
+            boolean complete=true;
+            for (int month=0; month<MONTHS; month++) {
+                if (monthly[index][month]==null || cutoffs[month]==null) complete=false;
+                else if (monthly[index][month]<cutoffs[month]) dry++;
+            }
+            output.add(new YearIndicators(year.year(),hot[index],complete ? dry : null,
+                    temperatureMean==null ? null : year.meanTemperatureC()-temperatureMean,
+                    precipitationMean==null ? null : year.precipitationMm()-precipitationMean));
+        }
+        return List.copyOf(output);
+    }
+
+    private static Double referenceMean(List<Year> years,Function<Year,Double> value) {
+        var valid=years.stream().map(value).filter(java.util.Objects::nonNull).toList();
+        return valid.size()==YEARS ? valid.stream().mapToDouble(Double::doubleValue).average().orElseThrow() : null;
     }
 
     private static boolean completeArray(JsonNode node) {

@@ -7,6 +7,7 @@ import { api } from '../../lib/api/journeyApi';
 import { polygonSchema } from '../../types/historicalEvidence';
 import { useLocale } from '../../lib/i18n/locale';
 import { safeSourceUrl } from '../../types/hazard';
+import AirportExposure from './AirportExposure';
 import type { EvidenceLayer } from './EvidenceMap';
 
 const EvidenceMap = dynamic(() => import('./EvidenceMap'), { ssr: false });
@@ -136,6 +137,7 @@ export default function PopulationWorkspace() {
         <p><a href={safeSourceUrl(report.dataset.productUrl)}>{report.dataset.source}</a> · <a href={safeSourceUrl(report.dataset.licenseUrl)}>CC BY 4.0</a></p>
       </article>)}
       <button onClick={download}>{t('Download exposure report')}</button>
+      <AirportExposure footprint={result.input} />
     </section>}
   </main>;
 }
