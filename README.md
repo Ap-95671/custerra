@@ -6,7 +6,7 @@ Custerra is a geospatial natural-hazard intelligence platform for exploring repo
 
 [Get started](docs/getting-started.md) · [Architecture](docs/overview.md) · [API and SDKs](docs/b2b-api.md) · [Mobile](mobile/README.md) · [Cycle 6 evidence](docs/custerra-cycle-6-2026-11-28.md)
 
-> **Release status — Cycle 6 candidate (Flyway V32).** This branch contains the reviewed source through 29 November 2026. [Draft PR #20](https://github.com/Ap-95671/custerra/pull/20) tracks the responsive map correction, independent security checks and split-service runtime acceptance. The full combined demo has a measured 2 GiB / one vCPU rehearsal profile. Hosted beta acceptance is pending. [CI correction evidence](docs/release-acceptance/cycle-6-ci-corrections.md) The [older V2 preview](https://custerra-v2-staging.onrender.com) does not represent this candidate.
+> **Release status — Cycle 6 candidate (Flyway V32).** This branch contains the reviewed source through 29 November 2026. [Draft PR #20](https://github.com/Ap-95671/custerra/pull/20) records the responsive map correction, independent security checks and split-service runtime acceptance. Hosted GitHub verification passed at [61b6f1f](https://github.com/Ap-95671/custerra/commit/61b6f1fb0a778002fcf1345fbed755391724a776). The full combined demo passed its 2 GiB / one vCPU rehearsal; the legacy 512 MiB / 0.15 vCPU configuration is unsupported for full Cycle 6 functionality. Hosted beta acceptance is pending. [CI correction evidence](docs/release-acceptance/cycle-6-ci-corrections.md) The [older V2 preview](https://custerra-v2-staging.onrender.com) does not represent this candidate.
 
 ## Platform
 
@@ -145,18 +145,18 @@ Results reported for the locally verified Cycle 6 V32 candidate:
 | Check | Result |
 | --- | --- |
 | Java / PostgreSQL | 293 passed; 8 opt-in checks skipped |
-| Web | 49 unit and 90 local browser tests passed; 2 live-capture skips |
+| Web | 49 unit tests and 100 hosted Chromium tests passed; 2 live-capture skips |
 | Research | 16 Python research and 17 geospatial/recovery script tests passed |
 | SDKs / Expo | Three-language authenticated smoke; 8 native contract checks and both Hermes exports passed |
 | Split-service capacity | 15,360 successful mixed requests; p95 33.44 ms sustained / 37.60 ms burst on the documented ARM64 fixture |
 | Recovery | Encrypted synthetic V32 restore, database TLS and restricted runtime-role checks passed |
 | Security scans | No high/critical matches in the named API, web and research image scans; medium/low findings and independent security review remain |
 
-These are scoped local measurements, not production service guarantees. Hosted GitHub verification has failed as described above. See [Cycle 6 report](docs/custerra-cycle-6-2026-11-28.md), [source publication](docs/cycle-6-source-publication.md) and [PR checks](https://github.com/Ap-95671/custerra/pull/20/checks).
+Capacity and recovery figures above are scoped local measurements, not production service guarantees. Hosted verification at the reviewed source revision passed, including strict HIGH/CRITICAL advisory enforcement across all four container images and seven monitoring-rule checks. See the [successful verification run](https://github.com/Ap-95671/custerra/actions/runs/46186954063) and [monitoring run](https://github.com/Ap-95671/custerra/actions/runs/46186953730). See [Cycle 6 report](docs/custerra-cycle-6-2026-11-28.md), [source publication](docs/cycle-6-source-publication.md) and [PR checks](https://github.com/Ap-95671/custerra/pull/20/checks).
 
 ## Release roadmap
 
-- Resolve the hosted narrow-map layout failure and resource-constrained demo readiness failure; enforce the strict image advisory gate.
+- Integrate the reviewed candidate after checks on the current PR head; retain split-service acceptance and independent strict image advisory enforcement.
 - Complete private hosted staging, independent recovery storage, authorized external delivery and device receipt.
 - Expand live impact feeds, routing, infrastructure inventories and regional enterprise workflows.
 - Complete localization, qualified Hindi safety review, native parity and signed device builds.
