@@ -191,10 +191,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Build private API and same-origin web images
-        run: |
-          docker build --pull -f infrastructure/Dockerfile.backend -t custerra-backend:split-ci .
-          docker build --pull -f infrastructure/Dockerfile.frontend -t custerra-frontend:split-ci .
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the private API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: infrastructure/Dockerfile.backend
+          tags: custerra-backend:split-ci
+          pull: true
+          load: true
+          cache-from: type=gha,scope=custerra-split-api
+          cache-to: type=gha,scope=custerra-split-api,mode=max,ignore-error=true
+      - name: Build the same-origin web image
+        run: docker build --pull -f infrastructure/Dockerfile.frontend -t custerra-frontend:split-ci .
       - name: Verify split readiness, outage recovery and API replacement
         run: |
           python3 scripts/verify-container-replacement.py --api-image custerra-backend:split-ci \

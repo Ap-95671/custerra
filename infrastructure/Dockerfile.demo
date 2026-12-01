@@ -1,10 +1,11 @@
 # Combined demo: keep the API on loopback. The Cycle 6 rehearsal uses 2 GiB and one vCPU.
 FROM maven:3.9-eclipse-temurin-21 AS backend
 WORKDIR /source
+COPY infrastructure/maven-build.sh /usr/local/bin/maven-build.sh
 COPY backend/pom.xml ./pom.xml
-RUN mvn -q dependency:go-offline
+RUN sh /usr/local/bin/maven-build.sh dependency:go-offline
 COPY backend/src ./src
-RUN mvn -q -DskipTests package
+RUN sh /usr/local/bin/maven-build.sh -DskipTests package
 
 FROM node:24-alpine3.24 AS frontend
 WORKDIR /app
