@@ -155,13 +155,43 @@ test('published wildfire perimeter shows mapping date and selects the intersecti
   await page.getByRole('button',{name:'Check source areas'}).click();await expect(page.getByText('12.50 km',{exact:false})).toBeVisible();
   await page.getByRole('button',{name:'Inspect source segment 1'}).click();await expect(page.locator('.selected-route-segment')).toHaveCount(1);expect(plans).toBe(1);
  });
-test('late source-area evidence cannot overwrite a different provider route',async({page})=>{
- await setup(page);let areaStarted=false;
- await page.route('**/api/v1/routes/alternatives',r=>r.fulfill({json:{routes:[planned,{...planned,geometry:'??_c`|@_c`|@~b`|@_c`|@',distanceKm:270,segmentCount:2}],retrievedAt:time,limitations:[]}}));
- await page.route('**/api/v1/intelligence/route',async r=>{areaStarted=true;await new Promise(resolve=>setTimeout(resolve,700));await r.fulfill({json:areas}).catch(()=>{});});
- await page.goto('/routes');await choose(page);await page.getByRole('button',{name:'Compare provider routes'}).click();await page.getByRole('button',{name:'Check source areas'}).click();await expect.poll(()=>areaStarted).toBe(true);
- await page.getByRole('button',{name:/Route 2 ·/}).click();await page.waitForTimeout(900);
- await expect(page.getByRole('heading',{name:'270.0 km driving route'})).toBeVisible();await expect(page.getByText(areas.items[0].event.title,{exact:true})).toHaveCount(0);
+test('late source-area evidence cannot overwrite a different provider route', async ({ page }) => {
+  await setup(page);
+  const alternate = { ...planned, geometry: '??_c`|@_c`|@~b`|@_c`|@', distanceKm: 270, segmentCount: 2 };
+  await page.route('**/api/v1/routes/alternatives', route => route.fulfill({
+    json: { routes: [planned, alternate], retrievedAt: time, limitations: [] },
+  }));
+  await page.goto('/routes');
+  await choose(page);
+  await page.getByRole('button', { name: 'Compare provider routes' }).click();
+  await expect(page.getByRole('heading', { name: '112.0 km driving route' })).toBeVisible();
+
+  const areaEndpoint = '**/api/v1/intelligence/route';
+  let releaseResponse!: () => void;
+  let finishResponse!: () => void;
+  const responseGate = new Promise<void>(resolve => { releaseResponse = resolve; });
+  const responseHandled = new Promise<void>(resolve => { finishResponse = resolve; });
+  await page.route(areaEndpoint, async route => {
+    await responseGate;
+    // A route change aborts the pending fetch and can close the intercepted request.
+    await route.fulfill({ json: areas }).catch(() => {});
+    finishResponse();
+  });
+  try {
+    const [request] = await Promise.all([
+      page.waitForRequest(areaEndpoint),
+      page.getByRole('button', { name: 'Check source areas' }).click(),
+    ]);
+    expect(request.postDataJSON()).toEqual({ geometry: planned.geometry });
+    await page.getByRole('button', { name: /Route 2 ·/ }).click();
+    await expect(page.getByRole('heading', { name: '270.0 km driving route' })).toBeVisible();
+  } finally {
+    releaseResponse();
+  }
+  await responseHandled;
+  const exposure = page.getByRole('region', { name: 'Source area exposure' });
+  await expect(exposure.getByRole('button', { name: 'Check source areas' })).toBeEnabled();
+  await expect(exposure.getByRole('heading', { name: areas.items[0].event.title, exact: true })).toHaveCount(0);
 });
 
 test('official-area comparison orders returned evidence without switching the selected route', async ({ page }) => {

@@ -29,9 +29,9 @@ public class CommunityController {
     Map<String,Boolean> capabilities() { return Map.of("moderator",community.moderator(account.id())); }
 
     @GetMapping("/observations")
-    List<CommunityService.PublicObservation> observations(@RequestParam(defaultValue="0") int page) {
+    List<CommunityService.PublicObservation> observations(@RequestParam(defaultValue="0") int page,@RequestParam(required=false) CommunityService.Category category) {
         account.id();
-        return community.observations(page);
+        return community.observations(page,category);
     }
 
     @GetMapping("/reports")
@@ -73,6 +73,11 @@ public class CommunityController {
     @GetMapping("/moderation")
     List<CommunityService.Report> queue(@RequestParam(defaultValue="0") int page) {
         return community.queue(account.id(),page);
+    }
+
+    @GetMapping("/moderation/workload")
+    ResponseEntity<CommunityService.Workload> workload() {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(community.workload(account.id()));
     }
 
     @PostMapping("/moderation/{id}")

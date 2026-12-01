@@ -1,10 +1,11 @@
-# Free demo only: keep the API on loopback and share one 512 MB web instance.
+# Combined demo: keep the API on loopback. The Cycle 6 rehearsal uses 2 GiB and one vCPU.
 FROM maven:3.9-eclipse-temurin-21 AS backend
 WORKDIR /source
+COPY infrastructure/maven-build.sh /usr/local/bin/maven-build.sh
 COPY backend/pom.xml ./pom.xml
-RUN mvn -q dependency:go-offline
+RUN sh /usr/local/bin/maven-build.sh dependency:go-offline
 COPY backend/src ./src
-RUN mvn -q -DskipTests package
+RUN sh /usr/local/bin/maven-build.sh -DskipTests package
 
 FROM node:24-alpine3.24 AS frontend
 WORKDIR /app
@@ -20,8 +21,8 @@ RUN apk upgrade --no-cache && apk add --no-cache bash libstdc++ \
 COPY --from=frontend /usr/local/bin/node /usr/local/bin/node
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=10000
 ENV SERVER_ADDRESS=127.0.0.1 SERVER_PORT=8080 BACKEND_INTERNAL_URL=http://127.0.0.1:8080
-ENV JAVA_TOOL_OPTIONS="-Xms48m -Xmx144m -XX:MaxMetaspaceSize=128m -XX:ReservedCodeCacheSize=32m -XX:MaxDirectMemorySize=32m -Xss512k -XX:ActiveProcessorCount=1 -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
-ENV NODE_OPTIONS="--max-old-space-size=72 --max-semi-space-size=4"
+ENV JAVA_TOOL_OPTIONS="-Xms64m -Xmx768m -XX:ActiveProcessorCount=1 -XX:+UseSerialGC"
+ENV NODE_OPTIONS="--max-old-space-size=192"
 ENV SERVER_TOMCAT_THREADS_MIN_SPARE=2 SERVER_TOMCAT_THREADS_MAX=14 SERVER_TOMCAT_ACCEPT_COUNT=64
 ENV SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=1 SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE=4
 WORKDIR /app

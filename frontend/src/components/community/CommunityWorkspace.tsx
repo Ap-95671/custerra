@@ -82,9 +82,11 @@ function PrivatePhoto({ url }: { url: string }) {
 }
 
 function Panel() {
-  const { dateTime } = useLocale();
+  const { dateTime, t } = useLocale();
   const [view, setView] = useState<View>('observations');
   const [page, setPage] = useState(0);
+  const [observationCategory, setObservationCategory] = useState('');
+  const [workload, setWorkload] = useState<{ pending: number; openConcerns: number; oldestPendingAt: string | null }>();
   const [publicRows, setPublicRows] = useState<z.infer<typeof brief>[]>([]);
   const [reports, setReports] = useState<Report[]>([]);
   const [moderator, setModerator] = useState(false);
@@ -100,9 +102,20 @@ function Panel() {
   const [status, setStatus] = useState('');
 
   const load = useCallback(async (nextView: View, nextPage: number) => {
-    if (nextView === 'observations') setPublicRows(await privateJson(`community/observations?page=${nextPage}`, z.array(brief)));
-    else setReports(await privateJson(`community/${nextView}?page=${nextPage}`, z.array(reportSchema)));
-  }, []);
+    if (nextView === 'observations') {
+      const category = observationCategory ? '&category=' + encodeURIComponent(observationCategory) : '';
+      setPublicRows(await privateJson(`community/observations?page=${nextPage}${category}`, z.array(brief)));
+    } else setReports(await privateJson(`community/${nextView}?page=${nextPage}`, z.array(reportSchema)));
+  }, [observationCategory]);
+
+  useEffect(() => {
+    if (view !== 'moderation') return;
+    let active = true;
+    void privateJson('community/moderation/workload', z.object({
+      pending: z.number().int(), openConcerns: z.number().int(), oldestPendingAt: z.string().nullable(),
+    })).then(value => { if (active) setWorkload(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [view, page]);
 
   useEffect(() => {
     let active = true;
@@ -165,8 +178,23 @@ function Panel() {
     {status && <p role="status" className="notice">{status}</p>}
     {error && <p role="alert" className="error">{error}</p>}
     {(newReport || edit) && <ReportForm key={edit?.id ?? 'new'} report={edit} busy={busy} run={run} done={saved} />}
+    {view === 'moderation' && workload && <section className="feature-card">
+      <h2>{t('Moderation workload')}</h2>
+      <dl>
+        <div><dt>{t('Pending reports')}</dt><dd>{workload.pending}</dd></div>
+        <div><dt>{t('Open concerns')}</dt><dd>{workload.openConcerns}</dd></div>
+        {workload.oldestPendingAt && <div><dt>{t('Oldest pending report')}</dt><dd>{dateTime(workload.oldestPendingAt)}</dd></div>}
+      </dl>
+    </section>}
     {view === 'observations' ? <section aria-label="Verified community observations">
       <h2>Verified community observations</h2>
+      <form onSubmit={event => { event.preventDefault(); navigate('observations'); }}>
+        <label>{t('Observation category')}<select value={observationCategory} disabled={busy} onChange={event => setObservationCategory(event.target.value)}>
+          <option value="">{t('All categories')}</option>
+          {category.options.map(value => <option value={value} key={value}>{categories[value]}</option>)}
+        </select></label>
+        <button disabled={busy}>{t('Filter observations')}</button>
+      </form>
       {!busy && !publicRows.length && <p>No verified community observations on this page.</p>}
       {publicRows.map(row => <article key={row.id} className="feature-card community-observation"><h3>{categories[row.category]}</h3>
         <p>{dateTime(row.observedAt)} · Approximate location {row.latitude.toFixed(2)}°, {row.longitude.toFixed(2)}°</p>
@@ -210,7 +238,7 @@ function Panel() {
           setEdit(undefined);
           await load('reports', page);
           setStatus('Report withdrawn.');
-        })}>Confirm withdrawal</button><button onClick={() => setWithdraw(undefined)}>Cancel</button></div>}
+        })}>Confirm withdrawal</button><button onClick={() => setWithdraw(undefined)}>{t("Cancel")}</button></div>}
         {expanded === row.id && <>
           {photo && <PrivatePhoto url={photo} key={photo} />}
           {history && <ul>{history.map((item, index) => <li key={index}>{dateTime(item.occurredAt)} · {states[item.action]}{item.reason ? ` · ${item.reason}` : ''}</li>)}</ul>}

@@ -2,6 +2,11 @@ export type Point = { latitude: number; longitude: number };
 export type Evidence = { id: string; title: string; source: string; sourceUrl: string; kind: string; state: string;
   updatedAt: string; point?: Point };
 export type Feed = { items: Evidence[]; coverage: string; retrievedAt: string; limitations: string[] };
+export type OfficialWarning = {
+  title: string; authority: string; area: string; severity: string; instruction: string;
+  language: string; issuedAt: string; expiresAt: string; sourceUrl: string;
+};
+export type Bulletin = { warnings: OfficialWarning[]; coverage: string; retrievedAt: string | null; sourceUrl: string; truncated: boolean };
 
 export function origin(value: string | undefined, development: boolean) {
   if (!value) throw new Error('ORIGIN_MISSING');
@@ -53,4 +58,33 @@ export async function nearby(base: string, location: Point, signal: AbortSignal)
   const response = await fetch(url.href,{ signal, credentials:'omit', redirect:'error', headers:{ Accept: 'application/json' } });
   if (!response.ok) throw new Error('FEED_UNAVAILABLE');
   return parse(await response.json());
+}
+
+export function parseBulletin(value: unknown): Bulletin {
+  const bulletin = object(value);
+  const { coverage, retrievedAt, sourceUrl, truncated, warnings } = bulletin;
+  if (typeof coverage !== 'string' || typeof sourceUrl !== 'string' || typeof truncated !== 'boolean' ||
+      (retrievedAt !== null && (typeof retrievedAt !== 'string' || !Number.isFinite(Date.parse(retrievedAt)))) ||
+      !Array.isArray(warnings) || warnings.length > 30) {
+    throw new Error('INVALID_BULLETIN');
+  }
+  return { coverage, retrievedAt, sourceUrl, truncated, warnings: warnings.map(raw => {
+    const { title, authority, area, severity, instruction, language, issuedAt, expiresAt, sourceUrl } = object(raw);
+    if (typeof title !== 'string' || typeof authority !== 'string' || typeof area !== 'string' ||
+        typeof severity !== 'string' || typeof instruction !== 'string' || typeof language !== 'string' ||
+        typeof issuedAt !== 'string' || !Number.isFinite(Date.parse(issuedAt)) ||
+        typeof expiresAt !== 'string' || !Number.isFinite(Date.parse(expiresAt)) || typeof sourceUrl !== 'string') {
+      throw new Error('INVALID_WARNING');
+    }
+    return { title, authority, area, severity, instruction, language, issuedAt, expiresAt, sourceUrl };
+  }) };
+}
+
+export async function officialWarnings(base: string, area: string, signal: AbortSignal): Promise<Bulletin> {
+  if (area !== 'India' && !/^[A-Z]{2}$/.test(area)) throw new Error('INVALID_WARNING_AREA');
+  const path = area === 'India' ? 'india' : `nws/${area}`;
+  const url = new URL(`/api/v1/intelligence/warnings/${path}`, base);
+  const response = await fetch(url.href, { signal, credentials: 'omit', redirect: 'error', headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new Error('WARNINGS_UNAVAILABLE');
+  return parseBulletin(await response.json());
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useLocale } from '../../lib/i18n/locale';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { climateSchema, type ClimateProfile } from '../../types/climate';
@@ -12,10 +13,24 @@ const signed = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1, sign
 const formatted = (value: number | null, unit: string, trend = false) => value === null ? 'Unavailable' : `${(trend ? signed : number).format(value)} ${unit}`;
 
 function ClimateResults({ profile }: { profile: ClimateProfile }) {
+  const { t } = useLocale();
   return <section className="feature-card" aria-labelledby="climate-baseline">
     <h2 id="climate-baseline">1991–2020 climate profile</h2>
     <p>ERA5 grid center {profile.gridLatitude.toFixed(2)}°, {profile.gridLongitude.toFixed(2)}° · {profile.resolutionDegrees}° grid · retrieved {formatTimestamp(profile.retrievedAt)}</p>
     <p><a href={profile.sourceUrl}>{profile.source}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Data licence</a></p>
+    {profile.historicalIndicators && <details>
+      <summary>{t('Historical heat and rainfall indicators')}</summary>
+      <p>{t('Rainfall screening compares each month with the 20th percentile for that calendar month in 1991–2020. Annual anomalies use the 1991–2020 average.')}</p>
+      <div className="table-scroll"><table>
+        <thead><tr><th>{t('Year')}</th><th>{t('Days reaching 35°C')}</th><th>{t('Unusually dry months')}</th>
+          <th>{t('Temperature anomaly')}</th><th>{t('Precipitation anomaly')}</th></tr></thead>
+        <tbody>{profile.historicalIndicators.map(row => <tr key={row.year}>
+          <th scope="row">{row.year}</th><td>{row.daysAtLeast35C ?? '—'}</td><td>{row.monthsBelowLocalRainfallP20 ?? '—'}</td>
+          <td>{row.meanTemperatureAnomalyC === null ? '—' : row.meanTemperatureAnomalyC.toFixed(2) + ' °C'}</td>
+          <td>{row.precipitationAnomalyMm === null ? '—' : row.precipitationAnomalyMm.toFixed(1) + ' mm'}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </details>}
     {(profile.missingTemperatureDays > 0 || profile.missingPrecipitationDays > 0) && <p role="status">Some source values were missing. Affected years, monthly normals, and fitted changes are withheld.</p>}
     <h3>Monthly normals</h3>
     <p>Each month averages the 30 matching calendar months. Precipitation is the average monthly total, including rain and snow water equivalent.</p>
@@ -36,7 +51,7 @@ function ClimateResults({ profile }: { profile: ClimateProfile }) {
           {profile.precipitationFit && <li>Precipitation {formatted(profile.precipitationFit.lower95, 'mm', true)} to {formatted(profile.precipitationFit.upper95, 'mm per decade', true)}</li>}</ul>
       </>}
       <div role="region" aria-label="Annual climate profile table">
-        <table className="data-table" style={{ minWidth: 0 }}><thead><tr><th scope="col">Year</th><th scope="col">Mean temperature</th><th scope="col">Total precipitation</th></tr></thead>
+        <table className="data-table" style={{ minWidth: 0 }}><thead><tr><th scope="col">{t("Year")}</th><th scope="col">Mean temperature</th><th scope="col">Total precipitation</th></tr></thead>
           <tbody>{profile.years.map(year => <tr key={year.year}>
             <th scope="row">{year.year}</th><td>{formatted(year.meanTemperatureC, '°C')}</td><td>{formatted(year.precipitationMm, 'mm')}</td>
           </tr>)}</tbody>

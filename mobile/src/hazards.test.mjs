@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { https, origin, parse, point } from './hazards.ts';
+import { https, origin, parse, parseBulletin, point } from './hazards.ts';
 
 test('mobile network configuration requires HTTPS except in loopback development', () => {
   assert.equal(origin('https://example.org',false),'https://example.org');
@@ -27,4 +27,24 @@ test('official source text and missing geometry stay distinct in the native view
   assert.equal(result.items[0].title,'Official warning α');
   assert.deepEqual(result.items[1].point,{ latitude:39.2, longitude:-76.85 });
   assert.throws(() => parse({ items:[] }));
+});
+
+test('official warning details preserve the original instruction, source language and timestamps', () => {
+  const warning = {
+    title: 'बाढ़ की चेतावनी', authority: 'Publisher', area: 'Source district', severity: 'Severe',
+    instruction: '  Original instruction\nNext line.  ', language: 'hi',
+    issuedAt: '2026-11-28T00:00:00Z', expiresAt: '2026-11-28T02:00:00Z',
+    sourceUrl: 'https://example.org/warnings/one',
+  };
+  const fixture = { coverage: 'PARTIAL', retrievedAt: '2026-11-28T00:20:00Z',
+    sourceUrl: 'https://example.org/warnings', truncated: true, warnings: [warning] };
+  assert.deepEqual(parseBulletin(fixture), fixture);
+  assert.throws(() => parseBulletin({ ...fixture, warnings: [{ ...warning, expiresAt: 'invalid' }] }));
+  assert.throws(() => parseBulletin({ ...fixture, warnings: Array.from({ length: 31 }, () => warning) }));
+});
+
+test('unavailable bulletin coverage remains distinct from an available empty result', () => {
+  const empty = { coverage: 'UNAVAILABLE', retrievedAt: null, warnings: [], truncated: false, sourceUrl: 'https://example.org' };
+  assert.deepEqual(parseBulletin(empty), empty);
+  assert.equal(parseBulletin({ ...empty, coverage: 'PARTIAL', retrievedAt: '2026-11-28T00:20:00Z' }).coverage, 'PARTIAL');
 });

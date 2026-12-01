@@ -129,9 +129,10 @@
   .landing-hero { padding-top: var(--space-12); }
   .product-preview .hero-product-capture { aspect-ratio: 1.22; }
   .product-preview .hero-product-capture > img { object-position: 55% top; }
-  .workspace-header { height: calc(64px + var(--safe-top)); padding-top: var(--safe-top); }
-  .app-rail { top: calc(64px + var(--safe-top)); padding-bottom: calc(var(--space-4) + var(--safe-bottom)); }
-  .nav-scrim { display: block; position: fixed; z-index: 1099; inset: calc(64px + var(--safe-top)) 0 0; background: #0007; }
+  .operational { --mobile-header-height: calc(64px + var(--safe-top)); }
+  .workspace-header { height: var(--mobile-header-height); padding-top: var(--safe-top); }
+  .app-rail { top: var(--mobile-header-height); padding-bottom: calc(var(--space-4) + var(--safe-bottom)); }
+  .nav-scrim { display: block; position: fixed; z-index: 1099; inset: var(--mobile-header-height) 0 0; background: #0007; }
   .mobile-menu, .workspace-account .icon-button { min-width: var(--control-size); min-height: var(--control-size); }
 }
 
@@ -225,7 +226,9 @@ label, legend, .field-label, .button, button { font-size: var(--text-label); }
 .account-link { min-height: var(--control-size); }
 .rail-link span, .workspace-footnote { font-size: var(--text-meta); }
 .app-rail nav { gap: var(--space-1); }
-.workspace-header { height: 64px; }
+@media (min-width: 581px) {
+  .workspace-header { height: 64px; }
+}
 .page-heading { align-items: center; padding-block: var(--space-6); }
 .operational { --muted: #adb7b6; --control-line: #687372; font-size: var(--text-support); }
 .operational[data-theme=light] { --muted: #4e6261; --control-line: #778b87; }
@@ -418,13 +421,20 @@ input:not([type=checkbox]):not([type=radio]), select, textarea { border-color: v
   .workspace-account { gap: 4px; }
 }
 @media (max-width: 375px) {
-  .workspace-header { gap: 6px; padding-inline: 10px; }
-  .workspace-identity { gap: 5px; }
+  .operational { --mobile-header-height: calc(2 * var(--control-size) + 8px + var(--safe-top)); }
+  .workspace-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, var(--control-size));
+    align-content: center;
+    gap: 0;
+    padding-inline: var(--space-3);
+  }
+  .workspace-identity { gap: var(--space-2); }
+  .workspace-account { justify-content: flex-end; }
+  .workspace-emergency { margin-inline-end: auto; }
   .workspace-wordmark { font-size: 17px; }
   .emergency-contacts { grid-template-columns: 1fr; gap: 4px; }
-}
-@media (max-width: 340px) {
-  .workspace-wordmark { display: none; }
 }
 
 .history-playback { margin-block: 24px; padding-block: 16px; border-block: 1px solid var(--line); }
@@ -451,7 +461,23 @@ input:not([type=checkbox]):not([type=radio]), select, textarea { border-color: v
 
 .earth-canvas .maplibregl-ctrl-top-right { top: 8px; right: 4px; }
 .earth-canvas .maplibregl-ctrl-attrib { font-size: 11px; padding-inline: .4rem; }
+.explorer-page { min-inline-size: 0; overflow-wrap: anywhere; }
 .explorer-page > .page-heading { flex-wrap: wrap; }
+.explorer-page > .page-heading .feature-actions { min-inline-size: 0; max-inline-size: 100%; }
+.explorer-page > .page-heading .feature-actions > * { min-inline-size: 0; max-inline-size: 100%; white-space: normal; }
+.explorer-page :is(.map-frame, .explore-search, .field-pair > label, .map-caption > div) { min-inline-size: 0; }
+.explore-search .field-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.explore-search :is(input:not([type="checkbox"]), select) { inline-size: 100%; min-inline-size: 0; }
+.explorer-page .map-frame :is(.leaflet-bottom, .maplibregl-ctrl-bottom-right) { max-inline-size: 100%; }
+.explorer-page .map-frame :is(.leaflet-control-attribution, .maplibregl-ctrl-attrib) {
+  float: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .explorer-page > .page-heading .feature-actions { margin-block: 0; }
+  .explorer-page .leaflet-popup-content { max-inline-size: min(260px, calc(100vw - 96px)); }
+}
 .simulation-workspace > .feature-card { margin-block: 1rem; }
 .widget-preview { display: block; max-width: 100%; border: 1px solid var(--line); }
 

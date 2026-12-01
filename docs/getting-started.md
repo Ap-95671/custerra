@@ -2,12 +2,12 @@
 
 Use an isolated development database. No hosted provisioning, paid service, real notification or production-data access is required by this guide.
 
-## Select the V2 candidate
+## Select the Cycle 6 candidate
 
-The product preview documents the V2 candidate; the default-branch application runtime is still the earlier release. For the current candidate:
+The Cycle 6 candidate contains the reviewed V32 source. The older hosted V2 preview and default branch do not represent this candidate. Hosted acceptance remains pending; see [PR #20](https://github.com/Ap-95671/custerra/pull/20).
 
 ```sh
-git clone --branch release/v2-candidate https://github.com/Ap-95671/custerra.git
+git clone --branch release/cycle-6-candidate https://github.com/Ap-95671/custerra.git
 cd custerra
 ```
 
@@ -64,7 +64,7 @@ Spring Boot reads exported environment variables; it does not automatically read
 | `OPEN_METEO_CONNECT_TIMEOUT_MS` | `3000`; configurable 100–30,000 ms |
 | `OPEN_METEO_READ_TIMEOUT_MS` | `10000`; configurable 100–30,000 ms |
 
-PostgreSQL must be reachable for normal startup. JPA uses `ddl-auto: validate`, and SQL initialization is disabled. Flyway applies versioned migrations before Hibernate validates the schema: V1 creates hazards; V2 adds historical snapshots, journeys and monitoring evidence; V3 adds the ADVISORY information type; V4 adds multi-source monitoring checkpoints; V5 adds account ownership; V6 adds notification preferences, subscriptions, queue and attempt audit; V7 adds API-client organizations, credentials and usage quotas; V8 adds generated geometry/lifecycle/progress; V9 adds source-scoped evidence revisions; V10 adds durable worker execution status; V11 adds API-key operation scopes. The database user must have schema migration privileges. Flyway clean and automatic baselining are disabled. Use a dedicated Custerra database; an unrelated nonempty schema will not be silently adopted. Never edit an applied migration; add a new version for future changes.
+PostgreSQL must be reachable for normal startup. JPA uses `ddl-auto: validate`, and SQL initialization is disabled. Flyway applies versioned migrations before Hibernate validates the schema: V1 creates hazards; V2 adds historical snapshots, journeys and monitoring evidence; V3 adds the ADVISORY information type; V4 adds multi-source monitoring checkpoints; V5 adds account ownership; V6 adds notification preferences, subscriptions, queue and attempt audit; V7 adds API-client organizations, credentials and usage quotas; V8 adds generated geometry/lifecycle/progress; V9 adds source-scoped evidence revisions; V10 adds durable worker execution status; V11 adds API-key operation scopes. Subsequent migrations extend the schema through V32, including consented sharing, organizations, webhooks, sandbox, travel portfolios, entitlements and native sessions. See the [Cycle 6 report](custerra-cycle-6-2026-11-28.md). The local migration user must have schema migration privileges; hosted runtime roles are separate. Flyway clean and automatic baselining are disabled. Use a dedicated Custerra database; an unrelated nonempty schema will not be silently adopted. Never edit an applied migration; add a new version for future changes.
 
 
 ## Frontend setup
@@ -95,6 +95,10 @@ npm start
 
 The standard service and browser tests use fixtures, not live provider APIs. The browser suite intercepts map-tile requests too. It starts its own production server on port 3000; stop other frontend servers before running it. See [frontend architecture](frontend.md) for request behavior, map-provider settings and current limitations.
 
+
+## Mobile, developer and staging workflows
+
+See the [Expo mobile setup](../mobile/README.md), [SDK and sandbox guide](b2b-api.md), [webhook guide](webhooks.md), [provider rights](provider-rights-and-access.md) and [Cycle 6 staging runbook](release-acceptance/cycle-6-staging.md). Native device receipt and hosted acceptance remain open. Keep restricted integrations and outbound workers disabled until authorized.
 
 ## Next steps
 

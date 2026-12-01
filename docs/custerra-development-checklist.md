@@ -1,6 +1,6 @@
 # Custerra development checklist
 
-Continuation started 25 November 2026 and resumed 27 November 2026. This ledger reconciles the original 34-section master brief, the continuation brief and the preceding implementation report. Status is per deliverable. A remaining item includes both an acceptance condition and an implementation or verification dependency. The worktree for this cycle is the source workspace at `/Users/abhishekprajapati/Desktop/natural-calamities-indicator`.
+Continuation started 25 November 2026 and resumed 27 November 2026. This ledger reconciles the original 34-section master brief, the continuation brief and the preceding implementation report. Status is per deliverable. A remaining item includes both an acceptance condition and an implementation or verification dependency. The worktree for this cycle is the Custerra Git checkout.
 
 | Master brief sections | Checklist coverage |
 | --- | --- |
@@ -123,3 +123,18 @@ Continuation started 25 November 2026 and resumed 27 November 2026. This ledger 
 # Fifth development cycle
 
 The individual gates and evidence are in the [Cycle 5 acceptance checklist](cycle-5-acceptance.md). The preserved earlier sections describe the prior cycle state.
+
+# Sixth development cycle
+
+| Requirement | Local evidence | Pending acceptance |
+| --- | --- | --- |
+| Source workflow | Clean Cycle 5 ancestry, all five reports preserved, logical Cycle 6 commits, local review branch and recoverable bundle outside `tmp`. | Owner-approved independent encrypted storage and GitHub integration. |
+| India population | India R2025A alpha, multi-region API and map, fractional coverage and export. Java verifies Delhi and border references. Nepal and Bhutan legacy results are preserved. | Independent scientific assessment of the underlying models and borders. |
+| Flood intelligence | CEMS EMSR855 vectors, acquisition and processing metadata, historical map and timed route/waypoint checks. | Raw-acquisition comparison, quality masks, additional observed events and separately authorized live data. |
+| Cyclone intelligence | NHC current catalogue, bounded KMZ parser and two archived Beryl revisions. Separate NOAA cumulative wind-swath study with confirmed airport and transect overlap. | Active storms under hosted conditions, operational impact products and broader durable replay. |
+| Travel and entitlements | V27 consent, aggregate reports and leases. V28 plan rules, independent environments, accounting and draft invoices. V29 optional live route-area reassessment and history. V32 records actual scheduled travel-worker execution. | Expanded closures and modalities, hosted workers, delivery, regional workflows and organizational watchlists. |
+| Native and localization | V30 hashed sessions, foreground workflows, read/write account watchlists, original official bulletin details and application-owned Hindi controls. Expo bundles, same-origin native HTTP smoke and measured browser audit. | Signed device builds, physical delivery, remaining untranslated web copy and expert bilingual review. |
+| Infrastructure, community and climate | Versioned airport catalogue and separate PostGIS match. Offline GHSL builds on the two flood footprints and agrees with rasterization within 0.22%. V31 moderator operations and workload, optional historical climate indices and grounded archive retrieval. | Remaining operational inventories, duplicate and abuse management, authorized climate inputs, independent labels/science and globe/widget work. |
+| Release | V32 tested split images and rollback package. All 15,360 responses succeeded, memory headroom exceeded 54%, and all nine scheduled travel fixtures completed. Measured cold NWS, controlled timeout correlation and encrypted recovery passed. | Hosted acceptance, independent security review and representative concurrent external delivery and device verification. |
+
+See the [Cycle 6 report](custerra-cycle-6-2026-11-28.md), [staging procedure](release-acceptance/cycle-6-staging.md) and [owner actions](release-acceptance/cycle-6-provider-actions.md).

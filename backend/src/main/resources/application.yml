@@ -73,6 +73,18 @@ custerra:
       public-key: ${VAPID_PUBLIC_KEY:}
       private-key: ${VAPID_PRIVATE_KEY:}
       subject: ${VAPID_SUBJECT:}
+  nhc:
+    enabled: ${CUSTERRA_NHC_ENABLED:true}
+
+  native-sessions:
+    enabled: ${CUSTERRA_NATIVE_SESSIONS_ENABLED:true}
+
+  historical-flood:
+    enabled: ${CUSTERRA_HISTORICAL_FLOOD_ENABLED:true}
+
+  organization-travel:
+    worker-enabled: ${CUSTERRA_ORGANIZATION_TRAVEL_ENABLED:true}
+
   organization-reports:
     enabled: ${CUSTERRA_ORGANIZATION_REPORTS_ENABLED:true}
 

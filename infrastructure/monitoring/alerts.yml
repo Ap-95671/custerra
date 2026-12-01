@@ -40,3 +40,13 @@ groups:
         labels: {severity: warning}
         annotations:
           summary: Custerra JVM heap usage exceeds ninety percent
+      - alert: CusterraDatabasePoolWaiting
+        expr: |
+          (hikaricp_connections_pending{job="custerra-backend"} > 0)
+          and on (instance, pool)
+          (hikaricp_connections_active{job="custerra-backend"}
+            / clamp_min(hikaricp_connections_max{job="custerra-backend"}, 1) >= 0.9)
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: Custerra database connections are waiting at near-capacity

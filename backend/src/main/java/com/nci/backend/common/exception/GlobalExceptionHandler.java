@@ -3,6 +3,7 @@ package com.nci.backend.common.exception;
 import java.time.Instant;
 import java.util.List;
 import org.slf4j.Logger;
+import org.slf4j.MDC;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -39,7 +40,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleUnexpected(Exception exception, WebRequest request) {
         // Exception messages may contain provider URLs or credentials; log only the type.
-        log.error("Unhandled API failure: type={}", exception.getClass().getName());
+        log.atError().addKeyValue("requestId",MDC.get("requestId"))
+                .addKeyValue("exceptionType",exception.getClass().getName())
+                .addKeyValue("causeType",exception.getCause()==null ? null : exception.getCause().getClass().getName())
+                .log("api_unhandled_failure");
         return handleExceptionInternal(exception, null, new HttpHeaders(),
                 HttpStatus.INTERNAL_SERVER_ERROR, request);
     }

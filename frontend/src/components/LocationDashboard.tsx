@@ -105,7 +105,7 @@ export default function LocationDashboard() {
           onWildfires={setWildfires} onFireFocus={setFireFocus} />}
       </aside>
       <div className="map-frame">
-        {!sheetOpen && <button ref={expandInspector} className="desktop-inspector-toggle" aria-controls="location-inspector" aria-expanded={false} onClick={() => toggleDesktopInspector(true)}><Icon name="layers" size={16}/> Show evidence panel</button>}
+        {!sheetOpen && <button ref={expandInspector} className="desktop-inspector-toggle" aria-controls="location-inspector" aria-expanded={false} onClick={() => toggleDesktopInspector(true)}><Icon name="layers" size={16}/> {t("Show evidence panel")}</button>}
         {globe ? <Earth initial={mapViewport} focus={query} selectedWildfire={fireFocus} features={featureData} route={routeData} terrain={terrain} light={theme === 'light'}
           wildfires={wildfires} imagery={imagery.layer} day={imagery.day} opacity={opacity}
           onFailure={() => { setGlobe(false); setGlobeFailed(true); setWildfires([]); setFireFocus(null); }}

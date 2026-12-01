@@ -15,11 +15,19 @@ cleanup() {
 }
 trap cleanup TERM INT EXIT
 # Do not expose the UI until migrations and database readiness have succeeded.
-node --input-type=module - <<'JS'
+node --input-type=module - "$api_pid" <<'JS'
 // Low-CPU cold starts can complete near three minutes. Keep a wall-clock bound
 // and allow the first readiness request enough CPU time to finish.
+const apiPid = Number(process.argv[2]);
 const deadline = Date.now() + 300000;
 while (Date.now() < deadline) {
+  try {
+    process.kill(apiPid, 0);
+  } catch (error) {
+    if (error.code !== 'ESRCH') throw error;
+    console.error('Demo backend exited before it became ready.');
+    process.exit(1);
+  }
   try {
     const timeout = Math.max(1, Math.min(5000, deadline - Date.now()));
     const response = await fetch('http://127.0.0.1:8080/actuator/health/readiness', {signal: AbortSignal.timeout(timeout)});

@@ -37,6 +37,9 @@ class ClimateProfileTests {
         assertThat(profile.monthlyNormals().get(2).precipitationStdDevMm()).isZero();
         assertThat(profile.missingTemperatureDays()).isZero();
         assertThat(profile.source()).contains("ERA5");
+        assertThat(profile.historicalIndicators().getFirst().daysAtLeast35C()).isEqualTo(31);
+        assertThat(profile.historicalIndicators().getFirst().meanTemperatureAnomalyC()).isCloseTo(-2.9,within(1e-10));
+        assertThat(profile.historicalIndicators().get(1).monthsBelowLocalRainfallP20()).isZero();
     }
 
     @Test void withholdsAffectedValuesAndRejectsBadDates() {
@@ -47,6 +50,8 @@ class ClimateProfileTests {
         assertThat(profile.monthlyNormals().get(1).normalTemperatureC()).isNotNull();
         assertThat(profile.temperatureChangePerDecadeC()).isNull();
         assertThat(profile.missingTemperatureDays()).isEqualTo(1);
+        assertThat(profile.historicalIndicators().getFirst().daysAtLeast35C()).isNull();
+        assertThat(profile.historicalIndicators().getFirst().meanTemperatureAnomalyC()).isNull();
         assertThatThrownBy(() -> ClimateProfileController.parse(fixture(false, true), NOW)).isInstanceOf(ProviderException.class);
     }
 
@@ -54,7 +59,7 @@ class ClimateProfileTests {
         var rest = RestClient.builder();
         var upstream = MockRestServiceServer.bindTo(rest).build();
         upstream.expect(requestTo("https://archive-api.open-meteo.com/v1/archive?latitude=28.5&longitude=77.25"
-                + "&start_date=1991-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum"
+                + "&start_date=1991-01-01&end_date=2020-12-31&daily=temperature_2m_mean,precipitation_sum,temperature_2m_max"
                 + "&models=era5&timezone=GMT&cell_selection=nearest&elevation=nan"))
                 .andRespond(withSuccess(json.writeValueAsString(fixture(false, false)), MediaType.APPLICATION_JSON));
         var client = rest.build();
@@ -74,17 +79,20 @@ class ClimateProfileTests {
 
     private tools.jackson.databind.JsonNode fixture(boolean missing, boolean badDate) {
         var root = json.createObjectNode().put("latitude", 28.5).put("longitude", 77.25).put("timezone", "GMT");
-        root.putObject("daily_units").put("temperature_2m_mean", "°C").put("precipitation_sum", "mm");
+        root.putObject("daily_units").put("temperature_2m_mean", "°C").put("precipitation_sum", "mm").put("temperature_2m_max","°C");
         var daily = root.putObject("daily");
         var dates = daily.putArray("time");
         var temp = daily.putArray("temperature_2m_mean");
         var precip = daily.putArray("precipitation_sum");
+        var maximum = daily.putArray("temperature_2m_max");
         for (var date = ClimateProfileController.START; !date.isAfter(ClimateProfileController.END); date = date.plusDays(1)) {
             boolean first = date.equals(ClimateProfileController.START);
             dates.add(first && badDate ? date.plusDays(1).toString() : date.toString());
             if (first && missing) temp.addNull();
             else temp.add(10.0 + (date.getYear() - 1991) * 0.2);
             precip.add(first && missing ? 0 : 1);
+            if (first && missing) maximum.addNull();
+            else maximum.add(date.getMonthValue()==7 ? 35 : 30);
         }
         return root;
     }

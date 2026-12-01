@@ -20,8 +20,9 @@ function files(directory) {
 }
 const textAttributes = new Set(['alt', 'aria-label', 'aria-description', 'placeholder', 'title']);
 const issues = [];
+const sourceLanguage = new Set(['m', 'km²', 'CC BY 4.0', 'NOAA National Hurricane Center']);
 let localized = 0;
-let dynamic = 0;
+const dynamic = [];
 function literals(node) {
   if (ts.isStringLiteralLike(node)) return [node];
   if (ts.isConditionalExpression(node)) return [...literals(node.whenTrue), ...literals(node.whenFalse)];
@@ -36,12 +37,15 @@ for (const path of paths) {
   };
   const raw = (node, value) => {
     const text = value.trim().replace(/\s+/g, ' ');
-    if (/\p{L}/u.test(text)) note(node, 'untranslated JSX', text);
+    if (/\p{L}/u.test(text)) note(node, sourceLanguage.has(text) ? 'source-language JSX' : 'untranslated JSX', text);
   };
   function visit(node) {
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't' && node.arguments.length) {
       const keys = literals(node.arguments[0]);
-      if (!keys.length) dynamic++;
+      if (!keys.length) {
+        const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
+        dynamic.push({ file: relative(root, path), line, expression: node.arguments[0].getText(source) });
+      }
       for (const key of keys) {
         if (translations.has(key.text)) localized++;
         else note(key, 'missing Hindi key', key.text);
@@ -62,10 +66,12 @@ for (const path of paths) {
 const findings = {
   files: paths.length,
   routeFiles: paths.filter(path => path.endsWith('/page.tsx')).length,
-  dictionaryEntries: translations.size, localizedCallSites: localized, dynamicCallSitesForReview: dynamic,
+  dictionaryEntries: translations.size, localizedCallSites: localized, dynamicCallSitesForReview: dynamic.length,
   untranslatedJsx: issues.filter(item => item.kind === 'untranslated JSX').length,
-  missingHindiKeys: issues.filter(item => item.kind === 'missing Hindi key').length, issues,
+  sourceLanguageJsx: issues.filter(item => item.kind === 'source-language JSX').length,
+  missingHindiKeys: issues.filter(item => item.kind === 'missing Hindi key').length, issues, dynamicCalls: dynamic,
 };
+const actionable = issues.filter(issue => issue.kind !== 'source-language JSX');
 const strictFiles = process.argv.filter(arg => arg.startsWith('--file=')).map(arg => arg.slice('--file='.length));
 if (process.argv.includes('--json')) process.stdout.write(JSON.stringify(findings, null, 2) + '\n');
 else {
@@ -73,6 +79,19 @@ else {
     if (!strictFiles.length || strictFiles.includes(issue.file))
       process.stdout.write(`${issue.file}:${issue.line} ${issue.kind} ${issue.text}\n`);
   }
-  process.stdout.write(`${paths.length} TSX files, ${localized} translated call sites, ${issues.length} findings, ${dynamic} dynamic calls for review\n`);
+  process.stdout.write(`${paths.length} TSX files, ${localized} translated call sites, ${issues.length} findings, ${dynamic.length} dynamic calls for review\n`);
 }
-if (process.argv.includes('--strict') && issues.length || issues.some(issue => strictFiles.includes(issue.file))) process.exitCode = 1;
+const maximum = (option, value) => {
+  const flag = process.argv.find(argument => argument.startsWith(`--${option}=`));
+  if (flag === undefined) return false;
+  const allowed = Number(flag.split('=')[1]);
+  if (!Number.isInteger(allowed) || allowed < 0) throw new Error(`Invalid audit limit for ${option}`);
+  if (value <= allowed) return false;
+  process.stderr.write(`${option} exceeded (${value} observed, ${allowed} allowed)\n`);
+  return true;
+};
+if ((process.argv.includes('--strict') && actionable.length)
+    || (process.argv.includes('--require-keys') && findings.missingHindiKeys)
+    || actionable.some(issue => strictFiles.includes(issue.file))
+    || maximum('max-untranslated', findings.untranslatedJsx + findings.sourceLanguageJsx)
+    || maximum('max-dynamic', findings.dynamicCallSitesForReview)) process.exitCode = 1;

@@ -63,7 +63,7 @@ public class ProviderTelemetry {
                 || note.startsWith("REJECTED_ITEMS: ") && !note.equals("REJECTED_ITEMS: 0")) ? "DEGRADED" : "HEALTHY";
     }
     public List<State> snapshot() {
-        return List.of("USGS","FIRMS","GDACS","OPEN_METEO_WEATHER","OPEN_METEO_GEOCODING","OSRM","NWS","NWS_REGIONAL","EONET","SACHET").stream().map(source->{
+        return List.of("USGS","FIRMS","GDACS","OPEN_METEO_WEATHER","OPEN_METEO_GEOCODING","OSRM","NWS","NWS_REGIONAL","EONET","SACHET","NHC").stream().map(source->{
             State s=states.getOrDefault(source,new State(source,"NOT_CHECKED",null));
             return s.checkedAt()!=null&&s.checkedAt().isBefore(clock.instant().minusSeconds(900))?new State(source,"STALE",s.checkedAt()):s;
         }).toList();
